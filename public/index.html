@@ -2519,7 +2519,7 @@ async function logout() {
 }
 
 /** Interval auto-refresh (5/10/15 menit) dari server; tampil di footer sidebar dan dipakai penyegaran modul terbuka. */
-const APP_BUILD = '14Dec-0045', APP_BUILD_NO = 202612140045;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
+const APP_BUILD = '14Dec-0120', APP_BUILD_NO = 202612140120;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
 (function () { const v = document.getElementById('loginVer'); if (v) v.textContent = APP_BUILD; const c = document.getElementById('loginCopy'); if (c) { const y = new Date().getFullYear(); c.textContent = '2026' + (y > 2026 ? '\u2013' + y : '') + ' I Putu Ananta Putra Negara'; } })();   // layar login: versi + hak cipta
 /* Deteksi versi baru: lihat checkNewBuild() */   // penanda versi: dipakai untuk memastikan file terbaru sudah aktif (tampil di header, di samping nama resort)
 (function () {   // Login: ukur bagian layar yang BENAR-BENAR terlihat. Di Google Sites iframe aplikasi bisa lebih tinggi dari layar HP sehingga bagian bawah kartu (kotak akun Training) tersembunyi; IntersectionObserver (lintas-origin) memberi area yang terlihat, lalu kartu dipadatkan agar muat di sana. Di APK / jendela penuh hasilnya 0 sehingga tampilan tidak berubah. Murni pengukuran, tanpa touch handler.
@@ -4273,7 +4273,7 @@ async function eventForm(id, presetDate) {
   const agO = agPickOpts(e, agPick);
   const evLocked = !!id && String(id).indexOf('BEO/FB/') === 0;
   EVPAY = evPayList(e); if (!EVPAY.length) EVPAY = [{ l: 'FD1', a: '', b: '', d: '' }]; EVPAY_INV = !!e.hasInv;
-  openForm({
+  openForm({ noEnter: 1,
     title: id ? 'Edit BEO ' + id : 'Create Banquet Event Order (BEO)', wide: true, values: Object.assign({}, e, { date: String(e.date || '').slice(0, 16), source: evSrcOf(e), agentId: agO.cur, layoutPrint: e.layoutPrint === 'No' ? 'No' : 'Yes' }),
     evAp: { id: id || '', evType: e.evType || '', status: e.apStatus || '', by: e.apReqBy || '', note: e.apNote || '' },
     fields: [
@@ -4356,6 +4356,21 @@ async function eventForm(id, presetDate) {
   evPayRender();
 }
 
+/* Form isian tamu/BEO (cfg.noEnter): tombol Enter di kolom isian TIDAK menyimpan — simpan hanya lewat tombol Simpan. Enter di kolom nomor kamar = "Terapkan" (cfg.onEnter), selain itu pindah ke kolom berikutnya. */
+$('formGeneric').addEventListener('keydown', e => {
+  if (!(e.key === 'Enter' || e.keyCode === 13) || !FORM || !FORM.noEnter || e.isComposing) return;
+  const t = e.target; if (!t || t.tagName === 'TEXTAREA' || t.tagName === 'BUTTON' || t.tagName === 'A') return;
+  if (t.tagName === 'INPUT' && ['button', 'submit', 'checkbox', 'radio', 'file'].indexOf(t.type) >= 0) return;
+  e.preventDefault();
+  if (FORM.onEnter && FORM.onEnter(t, e) === true) return;
+  const all = [...$('formFields').querySelectorAll('input:not([type=hidden]):not([readonly]):not([disabled]),select,textarea')].filter(x => x.offsetParent !== null), i = all.indexOf(t);
+  if (i >= 0 && all[i + 1]) all[i + 1].focus();
+}, true);
+/* Pengaman cadangan: "klik" Simpan buatan keyboard (Enter dari kolom isian, tombol Go di HP) dibatalkan untuk form noEnter. Klik mouse/sentuh asli (detail > 0) dan Enter/Spasi pada tombol Simpan yang sedang fokus tetap jalan. */
+$('formSubmit').addEventListener('click', e => {
+  if (!FORM || !FORM.noEnter || e.detail > 0) return;
+  const ae = document.activeElement; if (ae && ae !== e.currentTarget && ae.tagName === 'INPUT' && $('formFields').contains(ae)) e.preventDefault();
+}, true);
 document.getElementById('formFields').addEventListener('change', e => { if (FORM && FORM.evAp) { evApSchedule(); evPayTot(); } if (FORM && FORM.onChange) FORM.onChange(e); });
 /* ---- Payment Detail pada BEO: beberapa baris pembayaran (Full Payment / 1st Deposit, 2nd Deposit, ...). Hanya pencatatan; status bayar & Invoice tidak berubah. ---- */
 let EVPAY = [];
@@ -19109,6 +19124,17 @@ async function hdSetDate(d) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return; HD.date = d; HD.stamp = ''; HD.items = []; HD.last = ''; HD.sel = ''; HD.layout = null; if (HD.view === 'lays' || HD.view === 'edit') { HD.view = 'map'; HD.ed = null; } $('hdDate').value = d; if (ihHubOn() && IH.built && IH.date !== d) ihDate(d);
   try { await hdFetch(true); } catch (e) { htoast(hdMsg(e), 'error'); } hdRender(true);
 }
+/** Tombol segarkan (ikon putar): paksa ambil ulang data tanggal ini dari server TANPA mengosongkan daftar; ikon berputar dan muncul pesan "Data terbaru dimuat". */
+async function hdRefresh(btn) {
+  if (!btn || btn.dataset.spin) return; btn.dataset.spin = '1'; const ic = btn.querySelector('i'); if (ic) ic.classList.add('fa-spin');
+  try {
+    HD.stamp = ''; HD.fv = ''; HD.layout = null; if (typeof IH !== 'undefined' && IH.built) { IH.stamp = ''; IH.fv = ''; }
+    await hdFetch(true); hdRender(true); OBP.v = ''; try { obpPoll(); } catch (x) { /* senyap */ }
+    const d = new Date(), p = n => (n < 10 ? '0' : '') + n;
+    htoast(LC(['Data terbaru dimuat · ', 0], ['Latest data loaded · ', 0], [p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds())]), 'success');
+  } catch (e) { htoast(hdMsg(e), 'error'); }
+  finally { delete btn.dataset.spin; if (ic) ic.classList.remove('fa-spin'); }
+}
 const hdShift = n => { const t = new Date(HD.date + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
 /* ---------- BOOKING ONLINE di Hostess Desk ----------
  * Booking dari halaman publik muncul sebagai kartu bertanda ONLINE (event "OB-"). Menunggu persetujuan: tombol Setujui / Tolak (tampil seketika, server menyimpan di latar belakang).
@@ -19154,7 +19180,7 @@ function hdCardEdit(id) {
   else if (!/^BEO\/FB\//.test(String(it.id))) tOpts = EV_TYPE_OPTS.map(x => ({ v: x.v, l: x.l }));
   const hasType = W ? !!lane : tOpts.length > 0, pm0 = (p.mm && p.mm[0]) || null, curM = pm0 ? (pm0.m === 'Card' ? 'Credit / Debit Card' : pm0.m) : '', curN = pm0 ? (pm0.n || '') : '';
   const showPay = p.paid > 0 || it.payStatus === 'Paid' || p.unknown;
-  openForm({ cancelLabel: hl('BatalCancel'), title: hl('Ubah kartu tamuEdit guest card'), submitLabel: hl('Simpan perubahanSave changes'), btn: 'btn-emerald', wide: true,
+  openForm({ noEnter: 1, cancelLabel: hl('BatalCancel'), title: hl('Ubah kartu tamuEdit guest card'), submitLabel: hl('Simpan perubahanSave changes'), btn: 'btn-emerald', wide: true,
     values: { guest: it.guest || '', evType: it.evType || 'EVN', parent: it.pe || '', phone: it.phone || '', email: it.gEmail || '', stay: it.gStay || '', nat: it.gNat || '', pax: it.pax, time: it.time || '', price: showPrice ? p.total : '', dietary: it.dietary || '', staff: it.staff || '', note: it.h.note || '', payMeth: curM, payRef: curN },
     fields: [
       { type: 'html', name: 'ceInfo', html: '<div class="hd-ro" style="background:#1e293b;border-color:#334155;color:#e2e8f0">' + (W ? 'WALK-IN · ' : '') + esc(it.name || '') + (IH ? ' · INHOUSE ' + esc(it.room) : OS ? ' · OUTSIDER' : '') + ' · ' + esc(it.h.st ? hst(it.h.st) : hm('Belum datangNot arrived')) + '</div>' },
@@ -19558,7 +19584,7 @@ function hdClick(e) {
   if (hdMapClick(a, b, id)) return;
   if (a === 'f') { HD.f = b.dataset.v; hdRender(true); }
   else if (a === 'dprev') hdSetDate(hdShift(-1)); else if (a === 'dnext') hdSetDate(hdShift(1)); else if (a === 'dtoday') hdSetDate(HD.today || todayStr());
-  else if (a === 'refresh') hdSetDate(HD.date);
+  else if (a === 'refresh') hdRefresh(b);
   else if (a === 'print') hdPrint();
   else if (a === 'ob') obOpen();
   else if (a === 'lane') { HD.lane = b.dataset.v; HD.f = 'all'; hdRender(true); }
@@ -19844,12 +19870,23 @@ function wkToggle() {
   show('room', ih); show('stay', !ih); ['email', 'phone', 'price', 'source', 'payStatus'].forEach(n => show(n, !plainIh));
   { const ps = q('payStatus'), paid = !plainIh && !!ps && ps.value === 'Paid'; show('payMeth', paid); show('payRef', paid); }
   const rm = q('room'), gu = q('guest'); if (rm) { rm.required = ih; if (!ih) rm.value = ''; } if (gu) gu.required = !ih;
-  const box = $('wkIhBox'); if (box) box.classList.toggle('hidden', !ih);
+  const box = $('wkIhBox'); if (box) box.classList.toggle('hidden', !ih); { const ab = $('wkApplyBox'); if (ab) ab.classList.toggle('hidden', !ih); }
   if (plainIh) { const ag = q('agentId'); if (ag) { ag.parentElement.classList.add('hidden'); ag.required = false; } } else evSrcToggle();
 }
 /** Room Charge di form Walk-in: referensi terisi nomor kamar tamu Inhouse (bila masih kosong). */
 function wkPayMeth() { const root = $('formFields'), q = n => root && root.querySelector('[data-f="' + n + '"]'), m = q('payMeth'), r = q('payRef'), rm = q('room'), g = q('gType'); if (m && r && g && g.value === 'IH' && m.value === 'Room Charge' && !r.value.trim() && rm && rm.value.trim()) r.value = (HD_EN ? 'Room ' : 'Kamar ') + rm.value.trim(); }
 /** Cari tamu In-House menurut nomor kamar (tanggal walk-in) dan isi kartu tamu otomatis: nama, kebangsaan, pax (kolom yang sudah diubah manual tidak ditimpa). */
+/** Tombol "Terapkan" di bawah nomor kamar: cari tamu In-House dan isi kartu (tanpa menyimpan apa pun). */
+async function wkApply() {
+  const root = $('formFields'), rm = root && root.querySelector('[data-f="room"]'), b = $('wkApply'), m = $('wkApplyMsg'); if (!rm || !FORM || !FORM.wk || !b) return;
+  if (!rm.value.trim()) { if (m) { m.className = 'text-[11px] text-amber-300'; m.textContent = xM('Isi nomor kamar dulu.', 'Enter the room number first.'); } rm.focus(); return; }
+  b.disabled = true; if (!(FORM.wk.res && FORM.wk.res.found && FORM.wk.room === rm.value.trim())) { FORM.wk.room = ''; FORM.wk.res = null; }   /* sudah ketemu untuk kamar ini = pakai hasilnya (Enter memicu 'change' + Terapkan sekaligus) */
+  try {
+    const r = await wkRoomLookup();
+    if (m && r) { m.className = 'text-[11px] ' + (r.found ? 'text-emerald-300' : 'text-amber-300'); m.textContent = r.found ? xM('✓ Data tamu terisi — periksa, lalu klik Simpan tamu.', '✓ Guest filled in — check it, then click Save guest.') : xM('Kamar tidak ada di daftar In-House tanggal ini — isi nama tamu manual.', 'Room not in the In-House list for this date — enter the name manually.'); }
+  } finally { b.disabled = false; }
+}
+const wkEnter = t => { if (t && t.dataset && t.dataset.f === 'room') { wkApply(); return true; } return false; };
 async function wkRoomLookup() {
   const root = $('formFields'), q = n => root && root.querySelector('[data-f="' + n + '"]'), rm = q('room'), box = $('wkIhBox'); if (!rm || !FORM || !FORM.wk) return null;
   const room = rm.value.trim(), W = FORM.wk; if (!room) { W.res = null; W.room = ''; if (box) box.innerHTML = ''; return null; }
@@ -19879,6 +19916,7 @@ async function wkForm(c) {
     { name: 'guest', label: hl('Nama tamuGuest name'), req: true },
     { name: 'gType', label: hl('Tamu: Inhouse / OutsiderGuest: Inhouse / Outsider'), type: 'select', change: 'wk-kind', options: [{ v: 'OS', l: 'Outsider' }, { v: 'IH', l: 'Inhouse' }] },
     { name: 'room', label: hl('Nomor kamar (Inhouse)Room number (Inhouse)'), change: 'wk-room', placeholder: hl('mis. 1203e.g. 1203'), hint: hl('Wajib. Nama, kebangsaan & pax terisi otomatis dari In-House Guest.Required. Name, nationality & pax are filled in from In-House Guest.') },
+    { type: 'html', name: 'wkApplyF', html: hl('<div id="wkApplyBox" class="hidden flex flex-wrap items-center gap-2 -mt-2"><button type="button" id="wkApply" class="btn btn-amber btn-sm"><i class="fa-solid fa-check"></i> \uE000Terapkan\uE001Apply\uE002</button><span id="wkApplyMsg" class="text-[11px] text-slate-400">\uE000Ketik nomor kamar lalu klik Terapkan (atau Enter) untuk mengisi data tamu. Tamu baru tersimpan hanya saat Anda klik Simpan tamu.\uE001Type the room number, then click Apply (or press Enter) to fill in the guest. The guest is saved only when you click Save guest.\uE002</span></div>') },
     { type: 'html', name: 'wkIhBoxF', html: '<div id="wkIhBox" class="hidden"></div>' },
     ...(c.lane ? [{ name: 'evType', label: hl('\uE000Jenis acara\uE001Type of event\uE002'), type: 'select', options: wkTypeOpts(c.lane) }] : []),
     ...(c.lane && (c.parents || []).length ? [{ name: 'parent', label: hl('\uE000Masuk ke event\uE001Join event\uE002'), type: 'select', change: 'wk-parent', options: [{ v: '', l: hl('\uE000— tidak ke event tertentu —\uE001— no specific event —\uE002') }].concat(c.parents) }] : []),
@@ -19900,7 +19938,7 @@ async function wkForm(c) {
   if (!q) fields.push({ name: 'tbl', label: hl('No. mejaTable no.'), max: 24 }, { name: 'status', label: 'Status', type: 'select', options: [{ v: '1', l: hl('Datang sekarang (langsung di meja)Arrived now') }, { v: '0', l: hl('Hanya pesan mejaReserve table only') }] });
   fields.push({ name: 'time', label: hl('JamTime'), type: 'time' }, { name: 'note', label: hl('Catatan (permintaan, dll.)Note (requests, etc.)'), type: 'textarea', full: 1 });
   const dt = c.date || todayStr(), nowT = c.time || '19:00';
-  openForm({ cancelLabel: hl('BatalCancel'), title: c.title || hl('Tamu Walk-inWalk-in guest'), submitLabel: hl('Simpan tamuSave guest'), btn: 'btn-emerald', wide: true,
+  openForm({ noEnter: 1, onEnter: wkEnter, cancelLabel: hl('BatalCancel'), title: c.title || hl('Tamu Walk-inWalk-in guest'), submitLabel: hl('Simpan tamuSave guest'), btn: 'btn-emerald', wide: true,
     values: { parent: (c.parents || []).length === 1 ? c.parents[0].v : '', evType: (() => { const p0 = (c.parents || []).length === 1 ? c.parents[0] : null, o = wkTypeOpts(c.lane || ''); return p0 && p0.t && o.some(x => x.v === p0.t) ? p0.t : 'EVN'; })(), guest: '', gType: 'OS', pax: c.cap || 2, time: nowT, status: '1', price: '', note: '', source: 'Direct', createdBy: S.user.name, staff: S.user.name, tbl: label, date: dt, payStatus: 'Unpaid', payMeth: 'Cash', payRef: '' },
     fields: fields,
     onSubmit: async f => {
@@ -19926,6 +19964,7 @@ async function wkForm(c) {
       await c.onSaved(r, base);
     } });
   FORM.wk = { date: dt, room: '', res: null, parents: c.parents || [], lane: c.lane || '' };
+  { const ab = $('wkApply'); if (ab) ab.addEventListener('click', wkApply); }
   const root = $('formFields'); const px0 = root && root.querySelector('[data-f="pax"]'); if (px0) px0.dataset.auto = '1';   /* pax bawaan boleh ditimpa data In-House sampai diubah manual */ if (root) root.addEventListener('input', function wkIn(ev) { const t = ev.target; if (t && t.dataset && t.dataset.auto) t.dataset.auto = ''; if (!document.body.contains(root.querySelector('[data-f="gType"]') || document.body)) root.removeEventListener('input', wkIn); });
   const dEl = root && root.querySelector('[data-f="date"]'); if (dEl) dEl.addEventListener('change', () => { if (FORM && FORM.wk) { FORM.wk.date = dEl.value || FORM.wk.date; FORM.wk.room = ''; FORM.wk.res = null; } });
   wkToggle();
@@ -20838,7 +20877,7 @@ function ihWalkForm() {
     { name: 'tbl', label: hl('\uE000No. meja\uE001Table no.\uE002') }, { name: 'waiter', label: 'Waiter in charge', list: st },
     { name: 'stay', label: hl('\uE000Hotel tempat menginap\uE001Hotel stay\uE002') }, { name: 'phone', label: hl('\uE000No. telepon\uE001Phone no.\uE002'), type: 'tel' }, { name: 'email', label: 'Email', type: 'email' },
     { name: 'remark', label: hl('\uE000Catatan (alergi, komplimen, diskon, dll.)\uE001Remark (allergy, complimentary, discount, etc.)\uE002'), type: 'textarea', rows: 2, full: 1, max: 300 }];
-  openForm({ title: hl('\uE000Tambah Tamu Walk-in (' + IH_SV[IH.svc][0] + ')\uE001Add Walk-in Guest (' + IH_SV[IH.svc][1] + ')\uE002'), cancelLabel: hl('\uE000Batal\uE001Cancel\uE002'), submitLabel: hl('\uE000Simpan\uE001Save\uE002'), values: { kind: 'OS', pax: 2, src: '' }, fields: fields,
+  openForm({ noEnter: 1, title: hl('\uE000Tambah Tamu Walk-in (' + IH_SV[IH.svc][0] + ')\uE001Add Walk-in Guest (' + IH_SV[IH.svc][1] + ')\uE002'), cancelLabel: hl('\uE000Batal\uE001Cancel\uE002'), submitLabel: hl('\uE000Simpan\uE001Save\uE002'), values: { kind: 'OS', pax: 2, src: '' }, fields: fields,
     onSubmit: async f => {
       if (f.kind === 'OS' && !String(f.src || '').trim()) { toast(hm('\uE000Pilih sumber booking untuk tamu Outsider.\uE001Select the booking source for the Outsider guest.\uE002'), 'error'); return false; }
       const p = { date: IH.date, svc: IH.svc, guest: f.guest, kind: f.kind, src: f.kind === 'OS' ? f.src : '', nat: f.nat, pax: Number(f.pax) || 1, tbl: f.tbl, waiter: f.waiter, stay: f.stay, phone: f.phone, email: f.email, remark: f.remark };
