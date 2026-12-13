@@ -539,7 +539,7 @@
 .xp-box{background:#0b1220;border:1px solid #475569;border-radius:12px;padding:8px 10px;margin:6px 0;display:grid;gap:6px}.xp-h{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;color:#f1f5f9}.xp-st{font-size:10px;font-weight:900;border-radius:999px;padding:2px 9px;border:1px solid}.xp-st.wait{background:#78350f;border-color:#f59e0b;color:#fde68a}.xp-st.ok{background:#064e3b;border-color:#10b981;color:#a7f3d0}.xp-st.bad{background:#4c0519;border-color:#be123c;color:#fecdd3}
 .xp-tot{font-size:16px;font-weight:900;color:#fde68a}.xp-tot small{font-size:10px;font-weight:600;color:#94a3b8}.xp-eb{font-size:10px;font-weight:800;border-radius:6px;padding:1px 6px;background:#0c4a6e;color:#bae6fd}.xp-hold{font-size:11px;color:#cbd5e1}.xp-r{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.xp-r .hd-btn{flex:none;min-height:34px;padding:0 10px;font-size:12px}.xp-link{flex:1;min-width:0;min-height:36px}.xp-undo{min-height:28px!important;margin-left:6px}
 .xp-pk{border:1px solid #334155;border-radius:12px;padding:10px;margin-bottom:10px;background:#0f172a}
-.hd-btn.hd-del{flex:0 0 auto;min-width:0;padding:6px 11px;color:#fecdd3;border-color:#be123c;background:#1f0a12}.hd-btn.hd-del:hover{background:#4c0519}.hd-btn.hd-ed{flex:0 0 auto;min-width:0;padding:6px 11px;color:#bae6fd;border-color:#0369a1;background:#0b1e2e}.hd-btn.hd-ed:hover{background:#0c4a6e}.hd-flag.wl{background:#064e3b;border-color:#10b981;color:#a7f3d0}.hd-flag.ob{background:#0c4a6e;border-color:#38bdf8;color:#bae6fd}.hd-flag.occ{background:#4a044e;border-color:#e879f9;color:#f5d0fe}.hd-obn{background:#ef4444;color:#fff;border-radius:999px;padding:0 7px;font-size:11px;font-weight:900;margin-left:5px}
+.hd-btn.hd-del{flex:0 0 auto;min-width:0;padding:6px 11px;color:#fecdd3;border-color:#be123c;background:#1f0a12}.hd-btn.hd-del:hover{background:#4c0519}.hd-btn.hd-ed{flex:0 0 auto;min-width:0;padding:6px 11px;color:#bae6fd;border-color:#0369a1;background:#0b1e2e}.hd-btn.hd-ed:hover{background:#0c4a6e}.hd-flag.wl{background:#064e3b;border-color:#10b981;color:#a7f3d0}.hd-flag.ob{background:#0c4a6e;border-color:#38bdf8;color:#bae6fd}.hd-flag.occ{background:#4a044e;border-color:#e879f9;color:#f5d0fe}.hd-obn{background:#ef4444;color:#fff;border-radius:999px;padding:0 7px;font-size:11px;font-weight:900;margin-left:5px}.hd-obn small{font-size:9px;font-weight:900;margin-left:4px;letter-spacing:.04em}.hd-onl.has-new{border-color:#ef4444;box-shadow:0 0 0 1px #ef4444}@media (prefers-reduced-motion:no-preference){.hd-obn.pulse{animation:obnp 1.4s ease-in-out infinite}@keyframes obnp{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.65)}50%{box-shadow:0 0 0 7px rgba(239,68,68,0)}}}
 .ob-head{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.ob-pill{font-size:12px;font-weight:800;border-radius:999px;padding:4px 12px;border:1px solid}.ob-pill.on{background:#064e3b;border-color:#10b981;color:#a7f3d0}.ob-pill.off{background:#3f3f46;border-color:#71717a;color:#e4e4e7}.ob-pill.warn{background:#78350f;border-color:#f59e0b;color:#fde68a}
 .ob-link{display:flex;gap:6px;align-items:center}.ob-link .inp{flex:1;min-width:0}.ob-hint{font-size:11px;color:#94a3b8;margin:4px 0 10px}
 .ob-list{display:grid;gap:6px;max-height:42vh;overflow:auto;padding-right:2px}
@@ -723,7 +723,7 @@
       <button data-act="tab" data-tab="revenue" data-mod="revenue" id="nav-revenue" class="nav-btn"><i class="fa-solid fa-sack-dollar w-4 text-emerald-400"></i><span>&#xE000;Rincian Pendapatan per Outlet&#xE001;Revenue Detail per Outlet&#xE002;</span></button>
       <button data-act="tab" data-tab="qaAudit" data-mod="qaAudit" id="nav-qaAudit" class="nav-btn"><i class="fa-solid fa-award w-4 text-emerald-400"></i><span>&#xE000;Audit Kualitas Bintang 5 (QA)&#xE001;5-Star Quality Audit (QA)&#xE002;</span></button>
       <button data-act="tab" data-tab="events" data-mod="events" id="nav-events" class="nav-btn"><i class="fa-solid fa-calendar-days w-4"></i><span>&#xE000;Kalender Event / BEO-Invoice&#xE001;Event Calendar / BEO-Invoice&#xE002;</span></button>
-      <button data-act="tab" data-tab="hostdesk" id="nav-hostdesk" class="nav-btn hidden"><i class="fa-solid fa-bell-concierge w-4"></i><span>&#xE000;Meja Hostess&#xE001;Hostess Desk&#xE002;</span></button>
+      <button data-act="tab" data-tab="hostdesk" id="nav-hostdesk" class="nav-btn hidden"><i class="fa-solid fa-bell-concierge w-4"></i><span>&#xE000;Meja Hostess&#xE001;Hostess Desk&#xE002;</span><span class="hd-obn hidden" id="navObN" style="margin-left:auto"></span></button>
       <button data-act="tab" data-tab="inhouse" id="nav-inhouse" class="nav-btn hidden"><i class="fa-solid fa-people-roof w-4"></i><span>&#xE000;Tamu In-House&#xE001;In-House Guest&#xE002;</span></button>
       <button data-act="tab" data-tab="evpl" id="nav-evpl" class="nav-btn hidden"><i class="fa-solid fa-scale-balanced w-4"></i><span>&#xE000;Laba Rugi Event&#xE001;Event P&amp;L&#xE002;</span></button>
       <button data-act="tab" data-tab="feedback" data-mod="feedback" id="nav-feedback" class="nav-btn"><i class="fa-solid fa-comments w-4 text-rose-400"></i><span>&#xE000;Masukan Tamu &amp; Insiden&#xE001;Guest Feedback &amp; Incident&#xE002;</span></button>
@@ -1969,7 +1969,7 @@ function langStatic(root) {
 function langSwitchUi() {
   document.querySelectorAll('.langsw [data-lang-set]').forEach(b => { const on = b.dataset.langSet === LANG; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
 }
-function langApply() { document.documentElement.lang = LANG === 'id' ? 'id' : 'en'; langStatic(); langSwitchUi(); try { if (typeof ONS !== 'undefined' && ONS.cfg && $('onsBody') && $('onsBody').dataset.k !== LANG) onsRender(); } catch (e) { /* senyap */ } try { if (typeof XPS !== 'undefined' && XPS.cfg && $('xpsBody') && $('xpsBody').dataset.k !== LANG) xpsRender(); } catch (e) { /* senyap */ } try { if (typeof XDK !== 'undefined' && XDK.st && $('xdkBody') && $('xdkBody').dataset.k !== LANG) xdkRender(); } catch (e) { /* senyap */ } }
+function langApply() { document.documentElement.lang = LANG === 'id' ? 'id' : 'en'; langStatic(); langSwitchUi(); try { if (typeof ONS !== 'undefined' && ONS.cfg && $('onsBody') && $('onsBody').dataset.k !== LANG) onsRender(); } catch (e) { /* senyap */ } try { if (typeof XPS !== 'undefined' && XPS.cfg && $('xpsBody') && $('xpsBody').dataset.k !== LANG) xpsRender(); } catch (e) { /* senyap */ } try { if (typeof XDK !== 'undefined' && XDK.st && $('xdkBody') && $('xdkBody').dataset.k !== LANG) xdkRender(); } catch (e) { /* senyap */ } try { OBP.todoN != null && obpBadge(); } catch (e) { /* senyap */ } }
 function langSet(l) {
   if (LANGS.indexOf(l) < 0 || l === LANG) return;
   LANG = l; try { localStorage.setItem(LANG_KEY, l); } catch (e) { /* tanpa penyimpanan */ }
@@ -2519,7 +2519,7 @@ async function logout() {
 }
 
 /** Interval auto-refresh (5/10/15 menit) dari server; tampil di footer sidebar dan dipakai penyegaran modul terbuka. */
-const APP_BUILD = '13Dec-2345', APP_BUILD_NO = 202612132345;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
+const APP_BUILD = '14Dec-0045', APP_BUILD_NO = 202612140045;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
 (function () { const v = document.getElementById('loginVer'); if (v) v.textContent = APP_BUILD; const c = document.getElementById('loginCopy'); if (c) { const y = new Date().getFullYear(); c.textContent = '2026' + (y > 2026 ? '\u2013' + y : '') + ' I Putu Ananta Putra Negara'; } })();   // layar login: versi + hak cipta
 /* Deteksi versi baru: lihat checkNewBuild() */   // penanda versi: dipakai untuk memastikan file terbaru sudah aktif (tampil di header, di samping nama resort)
 (function () {   // Login: ukur bagian layar yang BENAR-BENAR terlihat. Di Google Sites iframe aplikasi bisa lebih tinggi dari layar HP sehingga bagian bawah kartu (kotak akun Training) tersembunyi; IntersectionObserver (lintas-origin) memberi area yang terlihat, lalu kartu dipadatkan agar muat di sana. Di APK / jendela penuh hasilnya 0 sehingga tampilan tidak berubah. Murni pengukuran, tanpa touch handler.
@@ -18763,7 +18763,7 @@ function hdMsg(e) { return hm(String((e && e.message) || e || '').replace(/^(Err
 
 function hdApply(r) {
   HD.today = r.today || HD.today; HD.canEdit = !!r.canEdit; HD.canCard = !!r.canCard; HD.canOb = !!r.canOb; const nm = hdMin(String(r.now || '').slice(11, 16)); if (nm != null) { HD.base = nm; HD.baseAt = Date.now(); }
-  HD.stamp = r.stamp || ''; HD.fv = r.fv || ''; HD.canLayout = !!r.canLayout; if (r.items) hdObWatch(r.items); if (r.items) { HD.items = Object.keys(HD.pend).length ? r.items.map(x => HD.pend[x.id] ? (HD.items.find(y => y.id === x.id) || null) : x).filter(Boolean) : r.items; /* item yang sedang diproses & sudah dihapus lokal (mis. booking online ditolak) tidak boleh muncul lagi dari polling */ HD.layout = r.layout || null; const ar = HD.layout && HD.layout.areas || []; if (!ar.some(a => a.id === HD.area)) HD.area = ar[0] ? ar[0].id : ''; if (HD.sel && !HD.items.some(i => i.id === HD.sel)) HD.sel = ''; }
+  const fv0 = HD.fv; HD.stamp = r.stamp || ''; HD.fv = r.fv || ''; if (HD.fv && HD.fv !== fv0) setTimeout(() => { try { obpPoll(); } catch (e) { /* senyap */ } }, 300); HD.canLayout = !!r.canLayout; if (r.items) hdObWatch(r.items); if (r.items) { HD.items = Object.keys(HD.pend).length ? r.items.map(x => HD.pend[x.id] ? (HD.items.find(y => y.id === x.id) || null) : x).filter(Boolean) : r.items; /* item yang sedang diproses & sudah dihapus lokal (mis. booking online ditolak) tidak boleh muncul lagi dari polling */ HD.layout = r.layout || null; const ar = HD.layout && HD.layout.areas || []; if (!ar.some(a => a.id === HD.area)) HD.area = ar[0] ? ar[0].id : ''; if (HD.sel && !HD.items.some(i => i.id === HD.sel)) HD.sel = ''; }
 }
 async function hdFetch(force) {   // batas waktu 25 dtk: panggilan yang macet (sinyal putus / Apps Script lambat) tidak boleh menghentikan sinkron selamanya
   const t0 = Date.now(); let tm; const r = await Promise.race([quietCall('apiHostGet', HD.date, force ? '' : HD.stamp, force ? '' : HD.fv), new Promise((_, rej) => { tm = setTimeout(() => rej(new Error('\uE000Server tidak menjawab.\uE001The server did not respond.\uE002')), 25000); })]).finally(() => clearTimeout(tm));
@@ -18972,7 +18972,7 @@ function hdRender(force) {
   HD.dirty = false;
   const c = hdCounts(); if (!HD.lane) HD.lane = 'reg'; const cs = HD.view === 'list' ? hdCounts(HD.items.filter(it => hdLane(it) === HD.lane)) : c;   // tile & filter mengikuti kolom yang dipilih
   hdLaneUi();
-  { const ob = $('hdObN'); if (ob) { ob.textContent = c.obp || ''; ob.classList.toggle('hidden', !c.obp); } }
+  obpBadge(c.obp);
   $('hdRo').innerHTML = hdWtrDl() + (HD.canEdit ? '' : hl('<div class="hd-ro"><i class="fa-solid fa-eye"></i> \uE000Mode lihat saja — akun ini tidak punya izin Edit Hostess Desk.\uE001View only — this account has no Hostess Desk edit permission.\uE002</div>'));
   $('hdTiles').innerHTML = [[hl('\uE000Reservasi\uE001Bookings\uE002'), cs.all], ['Pax booking', cs.pax], [hl('\uE000Pax hadir\uE001In\uE002'), cs.paxIn], [hl('\uE000Belum datang\uE001Waiting\uE002'), cs.wait + ' · ' + cs.paxWait + ' pax'], [hl('\uE000Terlambat\uE001Late\uE002'), cs.late], [hl('\uE000Sisa tagihan\uE001Balance due\uE002'), cs.bal ? idr(cs.bal) : hl('\uE000Lunas\uE001Paid\uE002')]].concat(cs.paxIH + cs.paxOS > 0 ? [[hl('\uE000Pax Inhouse · Outsider\uE001Inhouse · Outsider pax\uE002'), cs.paxIH + ' · ' + cs.paxOS]] : []).concat(cs.wkIH + cs.wkOS > 0 ? [[hl('\uE000Walk-in (IH · OS)\uE001Walk-in (IH · OS)\uE002'), (cs.wkIH + cs.wkOS) + ' (' + cs.wkIH + ' · ' + cs.wkOS + ')']] : []).map(t => '<div class="hd-tile"><b>' + esc(t[1]) + '</b><span>' + esc(t[0]) + '</span></div>').join('');
   $('hdChips').innerHTML = [['all', hl('\uE000Semua\uE001All\uE002'), cs.all], ['wait', hl('\uE000Belum datang\uE001Waiting\uE002'), cs.wait], ['here', hl('\uE000Di dalam\uE001Inside\uE002'), cs.here], ['late', hl('\uE000Terlambat\uE001Late\uE002'), cs.late], ['unpaid', hl('\uE000Belum lunas\uE001Unpaid\uE002'), cs.unpaid], ['done', hl('\uE000Selesai\uE001Done\uE002'), cs.done], ['ns', 'No-show', cs.ns]].concat(cs.xpw ? [['xpw', hl('\uE000Menunggu bayar\uE001Awaiting payment\uE002'), cs.xpw]] : []).concat(cs.obp ? [['obp', hl('Online menungguOnline pending'), cs.obp]] : [])
@@ -19299,6 +19299,7 @@ function obHeadHtml() {
     '<div class="ob-hint">' + hl('Pasang tautan ini di Google Business Profile (Booking link), Instagram, WhatsApp, dan kartu meja.Put this link on your Google Business Profile (booking link), Instagram, WhatsApp and table cards.') + '</div>';
 }
 async function obOpen() {
+  OBP.unseen = {}; obpBadge();
   let r; try { r = await call('apiObGet'); } catch (e) { htoast(hdMsg(e), 'error'); return; }
   OB.cfg = r.cfg; OB.list = r.list; OB.url = r.url; OB.outlet = r.outlet || ''; OB.canCfg = !!r.canCfg; OB.canDec = !!r.canDecide;
   const fields = [{ type: 'html', html: '<div id="obBox">' + obHeadHtml() + '<div class="ob-list" id="obList">' + obListHtml() + '</div></div>' }];
@@ -22777,20 +22778,30 @@ setTimeout(() => { nbLoadSeen(); if (nbIsNew()) nbPill(); checkNewBuild(true); }
  *  baru dibaca bila ada perubahan. Booking yang masuk setelah pengecekan terakhir di perangkat ini memunculkan pop-up (seperti pop-up "Versi baru");
  *  saat aplikasi dibuka, booking yang masih menunggu tindak lanjut (Payment Link / persetujuan) diingatkan satu kali.
  * ===================================================================== */
-const OBP_KEY = 'fbObpSeen', OBP = { v: '', seen: '', busy: 0, first: true, queue: null, retry: 0 };
+const OBP_KEY = 'fbObpSeen', OBP = { v: '', seen: '', busy: 0, first: true, queue: null, retry: 0, todoN: null, unseen: {} };
 (function () { try { OBP.seen = localStorage.getItem(OBP_KEY) || ''; } catch (e) { OBP.seen = ''; } })();
 function obpSave() { try { localStorage.setItem(OBP_KEY, OBP.seen || ''); } catch (e) { /* tanpa penyimpanan */ } }
 function obpOn() { return !!(S.user && perm('events.host')); }
-function obpReset() { OBP.v = ''; OBP.first = true; OBP.queue = null; setTimeout(obpPoll, 1200); }
+function obpReset() { OBP.v = ''; OBP.first = true; OBP.queue = null; OBP.todoN = null; OBP.unseen = {}; obpBadge(); setTimeout(obpPoll, 1200); }
+/* Penanda di tombol "Online" (Hostess Desk) dan menu Hostess Desk: angka = booking online yang menunggu tindak lanjut (semua tanggal, mulai hari ini) + booking baru yang belum dibuka;
+ * tanda "BARU/NEW" + denyut muncul selama ada booking masuk yang belum dilihat lewat tombol Online. Terhapus saat daftar Online dibuka. */
+function obpBadge(fallback) {
+  const un = Object.keys(OBP.unseen), extra = un.filter(k => OBP.unseen[k] !== 'PENDING').length, known = OBP.todoN != null;
+  const n = known ? (OBP.todoN || 0) + extra : (Number(fallback) || 0);
+  const html = n ? n + (un.length ? ' <small>' + xM('BARU', 'NEW') + '</small>' : '') : '';
+  ['hdObN', 'navObN'].forEach(id => { const e = $(id); if (!e) return; if (e.dataset.h !== html) { e.dataset.h = html; e.innerHTML = html; } e.classList.toggle('hidden', !n); e.classList.toggle('pulse', !!(n && un.length)); });
+  const b = $('hdObBtn'); if (b) b.classList.toggle('has-new', !!(n && un.length));
+}
 async function obpPoll() {
   if (OBP.busy || document.hidden || !obpOn()) return;
   OBP.busy = 1;
   try {
     const r = await quietCall('apiObPing', OBP.v, OBP.seen);
     if (!r || r.same) return;
-    OBP.v = r.v || '';
+    OBP.v = r.v || ''; OBP.todoN = (r.todo && r.todo.n) || 0;
     if (!OBP.seen && r.now) { OBP.seen = r.now; obpSave(); }                      // perangkat baru: mulai dari sekarang, riwayat lama tidak dimunculkan
     const fresh = (r.fresh || []).filter(b => b.at > OBP.seen), todo = r.todo || { n: 0, items: [] };
+    fresh.forEach(b => { OBP.unseen[b.code] = b.st; }); obpBadge();
     if (fresh.length) { OBP.queue = { kind: 'new', items: fresh, n: Math.max(fresh.length, todo.n || 0), todo: todo.n || 0 }; }
     else if (OBP.first && todo.n > 0 && !OBP.queue) { OBP.queue = { kind: 'todo', items: todo.items || [], n: todo.n, todo: todo.n }; }
     OBP.first = false;
