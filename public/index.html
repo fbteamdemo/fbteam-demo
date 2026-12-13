@@ -536,6 +536,9 @@
 .hd-pax{margin-left:auto;text-align:right;font-weight:900;color:#fcd34d;font-size:26px;line-height:1}.hd-pax small{display:block;font-size:10px;color:#94a3b8;font-weight:700}
 .hd-flags{display:flex;flex-wrap:wrap;gap:6px}.hd-flag{font-size:12px;font-weight:800;border-radius:8px;padding:3px 8px;background:#0f172a;border:1px solid #475569;color:#e2e8f0}
 .hd-flag.diet{background:#4c0519;border-color:#be123c;color:#fecdd3}.hd-flag.late{background:#78350f;border-color:#f59e0b;color:#fde68a}
+.xp-box{background:#0b1220;border:1px solid #475569;border-radius:12px;padding:8px 10px;margin:6px 0;display:grid;gap:6px}.xp-h{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;color:#f1f5f9}.xp-st{font-size:10px;font-weight:900;border-radius:999px;padding:2px 9px;border:1px solid}.xp-st.wait{background:#78350f;border-color:#f59e0b;color:#fde68a}.xp-st.ok{background:#064e3b;border-color:#10b981;color:#a7f3d0}.xp-st.bad{background:#4c0519;border-color:#be123c;color:#fecdd3}
+.xp-tot{font-size:16px;font-weight:900;color:#fde68a}.xp-tot small{font-size:10px;font-weight:600;color:#94a3b8}.xp-eb{font-size:10px;font-weight:800;border-radius:6px;padding:1px 6px;background:#0c4a6e;color:#bae6fd}.xp-hold{font-size:11px;color:#cbd5e1}.xp-r{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.xp-r .hd-btn{flex:none;min-height:34px;padding:0 10px;font-size:12px}.xp-link{flex:1;min-width:0;min-height:36px}.xp-undo{min-height:28px!important;margin-left:6px}
+.xp-pk{border:1px solid #334155;border-radius:12px;padding:10px;margin-bottom:10px;background:#0f172a}
 .hd-btn.hd-del{flex:0 0 auto;min-width:0;padding:6px 11px;color:#fecdd3;border-color:#be123c;background:#1f0a12}.hd-btn.hd-del:hover{background:#4c0519}.hd-btn.hd-ed{flex:0 0 auto;min-width:0;padding:6px 11px;color:#bae6fd;border-color:#0369a1;background:#0b1e2e}.hd-btn.hd-ed:hover{background:#0c4a6e}.hd-flag.wl{background:#064e3b;border-color:#10b981;color:#a7f3d0}.hd-flag.ob{background:#0c4a6e;border-color:#38bdf8;color:#bae6fd}.hd-flag.occ{background:#4a044e;border-color:#e879f9;color:#f5d0fe}.hd-obn{background:#ef4444;color:#fff;border-radius:999px;padding:0 7px;font-size:11px;font-weight:900;margin-left:5px}
 .ob-head{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.ob-pill{font-size:12px;font-weight:800;border-radius:999px;padding:4px 12px;border:1px solid}.ob-pill.on{background:#064e3b;border-color:#10b981;color:#a7f3d0}.ob-pill.off{background:#3f3f46;border-color:#71717a;color:#e4e4e7}.ob-pill.warn{background:#78350f;border-color:#f59e0b;color:#fde68a}
 .ob-link{display:flex;gap:6px;align-items:center}.ob-link .inp{flex:1;min-width:0}.ob-hint{font-size:11px;color:#94a3b8;margin:4px 0 10px}
@@ -1626,6 +1629,19 @@
         <p class="text-[11px] text-slate-400">&#xE000;Halaman reservasi publik Santai Beach House (buka / jeda, jam & kuota, konfirmasi otomatis, tanggal tutup, tautan & foto). Daftar booking, setujui / tolak ada di tombol Online pada Meja Hostess.&#xE001;The public Santai Beach House booking page (open / pause, hours & capacity, auto-confirm, closed dates, link & photo). The booking list and approve / decline are on the Online button of the Hostess Desk.&#xE002;</p>
         <div id="onsBody" class="text-xs text-slate-400">&#xE000;Memuat…&#xE001;Loading…&#xE002;</div>
       </div>
+      <div id="xpsCard" class="glass-card p-5 rounded-xl space-y-3 hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-amber-400"><i class="fa-solid fa-tags"></i> &#xE000;Harga &amp; Promo (paket online)&#xE001;Pricing &amp; Promo (online packages)&#xE002;</h3>
+          <span class="flex flex-wrap gap-2"><button type="button" data-act="xps-save" class="btn btn-amber btn-sm perm-hide"><i class="fa-solid fa-floppy-disk"></i> &#xE000;Simpan Harga &amp; Promo&#xE001;Save Pricing &amp; Promo&#xE002;</button></span>
+        </div>
+        <p class="text-[11px] text-slate-400">&#xE000;Harga paket di halaman booking (Candle Light / Romantic / Dream Dinner, Cooking Class, New Year's Eve), diskon early bird, pajak &amp; service, jumlah slot dan tombol tampilkan paket. Pembayaran lewat Payment Link DOKU dicatat di kartu Hostess Desk.&#xE001;Package prices on the booking page (Candle Light / Romantic / Dream Dinner, Cooking Class, New Year's Eve), early-bird discount, tax &amp; service, slot count and the show-packages switch. DOKU Payment Link payments are recorded on the Hostess Desk card.&#xE002;</p>
+        <div id="xpsBody" class="text-xs text-slate-400">&#xE000;Memuat…&#xE001;Loading…&#xE002;</div>
+      </div>
+      <div id="xdkCard" class="glass-card p-5 rounded-xl space-y-3 hidden">
+        <h3 class="text-sm font-bold text-amber-400"><i class="fa-solid fa-credit-card"></i> Pembayaran DOKU (Checkout otomatis)DOKU payments (automatic Checkout)</h3>
+        <p class="text-[11px] text-slate-400">Isi Client ID dan Secret Key dari DOKU Dashboard (Integration > API Keys). Kunci hanya disimpan di server (bukan di Google Sheet) dan tidak pernah ditampilkan lagi. Setelah tersimpan, hostes bisa menekan "Buat link DOKU" di kartu Hostess Desk dan pembayaran dikenali otomatis. Biaya DOKU ditanggung Sadara: tamu hanya membayar total booking. Pakai Sandbox untuk uji, lalu ganti ke Production.Enter the Client ID and Secret Key from the DOKU Dashboard (Integration > API Keys). The keys are stored on the server only (not in the Google Sheet) and are never shown again. Once saved, hostesses can press "Create DOKU link" on the Hostess Desk card and payments are recognised automatically. DOKU fees are borne by Sadara: guests pay only the booking total. Use Sandbox to test, then switch to Production.</p>
+        <div id="xdkBody" class="text-xs text-slate-400"></div>
+      </div>
       <div id="ssCard" class="glass-card p-5 rounded-xl space-y-3 hidden">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-sm font-bold text-amber-400"><i class="fa-solid fa-plug"></i> &#xE000;Status Sumber Data &amp; Mode Mandiri&#xE001;Data Source Status &amp; Standalone Mode&#xE002;</h3>
@@ -1953,7 +1969,7 @@ function langStatic(root) {
 function langSwitchUi() {
   document.querySelectorAll('.langsw [data-lang-set]').forEach(b => { const on = b.dataset.langSet === LANG; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
 }
-function langApply() { document.documentElement.lang = LANG === 'id' ? 'id' : 'en'; langStatic(); langSwitchUi(); try { if (typeof ONS !== 'undefined' && ONS.cfg && $('onsBody') && $('onsBody').dataset.k !== LANG) onsRender(); } catch (e) { /* senyap */ } }
+function langApply() { document.documentElement.lang = LANG === 'id' ? 'id' : 'en'; langStatic(); langSwitchUi(); try { if (typeof ONS !== 'undefined' && ONS.cfg && $('onsBody') && $('onsBody').dataset.k !== LANG) onsRender(); } catch (e) { /* senyap */ } try { if (typeof XPS !== 'undefined' && XPS.cfg && $('xpsBody') && $('xpsBody').dataset.k !== LANG) xpsRender(); } catch (e) { /* senyap */ } try { if (typeof XDK !== 'undefined' && XDK.st && $('xdkBody') && $('xdkBody').dataset.k !== LANG) xdkRender(); } catch (e) { /* senyap */ } }
 function langSet(l) {
   if (LANGS.indexOf(l) < 0 || l === LANG) return;
   LANG = l; try { localStorage.setItem(LANG_KEY, l); } catch (e) { /* tanpa penyimpanan */ }
@@ -2166,7 +2182,7 @@ function api(name, ...args) {
   });
 }
 let CALL_N = 0, WROTE_N = 0, WROTE_DEL = false;   // CALL_N = panggilan server dimulai; WROTE_N = penulisan data yang berhasil
-const WRITE_API = /^api(Ob(Save|Decide)|EvBlock(Save|Delete)|EvSlot(Save|Delete)|EvPl(Save|Delete)|HostLayout(Save|Delete)|HostSwap|HostWalkin|Onb(SavePlan|Mark|Verify|Close|Review|Item|QuizSave|QuizDelete|QuizSubmit|SopSync)|Mq(QuizSave|Close|Delete|Start|Submit|Leave|Remind|Bank(Save|Status|Delete))|Save|ClearMySig|EventDecide|InvoiceRemind|Delete|Add|Submit|Decide|Cancel|Receive|LogBreakage|Roll|ResetOperational|ImportEmployees|SopSign|SopUnsign|SopDelete|SopImportSeed|HrdSign|HrdUnsign|HrdDelete|CostSold(Import|UploadDel)|Tfa(Enable|Disable|Enforce|Reset)|ChangePassword|Banquet(Save|Delete|SaveTemplate|ResetTemplate)|PlSave|BudgetSave|ForecastSave)/;
+const WRITE_API = /^api(Ob(Save|Decide)|Xp(Save|Pay|Doku(Save|Test|Link|Check))|EvBlock(Save|Delete)|EvSlot(Save|Delete)|EvPl(Save|Delete)|HostLayout(Save|Delete)|HostSwap|HostWalkin|Onb(SavePlan|Mark|Verify|Close|Review|Item|QuizSave|QuizDelete|QuizSubmit|SopSync)|Mq(QuizSave|Close|Delete|Start|Submit|Leave|Remind|Bank(Save|Status|Delete))|Save|ClearMySig|EventDecide|InvoiceRemind|Delete|Add|Submit|Decide|Cancel|Receive|LogBreakage|Roll|ResetOperational|ImportEmployees|SopSign|SopUnsign|SopDelete|SopImportSeed|HrdSign|HrdUnsign|HrdDelete|CostSold(Import|UploadDel)|Tfa(Enable|Disable|Enforce|Reset)|ChangePassword|Banquet(Save|Delete|SaveTemplate|ResetTemplate)|PlSave|BudgetSave|ForecastSave)/;
 /* ---------- penarikan data Google di latar belakang (pemanasan setelah login) ----------
  * Data dari link Google (Revenue, P&L, Budget Planner, DSR) ditarik otomatis begitu login. Saat modulnya dibuka, data sudah siap
  * dan tampil langsung. Pemanggilan yang sama yang masih berjalan ikut dipakai (tidak ditarik dua kali). Tombol Refresh / auto-refresh 5 menit /
@@ -2503,7 +2519,7 @@ async function logout() {
 }
 
 /** Interval auto-refresh (5/10/15 menit) dari server; tampil di footer sidebar dan dipakai penyegaran modul terbuka. */
-const APP_BUILD = '12Dec-1230', APP_BUILD_NO = 202612121230;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
+const APP_BUILD = '13Dec-2345', APP_BUILD_NO = 202612132345;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
 (function () { const v = document.getElementById('loginVer'); if (v) v.textContent = APP_BUILD; const c = document.getElementById('loginCopy'); if (c) { const y = new Date().getFullYear(); c.textContent = '2026' + (y > 2026 ? '\u2013' + y : '') + ' I Putu Ananta Putra Negara'; } })();   // layar login: versi + hak cipta
 /* Deteksi versi baru: lihat checkNewBuild() */   // penanda versi: dipakai untuk memastikan file terbaru sudah aktif (tampil di header, di samping nama resort)
 (function () {   // Login: ukur bagian layar yang BENAR-BENAR terlihat. Di Google Sites iframe aplikasi bisa lebih tinggi dari layar HP sehingga bagian bawah kartu (kotak akun Training) tersembunyi; IntersectionObserver (lintas-origin) memberi area yang terlihat, lalu kartu dipadatkan agar muat di sana. Di APK / jendela penuh hasilnya 0 sehingga tampilan tidak berubah. Murni pengukuran, tanpa touch handler.
@@ -2544,7 +2560,7 @@ function applyBoot(b) {
   S.repMap = repNorm(b.repMap); repMigrate(); repSeedOff(); repWatch(); S.settings = b.settings; S.dash = b.dashboard; S.invStat = b.dashboard && b.dashboard.inv || null; S.dashBoot = b.dashboard ? Date.now() : 0; try { invBarUpdate(); } catch (e) { /* senyap */ }
   if (b.hotel) hotelApply(b.hotel, true);
   trainingUi(b.training || null);
-  PULSE_OFF = !b.pulse; autoEverySet(b.autoEvery); applyBranding(); applyRole(); updateBell(); startLeavePoll(); warmStart(); autoSyncStart(); checkNewBuild(false);
+  PULSE_OFF = !b.pulse; autoEverySet(b.autoEvery); applyBranding(); applyRole(); updateBell(); startLeavePoll(); warmStart(); autoSyncStart(); checkNewBuild(false); obpReset();
   if (!HOTEL.legacy && !HOTEL.setup && canEdit('settings.branding')) setTimeout(() => hotelWizard(true), 700);
 }
 
@@ -8907,7 +8923,7 @@ LOADERS.settings = async function () {
   $('cfgName').value = S.branding.name || ''; $('cfgAddress').value = S.branding.address || ''; $('cfgPhone').value = S.branding.phone || '';
   $('cfgEmails').value = (S.settings && S.settings.briefingEmails) || ''; $('cfgCal').value = (S.settings && S.settings.calendarId) || '';
   $('cfgRevTab').value = (S.settings && S.settings.revenueTab) || ''; invCfgLoad(); $('cfgGuestId').value = (S.settings && S.settings.guestSheetId) || '';
-  renderUsers(); applyBranding(); secLoad(); srcLoad(); ssLoad(); shpLoad().catch(() => { }); trainLoad(); demoLoad(); diagRender(); settingsGate(); onsLoad();
+  renderUsers(); applyBranding(); secLoad(); srcLoad(); ssLoad(); shpLoad().catch(() => { }); trainLoad(); demoLoad(); diagRender(); settingsGate(); onsLoad(); xpsLoad(); xdkLoad();
   // bagian Branding & Konfigurasi hanya bisa diubah bila punya Edit pada "Logo, Branding & Pengaturan"; selain itu hanya dilihat
   const canB = canEdit('settings.branding');
   if ($('hpBtn')) $('hpBtn').classList.toggle('hidden', !canB);
@@ -18759,7 +18775,7 @@ async function hdFetch(force) {   // batas waktu 25 dtk: panggilan yang macet (s
  * Kolom ditentukan otomatis dari jenis event BEO. In-House dipasang apa adanya di kolom Regular Dining (semua fiturnya tetap), tanggal & pencarian dipakai bersama. */
 const HD_LANES = [{ k: 'reg', t: 'Inhouse', s: 'In-House · Walk-in', i: 'fa-utensils' }, { k: 'event', t: 'Santai Event', s: 'BBQ · Xmas · NYE', i: 'fa-champagne-glasses' }, { k: 'beach', t: 'Beach Dinner', s: 'Candle · Romantic · Dream', i: 'fa-umbrella-beach' }, { k: 'private', t: 'Private / Wedding', s: 'Wedding · Corporate · Birthday', i: 'fa-ring' }, { k: 'online', t: 'Online Booking', s: 'Web', i: 'fa-globe' }];
 const HD_BEACH = ['CDL', 'RMD', 'DRD'], HD_PRIV = ['WDD', 'CRP', 'BDY', 'CKT'];
-const hdLane = it => it.ob ? 'online' : it.walkin && it.wl ? ({ E: 'event', B: 'beach', P: 'private' }[it.wl] || 'reg') : HD_BEACH.indexOf(it.evType) >= 0 ? 'beach' : HD_PRIV.indexOf(it.evType) >= 0 ? 'private' : it.walkin ? ({ E: 'event', B: 'beach', P: 'private' }[it.wl] || 'reg') : 'event';
+const hdLane = it => it.ob && !it.ob.xp ? 'online' : it.walkin && it.wl ? ({ E: 'event', B: 'beach', P: 'private' }[it.wl] || 'reg') : HD_BEACH.indexOf(it.evType) >= 0 ? 'beach' : HD_PRIV.indexOf(it.evType) >= 0 ? 'private' : it.walkin ? ({ E: 'event', B: 'beach', P: 'private' }[it.wl] || 'reg') : 'event';
 const hdUnified = () => hasMod('events') && !!perm('events.host');
 const ihHubOn = () => S.tab === 'hostdesk' && hasMod('inhouse') && !!perm('inhouse');
 const ihActive = () => S.tab === 'inhouse' || (ihHubOn() && HD.view === 'list');
@@ -18871,7 +18887,8 @@ function hdVisible(noF) {
   const q = HD.q.trim().toLowerCase(), f = noF ? 'all' : HD.f;
   return HD.items.filter(it => {
     if (q && ((it.guest + ' ' + it.name + ' ' + it.h.tbl + ' ' + it.agent).toLowerCase().indexOf(q) < 0)) return false;
-    if (f === 'obp') return !!(it.ob && it.ob.st === 'PENDING');
+    if (f === 'obp') return !!(it.ob && !it.ob.xp && it.ob.st === 'PENDING');
+    if (f === 'xpw') return !!(it.ob && it.ob.xp && it.ob.xp.pay === 'WAIT');
     if (f === 'wait') return !it.h.st;
     if (f === 'here') return it.h.st === 'Arrived' || it.h.st === 'Seated';
     if (f === 'late') return hdLateMin(it) > 0;
@@ -18882,9 +18899,9 @@ function hdVisible(noF) {
   });
 }
 function hdCounts(items) {
-  const c = { all: (items || HD.items).length, wait: 0, here: 0, late: 0, unpaid: 0, done: 0, ns: 0, pax: 0, paxIn: 0, paxWait: 0, bal: 0, seated: 0, wkIH: 0, wkOS: 0, paxIH: 0, paxOS: 0, obp: 0 };
+  const c = { all: (items || HD.items).length, wait: 0, here: 0, late: 0, unpaid: 0, done: 0, ns: 0, pax: 0, paxIn: 0, paxWait: 0, bal: 0, seated: 0, wkIH: 0, wkOS: 0, paxIH: 0, paxOS: 0, obp: 0, xpw: 0 };
   (items || HD.items).forEach(it => {
-    const st = it.h.st; c.pax += it.pax; if (it.ob && it.ob.st === 'PENDING') c.obp++; if (it.gType === 'IH') c.paxIH += it.pax; else if (it.gType === 'OS') c.paxOS += it.pax; if (it.walkin) { if (it.gType === 'IH') c.wkIH++; else c.wkOS++; }
+    const st = it.h.st; c.pax += it.pax; if (it.ob && !it.ob.xp && it.ob.st === 'PENDING') c.obp++; if (it.ob && it.ob.xp && it.ob.xp.pay === 'WAIT') c.xpw++; if (it.gType === 'IH') c.paxIH += it.pax; else if (it.gType === 'OS') c.paxOS += it.pax; if (it.walkin) { if (it.gType === 'IH') c.wkIH++; else c.wkOS++; }
     if (!st) { c.wait++; c.paxWait += it.pax; } else if (st === 'NoShow') c.ns++; else { c.paxIn += hdArrPax(it); if (st === 'Done') c.done++; else c.here++; if (st === 'Seated') c.seated++; }
     if (hdLateMin(it) > 0) c.late++;
     if (st !== 'NoShow' && (it.pay.bal > 0 || it.pay.unknown)) { c.unpaid++; c.bal += it.pay.bal; }
@@ -18922,13 +18939,14 @@ function hdCard(it) {
   const diet = String(it.dietary || '').trim(), hasDiet = diet && !/^(-|none|tidak ada|no|n\/a)$/i.test(diet);
   const step = (st === 'Arrived' || st === 'Seated' || st === 'Done');
   let btns = '';
-  if (it.ob && it.ob.st === 'PENDING') btns = '<button class="hd-btn go" data-hd="obok"' + disO + hl('>✓ Setujui✓ Approve</button><button class="hd-btn sec" data-hd="obno"') + disO + hl('>✕ Tolak✕ Decline</button>');
+  if (it.ob && it.ob.xp && it.ob.st === 'PENDING') btns = hdXpBtns(it, dis, disO);
+  else if (it.ob && it.ob.st === 'PENDING') btns = '<button class="hd-btn go" data-hd="obok"' + disO + hl('>✓ Setujui✓ Approve</button><button class="hd-btn sec" data-hd="obno"') + disO + hl('>✕ Tolak✕ Decline</button>');
   else if (!st) btns = '<button class="hd-btn go" data-hd="st" data-v="Arrived"' + dis + hl('>✓ Datang<small> / Arrived</small></button><button class="hd-btn sec" data-hd="st" data-v="NoShow"') + dis + (HD.canCard ? '>No-show / Cancel</button>' : '>No-show</button>');
   else if (st === 'Arrived') btns = '<button class="hd-btn seat" data-hd="st" data-v="Seated"' + dis + hl('>Duduk<small> / Seat</small></button><button class="hd-btn sec" data-hd="st" data-v="" data-undo="1"') + dis + hl('>\uE000Batal datang\uE001Undo\uE002</button>');
   else if (st === 'Seated') btns = '<button class="hd-btn fin" data-hd="st" data-v="Done"' + dis + hl('>Selesai<small> / Done</small></button><button class="hd-btn sec" data-hd="st" data-v="Arrived" data-undo="1"') + dis + hl('>\uE000Kembali\uE001Back\uE002</button>');
   else if (st === 'Done') btns = '<button class="hd-btn sec" data-hd="st" data-v="Seated" data-undo="1"' + dis + hl('>\uE000Buka kembali\uE001Reopen\uE002</button>');
   else btns = '<button class="hd-btn sec" data-hd="st" data-v="" data-undo="1"' + dis + hl('>\uE000Batalkan No-show\uE001Undo\uE002</button>');
-  const payBtn = ed && st !== 'NoShow' && (p.bal > 0 || p.unknown) ? '<button class="hd-btn pay" data-hd="pay"' + (bz ? ' disabled' : '') + hl('><i class="fa-solid fa-money-bill-wave"></i> \uE000Terima pembayaran\uE001Receive\uE002</button>') : '';
+  const payBtn = ed && st !== 'NoShow' && (p.bal > 0 || p.unknown) && !(it.ob && it.ob.xp && it.ob.xp.pay !== 'PAID') ? '<button class="hd-btn pay" data-hd="pay"' + (bz ? ' disabled' : '') + hl('><i class="fa-solid fa-money-bill-wave"></i> \uE000Terima pembayaran\uE001Receive\uE002</button>') : '';
   const delBtn = ed && it.walkin && !it.ob ? '<button class="hd-btn sec hd-del" data-hd="wdel"' + (bz ? ' disabled' : '') + ' title="' + hm('\uE000Hapus walk-in\uE001Delete walk-in\uE002') + '" aria-label="' + hm('\uE000Hapus walk-in\uE001Delete walk-in\uE002') + '"><i class="fa-solid fa-trash"></i></button>' : '';
   const edBtn = HD.canCard && !it.ob && !it.pending ? '<button class="hd-btn sec hd-ed" data-hd="wedit"' + (bz ? ' disabled' : '') + ' title="' + hm('Ubah kartu tamuEdit guest card') + '" aria-label="' + hm('Ubah kartu tamuEdit guest card') + '"><i class="fa-solid fa-pen"></i></button>' : '';
   const times = [h.arrAt ? hl('\uE000Datang\uE001In\uE002 ') + h.arrAt : '', h.seatAt ? hl('\uE000Duduk\uE001Seated\uE002 ') + h.seatAt : '', h.doneAt ? hl('\uE000Selesai\uE001Done\uE002 ') + h.doneAt : '', h.arrBy && (h.arrAt || st === 'NoShow') ? hl('\uE000oleh\uE001by\uE002 ') + h.arrBy : ''].filter(Boolean).join(' · ');
@@ -18936,9 +18954,9 @@ function hdCard(it) {
     '<div class="hd-top"><span class="hd-time">' + esc(it.time || '--:--') + '</span><div style="min-width:0"><div class="hd-guest">' + esc(it.guest || it.name) + '</div>' +
     '<div class="hd-sub">' + esc(it.name) + (it.evType && !(it.walkin && it.evType === 'EVN') ? ' · ' + esc(evTypeName(it.evType) || it.evType) : '') + (it.agent ? ' · ' + esc(it.agent) : '') + (it.gType ? ' · <span class="hd-gt ' + (it.gType === 'IH' ? 'ih' : 'os') + '">' + (it.gType === 'IH' ? 'INHOUSE ' + esc(it.room) : 'OUTSIDER') + '</span>' : '') + '</div>' + hdGuestLine(it) + '</div>' +
     '<div class="hd-pax"><span data-hd-pax="1">' + (step ? hdArrPax(it) + '/' : '') + it.pax + '</span><small>PAX</small></div></div>' +
-    '<div class="hd-flags"><span class="hd-flag">' + hst(st) + '</span>' + (it.ob ? '<span class="hd-flag ob">ONLINE</span>' + (it.ob.occ ? '<span class="hd-flag occ">' + esc(obOccLbl(it.ob.occ)) + '</span>' : '') + (it.ob.st === 'PENDING' ? hl('<span class="hd-flag late">Menunggu persetujuanAwaiting approval</span>') : '') : '') + (it.walkin && it.wl ? '<span class="hd-flag wl">WALK-IN' + (it.pe ? ' → ' + esc(hdParentName(it.pe)) : '') + '</span>' : '') + hdWalkChip(it) + (late ? hl('<span class="hd-flag late">\uE000Terlambat\uE001Late\uE002 ') + late + hmnt() + '</span>' : '') + (it.pending ? hl('<span class="hd-flag late">\uE000Menunggu approval\uE001Pending approval\uE002</span>') : '') + (hasDiet ? '<span class="hd-flag diet">⚠ ' + esc(diet.slice(0, 90)) + '</span>' : '') + '</div>' +
+    '<div class="hd-flags"><span class="hd-flag">' + hst(st) + '</span>' + (it.ob ? '<span class="hd-flag ob">ONLINE</span>' + (it.ob.occ ? '<span class="hd-flag occ">' + esc(obOccLbl(it.ob.occ)) + '</span>' : '') + (it.ob.st === 'PENDING' && !it.ob.xp ? hl('<span class="hd-flag late">Menunggu persetujuanAwaiting approval</span>') : '') : '') + (it.walkin && it.wl ? '<span class="hd-flag wl">WALK-IN' + (it.pe ? ' → ' + esc(hdParentName(it.pe)) : '') + '</span>' : '') + hdWalkChip(it) + (late ? hl('<span class="hd-flag late">\uE000Terlambat\uE001Late\uE002 ') + late + hmnt() + '</span>' : '') + (it.pending ? hl('<span class="hd-flag late">\uE000Menunggu approval\uE001Pending approval\uE002</span>') : '') + (hasDiet ? '<span class="hd-flag diet">⚠ ' + esc(diet.slice(0, 90)) + '</span>' : '') + '</div>' +
     (times ? '<div class="hd-sub">' + esc(times) + '</div>' : '') +
-    '<div class="hd-payrow">' + hdPayBadge(it) + payBtn + edBtn + delBtn + '</div>' +
+    hdXpPanel(it) + '<div class="hd-payrow">' + hdPayBadge(it) + payBtn + edBtn + delBtn + '</div>' +
     hl('<div class="hd-row"><div><div class="hd-lbl">\uE000Meja\uE001Table\uE002</div><input class="hd-in hd-tbl" data-hd="tbl" maxlength="24" value="') + esc(h.tbl) + '" placeholder="—"' + dis + '></div>' +
     '<div><div class="hd-lbl">Waiter in charge</div><input class="hd-in hd-wtr" data-hd="waiter" list="hdWtrDl" maxlength="40" value="' + esc(h.waiter || '') + '" placeholder="—"' + dis + '></div>' +
     (step ? hl('<div><div class="hd-lbl">\uE000Pax hadir\uE001Arrived\uE002</div><span class="hd-step"><button data-hd="pm"') + dis + ' aria-label="-">−</button><b>' + hdArrPax(it) + '</b><button data-hd="pp"' + dis + ' aria-label="+">+</button></span></div>' : '') +
@@ -18957,7 +18975,7 @@ function hdRender(force) {
   { const ob = $('hdObN'); if (ob) { ob.textContent = c.obp || ''; ob.classList.toggle('hidden', !c.obp); } }
   $('hdRo').innerHTML = hdWtrDl() + (HD.canEdit ? '' : hl('<div class="hd-ro"><i class="fa-solid fa-eye"></i> \uE000Mode lihat saja — akun ini tidak punya izin Edit Hostess Desk.\uE001View only — this account has no Hostess Desk edit permission.\uE002</div>'));
   $('hdTiles').innerHTML = [[hl('\uE000Reservasi\uE001Bookings\uE002'), cs.all], ['Pax booking', cs.pax], [hl('\uE000Pax hadir\uE001In\uE002'), cs.paxIn], [hl('\uE000Belum datang\uE001Waiting\uE002'), cs.wait + ' · ' + cs.paxWait + ' pax'], [hl('\uE000Terlambat\uE001Late\uE002'), cs.late], [hl('\uE000Sisa tagihan\uE001Balance due\uE002'), cs.bal ? idr(cs.bal) : hl('\uE000Lunas\uE001Paid\uE002')]].concat(cs.paxIH + cs.paxOS > 0 ? [[hl('\uE000Pax Inhouse · Outsider\uE001Inhouse · Outsider pax\uE002'), cs.paxIH + ' · ' + cs.paxOS]] : []).concat(cs.wkIH + cs.wkOS > 0 ? [[hl('\uE000Walk-in (IH · OS)\uE001Walk-in (IH · OS)\uE002'), (cs.wkIH + cs.wkOS) + ' (' + cs.wkIH + ' · ' + cs.wkOS + ')']] : []).map(t => '<div class="hd-tile"><b>' + esc(t[1]) + '</b><span>' + esc(t[0]) + '</span></div>').join('');
-  $('hdChips').innerHTML = [['all', hl('\uE000Semua\uE001All\uE002'), cs.all], ['wait', hl('\uE000Belum datang\uE001Waiting\uE002'), cs.wait], ['here', hl('\uE000Di dalam\uE001Inside\uE002'), cs.here], ['late', hl('\uE000Terlambat\uE001Late\uE002'), cs.late], ['unpaid', hl('\uE000Belum lunas\uE001Unpaid\uE002'), cs.unpaid], ['done', hl('\uE000Selesai\uE001Done\uE002'), cs.done], ['ns', 'No-show', cs.ns]].concat(cs.obp ? [['obp', hl('Online menungguOnline pending'), cs.obp]] : [])
+  $('hdChips').innerHTML = [['all', hl('\uE000Semua\uE001All\uE002'), cs.all], ['wait', hl('\uE000Belum datang\uE001Waiting\uE002'), cs.wait], ['here', hl('\uE000Di dalam\uE001Inside\uE002'), cs.here], ['late', hl('\uE000Terlambat\uE001Late\uE002'), cs.late], ['unpaid', hl('\uE000Belum lunas\uE001Unpaid\uE002'), cs.unpaid], ['done', hl('\uE000Selesai\uE001Done\uE002'), cs.done], ['ns', 'No-show', cs.ns]].concat(cs.xpw ? [['xpw', hl('\uE000Menunggu bayar\uE001Awaiting payment\uE002'), cs.xpw]] : []).concat(cs.obp ? [['obp', hl('Online menungguOnline pending'), cs.obp]] : [])
     .map(x => '<button class="hd-chip' + (HD.f === x[0] ? ' on' : '') + '" data-hd="f" data-v="' + x[0] + '">' + x[1] + ' (' + x[2] + ')</button>').join('');
   const vis = hdVisible(); let html = '', band = '';
   hdSetView(HD.view); { const hide = HD.view === 'list' && HD.lane === 'reg' && !cs.all; $('hdChips').style.display = HD.view === 'list' && !hide ? '' : 'none'; $('hdTiles').style.display = hide ? 'none' : ''; }
@@ -19105,7 +19123,7 @@ function hdObWatch(items) {
     const fresh = items.filter(x => x.ob && !HD.obSeen[x.id]);
     if (fresh.length) {
       const f = fresh[0], pend = f.ob.st === 'PENDING';
-      htoast(LC(['Booking online baru: ', 0, ' · ', 1, ' pax · ', 2, pend ? ' — menunggu persetujuan' : ''], ['New online booking: ', 0, ' · ', 1, ' pax · ', 2, pend ? ' — awaiting approval' : ''], [f.guest, f.pax, f.time]), pend ? 'info' : 'success');
+      if (f.ob.xp) htoast(LC(['Booking paket baru: ', 0, ' · ', 1, ' — kirim Payment Link'], ['New package booking: ', 0, ' · ', 1, ' — send the payment link'], [f.guest, f.ob.xp.name]), 'info'); else htoast(LC(['Booking online baru: ', 0, ' · ', 1, ' pax · ', 2, pend ? ' — menunggu persetujuan' : ''], ['New online booking: ', 0, ' · ', 1, ' pax · ', 2, pend ? ' — awaiting approval' : ''], [f.guest, f.pax, f.time]), pend ? 'info' : 'success');
       try { if (navigator.vibrate) navigator.vibrate([60, 40, 60]); } catch (e) { /* senyap */ }
     }
   }
@@ -19266,9 +19284,9 @@ ACTIONS['ob-wa'] = el => { const b = OB.list.find(x => x.code === el.dataset.cod
 function obRowHtml(b) {
   const pend = b.st === 'PENDING', act = b.st === 'PENDING' || b.st === 'CONFIRMED', d = String(b.date), mine = d === HD.today;
   return '<div class="ob-row ob-' + b.st.toLowerCase() + '"><div class="ob-main"><div class="ob-t"><b>' + esc(d.slice(5)) + '</b> ' + esc(b.time) + (mine ? ' <span class="ob-tag">' + hl('HARI INITODAY') + '</span>' : '') + '</div>' +
-    '<div class="ob-g"><b>' + esc(b.name) + '</b> · ' + b.pax + ' pax' + (b.occ ? ' · ' + esc(obOccLbl(b.occ)) : '') + '</div>' +
+    '<div class="ob-g"><b>' + esc(b.name) + '</b> · ' + b.pax + ' pax' + (b.xp ? ' · ' + esc(b.xp.name) + ' · ' + xpIdr(b.xp.total) + ' · ' + xpPayLbl(b.xp.pay) : '') + (b.occ ? ' · ' + esc(obOccLbl(b.occ)) : '') + '</div>' +
     '<div class="ob-s">' + esc(b.phone) + (b.stay === 'IH' ? ' · ' + hl('KamarRoom') + ' ' + esc(b.room) : b.hotel ? ' · ' + esc(b.hotel) : '') + (b.allergy ? ' · ⚠ ' + esc(b.allergy) : '') + (b.note ? ' · ' + esc(b.note) : '') + '</div></div>' +
-    '<div class="ob-act">' + (b.mail ? '<span class="ob-ml ' + (b.mail === 'OK' ? 'ok' : 'bad') + '">✉ ' + (b.mail === 'OK' ? hl('Email terkirimEmail sent') : hl('Email gagalEmail failed')) + '</span>' : '') + (obWaNum(b.phone) ? '<button type="button" class="btn btn-sm ob-wa" data-act="ob-wa" data-code="' + esc(b.code) + '">WA</button>' : '') + '<span class="ob-st">' + obStLbl(b.st) + '</span>' + (act && OB.canDec ? (pend ? '<button type="button" class="btn btn-emerald btn-sm" data-act="ob-ok" data-code="' + esc(b.code) + '">✓</button>' : '') + '<button type="button" class="btn btn-rose btn-sm" data-act="ob-no" data-code="' + esc(b.code) + '">' + (pend ? '✕' : hl('BatalkanCancel')) + '</button>' : '') + '</div></div>';
+    '<div class="ob-act">' + (b.mail ? '<span class="ob-ml ' + (b.mail === 'OK' ? 'ok' : 'bad') + '">✉ ' + (b.mail === 'OK' ? hl('Email terkirimEmail sent') : hl('Email gagalEmail failed')) + '</span>' : '') + (obWaNum(b.phone) ? '<button type="button" class="btn btn-sm ob-wa" data-act="ob-wa" data-code="' + esc(b.code) + '">WA</button>' : '') + '<span class="ob-st">' + obStLbl(b.st) + '</span>' + xpRowBtns(b) + (act && OB.canDec ? (pend && !b.xp ? '<button type="button" class="btn btn-emerald btn-sm" data-act="ob-ok" data-code="' + esc(b.code) + '">✓</button>' : '') + '<button type="button" class="btn btn-rose btn-sm" data-act="ob-no" data-code="' + esc(b.code) + '">' + (pend ? '✕' : hl('BatalkanCancel')) + '</button>' : '') + '</div></div>';
 }
 function obListHtml() {
   if (!OB.list.length) return '<div class="hd-ro" style="background:#1e293b;border-color:#334155;color:#cbd5e1">' + hl('Belum ada booking online.No online bookings yet.') + '</div>';
@@ -19313,6 +19331,226 @@ function obOpenAgain(code, reason) {
 }
 ACTIONS['ob-copy'] = () => { const u = OB.url; try { navigator.clipboard.writeText(u).then(() => htoast('Tautan disalin.Link copied.', 'success'), () => { const i = $('obUrl'); if (i) { i.select(); document.execCommand('copy'); htoast('Tautan disalin.Link copied.', 'success'); } }); } catch (e) { const i = $('obUrl'); if (i) { i.select(); try { document.execCommand('copy'); } catch (x) { /* senyap */ } } } };
 ACTIONS['ob-open'] = () => { if (OB.url) window.open(OB.url, '_blank', 'noopener'); };
+/* ---------- Paket Experience: pembayaran manual (Payment Link DOKU) di kartu Hostess Desk ---------- */
+const xpIdr = n => 'IDR ' + String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const xpPayLbl = p => hl(({ WAIT: 'Menunggu bayarAwaiting payment', PAID: 'LUNASPAID', EXPIRED: 'KedaluwarsaExpired', REFUND: 'Perlu refundRefund needed', REFUNDED: 'Refund selesaiRefunded', VOID: 'BatalVoid' })[p] || p);
+function xpAddH(iso, h) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(String(iso || '')); if (!m) return iso;
+  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4] + h, +m[5])), p = n => (n < 10 ? '0' : '') + n;
+  return d.getUTCFullYear() + '-' + p(d.getUTCMonth() + 1) + '-' + p(d.getUTCDate()) + 'T' + p(d.getUTCHours()) + ':' + p(d.getUTCMinutes()) + ':00';
+}
+function xpTaxPct(x) { return x.net > 0 ? Math.round(x.tax * 100 / x.net) : 21; }
+function xpWaText(it, lang) {
+  const x = it.ob.xp, id = lang === 'id', p = String(it.date).split('-'), dt = p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : it.date, tx = xpTaxPct(x), hold = String(x.hold || '').slice(11, 16);
+  const pk = x.name + (x.guests ? ' (' + x.guests + (id ? ' tamu' : ' guests') + (x.wine ? (id ? ', dengan wine pairing' : ', with wine pairing') : '') + ')' : '');
+  const lk = x.link || '';
+  return id
+    ? 'Halo ' + it.guest + ', terima kasih sudah memilih Santai Beach House. Reservasi ' + pk + ' pada ' + dt + ' pukul ' + it.time + ' sudah kami tahan' + (hold ? ' sampai pukul ' + hold : '') + '. Total pembayaran: ' + xpIdr(x.total) + ' (sudah termasuk pajak & service ' + tx + '%). Silakan bayar penuh lewat tautan aman ini: ' + lk + ' — begitu pembayaran kami terima, booking Anda kami konfirmasi. Pembatalan gratis sampai 24 jam sebelum acara. Terima kasih!'
+    : 'Hello ' + it.guest + ', thank you for choosing Santai Beach House. Your ' + pk + ' on ' + dt + ' at ' + it.time + ' is held for you' + (hold ? ' until ' + hold : '') + '. Total to pay: ' + xpIdr(x.total) + ' (inclusive of ' + tx + '% tax & service). Please pay in full using this secure link: ' + lk + ' — we will confirm your booking as soon as your payment is received. Free cancellation up to 24 hours before. Thank you!';
+}
+function xpCopy(text, okMsg) {
+  const done = () => htoast(okMsg, 'success');
+  try { navigator.clipboard.writeText(text).then(done, () => { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (e) { /* senyap */ } t.remove(); }); }
+  catch (e) { /* senyap */ }
+}
+function hdXpNeedLink(it) { if (it.ob.xp.link) return false; htoast(hm('Tempel dan simpan Payment Link DOKU dulu.Paste and save the DOKU Payment Link first.'), 'error'); return true; }
+function hdXpWa(id, lang) {
+  const it = hdItem(id); if (!it || !it.ob || !it.ob.xp) return;
+  if (hdXpNeedLink(it)) return;
+  const n = obWaNum(it.phone); if (!n) { htoast(hm('Nomor WA tamu tidak valid.The guest WhatsApp number is not valid.'), 'error'); return; }
+  window.open('https://wa.me/' + n + '?text=' + encodeURIComponent(xpWaText(it, lang || it.ob.xp.lang || 'en')), '_blank', 'noopener');
+}
+function hdXpCopy(id, what) {
+  const it = hdItem(id); if (!it || !it.ob || !it.ob.xp) return;
+  if (what === 'amt') { xpCopy(String(it.ob.xp.total), hm('Nominal disalin (tempel di DOKU).Amount copied (paste it in DOKU).')); return; }
+  if (hdXpNeedLink(it)) return;
+  xpCopy(xpWaText(it, what), hm('Pesan disalin.Message copied.'));
+}
+function hdXpRun(id, act, extra, patch, done) {
+  const it = hdItem(id); if (!it || !it.ob || !it.ob.xp || HD.pend[id]) return;
+  if (!HD.canCard) { htoast(hm('Hanya Captain, Hostess dan role di atas Captain yang boleh mengelola pembayaran paket.Only Captain, Hostess and roles above Captain can manage package payments.'), 'error'); return; }
+  HD.snap[id] = hdClone(it); HD.pend[id] = 1;
+  if (patch) patch(it);
+  hdRender(true);
+  quietCall('apiXpPay', Object.assign({ act: act, code: it.ob.code }, extra || {})).then(res => {
+    if (res && res.xp) { Object.assign(it.ob.xp, res.xp); if (res.st) it.ob.st = res.st; }
+    if (done) done(res, it);
+  }).catch(e => {
+    const sn = HD.snap[id]; if (sn) { const i = HD.items.findIndex(x => x.id === id); if (i >= 0) HD.items[i] = hdClone(sn); }
+    htoast(hdMsg(e), 'error');
+  }).finally(() => { delete HD.pend[id]; delete HD.snap[id]; HD.saveDone = Date.now(); HD.stamp = ''; hdFetch(true).then(() => hdRender(true)).catch(() => { }); hdRender(true); });
+}
+function hdXpLink(id, el) {
+  const it = hdItem(id); if (!it || !it.ob || !it.ob.xp) return;
+  const card = el.closest('[data-id]'), inp = card && card.querySelector('.xp-link'), v = String(inp ? inp.value : '').trim();
+  if (v && !/^https:\/\/\S{6,300}$/i.test(v)) { htoast(hm('Tautan harus diawali https://The link must start with https://'), 'error'); return; }
+  hdXpRun(id, 'link', { link: v }, x => { x.ob.xp.link = v; }, () => htoast(v ? hm('Payment Link tersimpan.Payment Link saved.') : hm('Payment Link dihapus.Payment Link removed.'), 'success'));
+}
+function hdXpPaidForm(id) {
+  const it = hdItem(id); if (!it || !it.ob || !it.ob.xp || HD.pend[id]) return; const x = it.ob.xp;
+  openForm({ cancelLabel: hl('BatalCancel'), title: hl('Tandai PaidMark as paid'), submitLabel: hl('Tandai PaidMark as paid'), btn: 'btn-emerald',
+    values: { amount: x.total },
+    fields: [{ type: 'html', html: '<div class="hd-ro" style="background:#1e293b;border-color:#334155;color:#e2e8f0"><b>' + esc(it.guest) + '</b> · ' + esc(x.name) + ' · ' + esc(it.date) + ' ' + esc(it.time) + '<br>' + hl('Total ditagihTotal due') + ': <b>' + xpIdr(x.total) + '</b></div>' },
+      { name: 'amount', label: hl('Nominal yang diterima di DOKU (IDR)Amount received in DOKU (IDR)'), type: 'number', min: 1, step: 1, req: true },
+      { type: 'html', html: '<div class="ob-hint">' + hl('Pastikan pembayaran sudah masuk di DOKU Dashboard. Biaya DOKU ditanggung Sadara, jadi nominal yang diterima sama dengan total.Make sure the payment shows in the DOKU Dashboard. DOKU fees are borne by Sadara, so the amount received equals the total.') + '</div>' }],
+    onSubmit: async f => {
+      const amt = Math.round(Number(f.amount));
+      if (!isFinite(amt) || amt <= 0) throw new Error(hm('Nominal tidak valid.Invalid amount.'));
+      if (amt < x.total) throw new Error(hm('\uE000Nominal kurang dari total. Booking dicatat lunas hanya bila dibayar penuh.\uE001The amount is lower than the total. A booking is recorded as paid only when paid in full.\uE002'));
+      hdXpRun(id, 'paid', { amount: amt, force: amt !== x.total ? 1 : 0 }, y => { y.ob.st = 'CONFIRMED'; y.ob.xp.pay = 'PAID'; y.ob.xp.paidAmt = amt; y.evStatus = 'Confirm'; y.payStatus = 'Paid'; if (y.pay) { y.pay.paid = y.pay.total || x.total; y.pay.bal = 0; } },
+        res => htoast(res && res.mail === false ? hm('Tercatat lunas, tetapi email konfirmasi GAGAL terkirim — kabari tamu lewat WhatsApp.Recorded as paid, but the confirmation email FAILED — let the guest know on WhatsApp.') : hm('Tercatat lunas — booking Confirm & email konfirmasi terkirim.Recorded as paid — booking confirmed and the confirmation email was sent.'), res && res.mail === false ? 'error' : 'success'));
+    } });
+}
+function hdXpBtns(it, dis, disO) {
+  return '<button class="hd-btn go" data-hd="xppaid"' + dis + hl('><i class="fa-solid fa-circle-check"></i> Tandai PaidMark paid</button><button class="hd-btn sec" data-hd="obno"') + disO + hl('>✕ Batalkan✕ Cancel</button>');
+}
+function hdXpPanel(it) {
+  const o = it.ob; if (!o || !o.xp) return ''; const x = o.xp, bz = !!HD.busy[it.id] || !!HD.pend[it.id], dis = (!HD.canCard || bz) ? ' disabled' : '';
+  const stCls = x.pay === 'PAID' ? 'ok' : (x.pay === 'WAIT' ? 'wait' : 'bad');
+  let h = '<div class="xp-box"><div class="xp-h"><b>' + esc(x.name) + '</b><span class="xp-st ' + stCls + '">' + xpPayLbl(x.pay) + '</span></div>' +
+    '<div class="xp-tot">' + xpIdr(x.total) + '<small> ' + hl('sudah termasuk pajak & serviceincl. tax & service') + ' ' + xpTaxPct(x) + '%</small>' + (x.ebPct ? ' <span class="xp-eb">−' + x.ebPct + '% early bird</span>' : '') + (x.wine ? ' <span class="xp-eb">🍷 wine</span>' : '') + '</div>';
+  if (x.pay === 'WAIT') {
+    h += '<div class="xp-hold">' + hl('Slot ditahan sampaiSlot held until') + ' <b>' + esc(String(x.hold || '').slice(11, 16) || '-') + '</b></div>' +
+      '<div class="xp-r"><input class="hd-in xp-link" type="url" inputmode="url" maxlength="300" placeholder="' + hm('Tempel Payment Link DOKU (https://…)Paste DOKU Payment Link (https://…)') + '" value="' + esc(x.link) + '"' + dis + '><button class="hd-btn sec" data-hd="xplink"' + dis + hl('>SimpanSave</button></div>') +
+      '<div class="xp-r"><button class="hd-btn sec" data-hd="xpcopy" data-v="amt"' + dis + hl('>Salin nominalCopy amount</button><button class="hd-btn sec xp-wa" data-hd="xpwa" data-v="' + (x.lang || 'en') + '"') + dis + '><i class="fa-brands fa-whatsapp"></i> WhatsApp ' + String(x.lang || 'en').toUpperCase() + '</button>' +
+      '<button class="hd-btn sec" data-hd="xpcopy" data-v="en"' + dis + '>' + hl('Salin ENCopy EN') + '</button><button class="hd-btn sec" data-hd="xpcopy" data-v="id"' + dis + '>' + hl('Salin IDCopy ID') + '</button><button class="hd-btn sec" data-hd="xpext"' + dis + '>' + hl('+1 jam+1 hour') + '</button></div>' +
+      (x.doku ? '<div class="xp-r"><button class="hd-btn go" data-hd="xpdoku"' + dis + '><i class="fa-solid fa-link"></i> ' + (x.link && x.ref ? xB('Buat ulang link DOKU','Re-create DOKU link') : xB('Buat link DOKU','Create DOKU link')) + '</button>' + (x.ref ? '<button class="hd-btn sec" data-hd="xpcheck"' + dis + '><i class="fa-solid fa-rotate"></i> ' + xB('Cek status DOKU','Check DOKU status') + '</button>' : '') + '</div>' : '') +
+      (x.lt24 ? '<div class="xp-hold" style="color:#fca5a5">⚠ ' + xB('Kurang dari 24 jam sebelum acara: pembayaran tidak dapat dikembalikan.','Less than 24 hours before the event: the payment is non-refundable.') + '</div>' : '');
+  } else if (x.pay === 'PAID') {
+    h += '<div class="xp-hold">' + hl('DiterimaReceived') + ' <b>' + xpIdr(x.paidAmt || x.total) + '</b>' + (x.paidAt ? ' · ' + esc(String(x.paidAt).slice(11, 16)) : '') + (x.by ? ' · ' + esc(x.by) : '') + ' <button class="hd-btn sec xp-undo" data-hd="xpundo"' + dis + '>' + hl('Batalkan PaidUndo paid') + '</button></div>' + (x.lt24 ? '<div class="xp-hold" style="color:#fca5a5">⚠ ' + xB('Kurang dari 24 jam sebelum acara: batal = tidak ada refund (kecuali kebijakan hotel).','Less than 24 hours before the event: cancellation is non-refundable (unless the hotel decides otherwise).') + '</div>' : '');
+  }
+  return h + '</div>';
+}
+ACTIONS['xp-reopen'] = el => xpListRun(el.dataset.code, 'reopen');
+ACTIONS['xp-refunded'] = el => xpListRun(el.dataset.code, 'refunded');
+function xpListRun(code, act) {
+  if (!HD.canCard) { htoast(hm('Hanya Captain, Hostess dan role di atas Captain yang boleh mengelola pembayaran paket.Only Captain, Hostess and roles above Captain can manage package payments.'), 'error'); return; }
+  quietCall('apiXpPay', { act: act, code: code }).then(() => { htoast(act === 'reopen' ? hm('Booking dibuka lagi — slot ditahan.Booking reopened — slot held.') : hm('Refund ditandai selesai.Refund marked done.'), 'success'); obRefresh(); HD.stamp = ''; if ($('hdRoot')) hdFetch(true).then(() => hdRender(true)).catch(() => { }); })
+    .catch(e => htoast(hdMsg(e), 'error'));
+}
+function xpRowBtns(b) {
+  if (!b.xp || !HD.canCard) return '';
+  if (b.xp.pay === 'EXPIRED') return '<button type="button" class="btn btn-amber btn-sm" data-act="xp-reopen" data-code="' + esc(b.code) + '">' + hl('Buka lagiReopen') + '</button>';
+  if (b.xp.pay === 'REFUND') return '<button type="button" class="btn btn-amber btn-sm" data-act="xp-refunded" data-code="' + esc(b.code) + '">' + hl('Refund selesaiRefund done') + '</button>';
+  return '';
+}
+Object.assign(ACT_FEAT, { 'xp-reopen': 'events.host', 'xp-refunded': 'events.host', 'xps-save': 'settings.pricing' });
+
+/* ---------- Pengaturan > Harga & Promo (izin settings.pricing) ---------- */
+const XPS = { cfg: null, meta: null, canEdit: false, today: '' };
+const XPS_NAMES = { candle: 'Candle Light Dinner by the Sea', romantic: 'Romantic Dinner by the Sea', dream: 'Dream Dinner by the Sea', cooking: 'Cooking Class', nye: "New Year's Eve Archipelago", journey: 'Santai Journey' };
+function xpsCalc(c, k) {
+  const p = c.packs[k], M = XPS.meta[k], tax = Number(c.tax) || 0, today = XPS.today || '';
+  const live = !!(p.on && p.pct > 0 && p.until && today <= p.until), unit = live ? Math.round(p.normal * (1 - p.pct / 100) / 1000) * 1000 : p.normal;
+  const per = M.couple ? 1 : 1, tot = x => Math.round(x * per * (1 + tax / 100));
+  return { live: live, unit: unit, normalTot: tot(p.normal), unitTot: tot(unit), couple: !!M.couple };
+}
+function xpsRead() {
+  const c = JSON.parse(JSON.stringify(XPS.cfg)), n = id => { const e = $(id); return e ? Number(e.value) : 0; }, t = id => { const e = $(id); return e ? String(e.value) : ''; }, b = id => { const e = $(id); return !!(e && e.checked); };
+  c.on = b('xps_on'); c.tax = n('xps_tax'); c.holdMin = n('xps_holdMin'); c.slots = n('xps_slots'); c.maxGuests = n('xps_maxGuests'); c.leadH = n('xps_leadH'); c.advDays = n('xps_advDays'); c.wine = n('xps_wine');
+  Object.keys(c.packs).forEach(k => { const p = c.packs[k], f = s => 'xps_' + k + '_' + s; p.act = b(f('act')); p.normal = n(f('normal')); p.on = b(f('on')); p.pct = n(f('pct')); p.until = t(f('until')); p.times = t(f('times')); if ($(f('cap'))) p.cap = n(f('cap')); if ($(f('date'))) p.date = t(f('date')); });
+  return c;
+}
+function xpsPreview() {
+  if (!XPS.cfg || !XPS.meta) return; const c = xpsRead();
+  Object.keys(c.packs).forEach(k => {
+    const el = $('xps_' + k + '_pv'); if (!el) return; const r = xpsCalc(c, k), who = r.couple ? hl('per pasangper couple') : hl('per tamuper guest');
+    el.innerHTML = hl('Tamu membayarGuest pays') + ' <b>' + xpIdr(r.normalTot) + '</b> ' + who + (c.packs[k].pct > 0 && c.packs[k].on ? ' · ' + (r.live ? hl('early bird aktif:early bird live:') + ' <b class="text-emerald-300">' + xpIdr(r.unitTot) + '</b>' : '<span class="text-slate-500">' + hl('early bird tidak aktif (tanggal lewat / kosong)early bird not active (date passed / empty)') + '</span>') : '');
+  });
+}
+function xpsRender() {
+  const box = $('xpsBody'), c = XPS.cfg; if (!box || !c) return;
+  const ed = XPS.canEdit, dis = ed ? '' : ' disabled';
+  const num = (id, v, lab, o) => '<div><label class="lbl" for="' + id + '">' + lab + '</label><input id="' + id + '" class="inp" type="number" value="' + esc(v) + '" min="' + (o.min == null ? 0 : o.min) + '" max="' + o.max + '" step="' + (o.step || 1) + '"' + dis + '></div>';
+  const chk = (id, v, lab) => '<label class="flex items-center gap-2 text-sm text-slate-200"><input id="' + id + '" type="checkbox" class="accent-amber-400"' + (v ? ' checked' : '') + dis + '> ' + lab + '</label>';
+  let h = '<div class="flex flex-wrap items-center gap-2 mb-2"><span class="ob-pill ' + (c.on ? 'on' : 'off') + '">' + (c.on ? hl('PAKET TAMPIL di halaman bookingPACKAGES SHOWN on the booking page') : hl('PAKET DISEMBUNYIKAN (belum tampil ke tamu)PACKAGES HIDDEN (not shown to guests yet)')) + '</span>' + (ed ? '' : '<span class="ba-pill">' + hl('Hanya lihatView only') + '</span>') + '</div>';
+  h += '<div class="mb-3">' + chk('xps_on', c.on, hl('Tampilkan paket di halaman booking (aktifkan setelah Anda selesai menguji)Show the packages on the booking page (turn on after you finish testing)')) + '</div>';
+  h += '<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">' +
+    num('xps_tax', c.tax, hl('Pajak & service (%)Tax & service (%)'), { max: 40 }) + num('xps_holdMin', c.holdMin, hl('Tahan slot (menit)Hold slot (min)'), { min: 15, max: 1440, step: 15 }) +
+    num('xps_slots', c.slots, hl('Slot dinner per malam (gabungan)Dinner slots per night (shared)'), { min: 1, max: 10 }) + num('xps_maxGuests', c.maxGuests, hl('Maks tamu per bookingMax guests per booking'), { min: 2, max: 40 }) +
+    num('xps_leadH', c.leadH, hl('Booking paling lambat (jam sebelum acara)Latest booking (hours before)'), { max: 720 }) + num('xps_advDays', c.advDays, hl('Dibuka berapa hari ke depanBooking window (days ahead)'), { min: 1, max: 730 }) +
+    num('xps_wine', c.wine, hl('Wine pairing ++ per tamu (IDR)Wine pairing ++ per guest (IDR)'), { max: 50000000, step: 1000 }) + '</div>';
+  Object.keys(c.packs).forEach(k => {
+    const p = c.packs[k], M = XPS.meta[k], f = s => 'xps_' + k + '_' + s;
+    h += '<div class="xp-pk"><div class="flex flex-wrap items-center justify-between gap-2 mb-2"><b class="text-amber-300">' + esc(XPS_NAMES[k] || k) + '</b>' + chk(f('act'), p.act, hl('DijualOn sale')) + '</div>' +
+      '<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">' + num(f('normal'), p.normal, hl('Harga normal ++ ' + (M.couple ? 'per pasang' : 'per tamu') + ' (IDR)Normal price ++ ' + (M.couple ? 'per couple' : 'per guest') + ' (IDR)'), { max: 100000000, step: 1000 }) +
+      num(f('pct'), p.pct, hl('Diskon early bird (%)Early-bird discount (%)'), { max: 90, step: 5 }) +
+      '<div><label class="lbl" for="' + f('until') + '">' + hl('Berlaku sampai (tgl pemesanan)Valid until (booking date)') + '</label><input id="' + f('until') + '" class="inp" type="date" value="' + esc(p.until) + '"' + dis + '></div>' +
+      '<div class="flex items-end pb-2">' + chk(f('on'), p.on, hl('Early bird aktifEarly bird on')) + '</div>' +
+      '<div><label class="lbl" for="' + f('times') + '">' + hl('Jam mulai (pisahkan koma)Start times (comma separated)') + '</label><input id="' + f('times') + '" class="inp" value="' + esc(p.times) + '"' + dis + '></div>' +
+      (k === 'cooking' || k === 'nye' || k === 'journey' ? num(f('cap'), p.cap, k === 'journey' ? hl('Kuota pasangan per hari (0 = tanpa batas)Couples per day (0 = no limit)') : hl('Kuota tamu per sesi (0 = tanpa batas)Guests per session (0 = no limit)'), { max: 2000 }) : '') +
+      (k === 'nye' ? '<div><label class="lbl" for="' + f('date') + '">' + hl('Tanggal acaraEvent date') + '</label><input id="' + f('date') + '" class="inp" type="date" value="' + esc(p.date) + '"' + dis + '></div>' : '') + '</div>' +
+      '<p class="text-[11px] text-slate-400 mt-2" id="' + f('pv') + '"></p></div>';
+  });
+  h += '<p class="text-[11px] text-slate-400 mt-2">' + hl('Diskon early bird dihitung dari TANGGAL PEMESANAN tamu (bukan tanggal acara): setelah tanggal "berlaku sampai", harga otomatis kembali normal. Harga terdiskon dibulatkan ke ribuan terdekat. Tamu hanya melihat harga setelah pajak & service. Cooking Class: aktifkan "Dijual" bila isi & jamnya sudah final.The early-bird discount follows the guest\'s BOOKING DATE (not the event date): after the "valid until" date the price returns to normal by itself. The discounted price is rounded to the nearest thousand. Guests see the price after tax & service. Cooking Class: switch "On sale" on once its content and times are final.') + '</p>';
+  box.innerHTML = h; box.dataset.k = LANG;
+  if (!box.dataset.b) { box.dataset.b = '1'; box.addEventListener('input', xpsPreview); box.addEventListener('change', xpsPreview); }
+  const sb = document.querySelector('#xpsCard [data-act=xps-save]'); if (sb) sb.classList.toggle('hidden', !ed);
+  xpsPreview();
+}
+async function xpsLoad() {
+  const card = $('xpsCard'); if (!card) return;
+  if (!perm('settings.pricing')) { card.classList.add('hidden'); return; }
+  card.classList.remove('hidden');
+  try { const r = await quietCall('apiXpGet'); XPS.cfg = r.cfg; XPS.meta = r.meta; XPS.canEdit = !!r.canEdit; XPS.today = r.today || ''; xpsRender(); }
+  catch (e) { const b = $('xpsBody'); if (b) b.innerHTML = '<span class="text-rose-300">' + esc(ihMsg(e)) + '</span>'; }
+}
+ACTIONS['xps-save'] = async () => {
+  if (!XPS.canEdit || !XPS.cfg) return;
+  const p = xpsRead(); toast(hm('Menyimpan Harga & Promo…Saving Pricing & Promo…'), 'info');
+  try { const r = await quietCall('apiXpSave', p); XPS.cfg = r.cfg; xpsRender(); toast(hm('Harga & Promo tersimpan.Pricing & Promo saved.'), 'success'); }
+  catch (e) { toast(ihMsg(e), 'error'); }
+};
+const xB = (id, en) => hl('\uE000' + id + '\uE001' + en + '\uE002'), xM = (id, en) => hm('\uE000' + id + '\uE001' + en + '\uE002');
+/* ---------- Pengaturan > Pembayaran DOKU (Manager / Super Admin, izin settings.pricing) ---------- */
+const XDK = { st: null, load: false };
+function xdkRender() {
+  const box = $('xdkBody'); if (!box) return; const s = XDK.st, ed = !!XPS.canEdit;
+  if (!s) { box.innerHTML = '<span class="text-slate-400">' + xB('Memuat…','Loading…') + '</span>'; return; }
+  const dis = ed ? '' : ' disabled';
+  let h = '<div class="flex flex-wrap items-center gap-2 mb-2"><span class="ob-pill ' + (s.ready ? 'on' : 'off') + '">' + (s.ready ? xB('TERSIMPAN — Checkout otomatis siap (' + (s.env === 'production' ? 'Production' : 'Sandbox') + ')', 'SAVED — automatic Checkout ready (' + (s.env === 'production' ? 'Production' : 'Sandbox') + ')') : xB('BELUM DIATUR — memakai link manual','NOT SET UP — using manual links')) + '</span></div>';
+  h += '<div class="grid grid-cols-1 sm:grid-cols-3 gap-3"><div><label class="lbl" for="xdk_env">' + xB('Lingkungan','Environment') + '</label><select id="xdk_env" class="inp"' + dis + '><option value="sandbox"' + (s.env !== 'production' ? ' selected' : '') + '>Sandbox (' + xB('uji','test') + ')</option><option value="production"' + (s.env === 'production' ? ' selected' : '') + '>Production (' + xB('sungguhan','live') + ')</option></select></div>' +
+    '<div><label class="lbl" for="xdk_id">Client ID</label><input id="xdk_id" class="inp" type="text" autocomplete="off" spellcheck="false" maxlength="80" placeholder="' + esc(s.clientId ? s.clientId + ' (' + xM('tersimpan','saved') + ')' : 'MCH-0000-0000000000000') + '"' + dis + '></div>' +
+    '<div><label class="lbl" for="xdk_sec">Secret Key</label><input id="xdk_sec" class="inp" type="password" autocomplete="new-password" spellcheck="false" maxlength="200" placeholder="' + esc(s.hasSecret ? '•••••••• (' + xM('tersimpan','saved') + ')' : 'SK-…') + '"' + dis + '></div></div>';
+  h += '<div class="flex flex-wrap gap-2 mt-3">' + (ed ? '<button type="button" data-act="xdk-save" class="btn btn-amber btn-sm"><i class="fa-solid fa-key"></i> ' + xB('Simpan kunci','Save keys') + '</button><button type="button" data-act="xdk-test" class="btn btn-sm"' + (s.ready ? '' : ' disabled') + '><i class="fa-solid fa-plug"></i> ' + xB('Tes koneksi','Test connection') + '</button><button type="button" data-act="xdk-clear" class="btn btn-sm"' + (s.ready ? '' : ' disabled') + '><i class="fa-solid fa-trash"></i> ' + xB('Hapus kunci','Remove keys') + '</button>' : '<span class="ba-pill">' + xB('Hanya lihat','View only') + '</span>') + '</div><div id="xdkMsg" class="text-xs mt-2"></div>';
+  box.innerHTML = h; box.dataset.k = LANG;
+}
+async function xdkLoad() {
+  const card = $('xdkCard'); if (!card) return;
+  if (!perm('settings.pricing') || !['Super Admin', 'Manager'].includes((typeof S !== 'undefined' && S.user && S.user.role) || '')) { card.classList.add('hidden'); return; }
+  card.classList.remove('hidden'); XDK.st = null; xdkRender();
+  try { XDK.st = await quietCall('apiXpDokuGet'); xdkRender(); } catch (e) { const b = $('xdkBody'); if (b) b.innerHTML = '<span class="text-rose-300">' + esc(ihMsg(e)) + '</span>'; }
+}
+function xdkMsg(t, ok) { const e = $('xdkMsg'); if (e) { e.className = 'text-xs mt-2 ' + (ok ? 'text-emerald-300' : 'text-rose-300'); e.textContent = t; } }
+ACTIONS['xdk-save'] = async () => {
+  if (!XPS.canEdit) return; const v = id => { const e = $(id); return e ? String(e.value).trim() : ''; };
+  try { toast(xM('Menyimpan kunci DOKU…','Saving the DOKU keys…'), 'info'); XDK.st = await quietCall('apiXpDokuSave', { clientId: v('xdk_id'), secret: v('xdk_sec'), env: v('xdk_env') }); xdkRender(); toast(xM('Kunci DOKU tersimpan di server.','DOKU keys saved on the server.'), 'success'); }
+  catch (e) { toast(ihMsg(e), 'error'); xdkMsg(ihMsg(e), false); }
+};
+ACTIONS['xdk-test'] = async () => {
+  xdkMsg(xM('Menghubungi DOKU…','Contacting DOKU…'), true);
+  try { const r = await quietCall('apiXpDokuTest'); xdkMsg(hm(r.msg), r.ok); toast(hm(r.msg), r.ok ? 'success' : 'error'); } catch (e) { xdkMsg(ihMsg(e), false); toast(ihMsg(e), 'error'); }
+};
+ACTIONS['xdk-clear'] = async () => {
+  if (!await confirmBox(hm('Hapus Client ID & Secret Key dari server? Link harus dibuat manual lagi.Remove the Client ID & Secret Key from the server? Links will have to be made manually again.'), hl('Ya, hapusYes, remove'), hl('BatalCancel'))) return;
+  try { XDK.st = await quietCall('apiXpDokuSave', { clear: true }); xdkRender(); toast(xM('Kunci DOKU dihapus.','DOKU keys removed.'), 'success'); } catch (e) { toast(ihMsg(e), 'error'); }
+};
+Object.assign(ACT_FEAT, { 'xdk-save': 'settings.pricing', 'xdk-test': 'settings.pricing', 'xdk-clear': 'settings.pricing' });
+/* ---------- Hostess Desk: buat link DOKU otomatis / cek status ---------- */
+function hdXpDoku(id, kind) {
+  const it = hdItem(id); if (!it || !it.ob || !it.ob.xp || HD.pend[id]) return;
+  if (!HD.canCard) { htoast(xM('Hanya Captain, Hostess dan role di atas Captain yang boleh mengelola pembayaran paket.','Only Captain, Hostess and roles above Captain can manage package payments.'), 'error'); return; }
+  HD.pend[id] = 1; HD.snap[id] = hdClone(it); hdRender(true); htoast(kind === 'link' ? xM('Membuat link DOKU…','Creating the DOKU link…') : xM('Mengecek status di DOKU…','Checking the status in DOKU…'), 'info');
+  quietCall(kind === 'link' ? 'apiXpDokuLink' : 'apiXpDokuCheck', { code: it.ob.code }).then(res => {
+    if (res && res.xp) { Object.assign(it.ob.xp, res.xp); if (res.st) it.ob.st = res.st; }
+    if (kind === 'link') htoast(xM('Link DOKU dibuat dan disimpan — kirim lewat WhatsApp.','DOKU link created and saved — send it on WhatsApp.'), 'success');
+    else if (res.state === 'SUCCESS') htoast(xM('Pembayaran diterima di DOKU — booking otomatis Paid.','Payment received in DOKU — booking marked paid automatically.'), 'success');
+    else if (res.state === 'DIFF') htoast(xM('Pembayaran masuk tetapi nominalnya berbeda dari total — periksa di DOKU lalu Tandai Paid manual.','Payment received but the amount differs from the total — check in DOKU, then mark paid manually.'), 'error');
+    else if (res.state === 'FAILED') htoast(xM('Pembayaran gagal / dibatalkan di DOKU.','The payment failed / was cancelled in DOKU.'), 'error');
+    else htoast(xM('Belum ada pembayaran di DOKU (status pending). DOKU memperbarui status ±1 menit setelah bayar.','No payment in DOKU yet (pending). DOKU updates the status about 1 minute after payment.'), 'info');
+  }).catch(e => { const sn = HD.snap[id]; if (sn) { const i = HD.items.findIndex(x => x.id === id); if (i >= 0) HD.items[i] = hdClone(sn); } htoast(hdMsg(e), 'error'); })
+    .finally(() => { delete HD.pend[id]; delete HD.snap[id]; HD.saveDone = Date.now(); HD.stamp = ''; hdFetch(true).then(() => hdRender(true)).catch(() => { }); hdRender(true); });
+}
 function hdClick(e) {
   const b = e.target.closest('[data-hd]'); if (!b || b.tagName === 'INPUT' || b.disabled) return;
   const a = b.dataset.hd, card = b.closest('[data-id]'), id = card ? card.dataset.id : '';
@@ -19327,6 +19565,14 @@ function hdClick(e) {
   else if (a === 'tilestog') { HD.tcmp = !HD.tcmp; try { localStorage.setItem('hdTcmp', HD.tcmp ? '1' : '0'); } catch (e) { /* senyap */ } hdBoardMeta(); }
   else if (a === 'obok') hdObDecide(id, true);
   else if (a === 'obno') hdObDecide(id, false);
+  else if (a === 'xppaid') hdXpPaidForm(id);
+  else if (a === 'xplink') hdXpLink(id, b);
+  else if (a === 'xpdoku') hdXpDoku(id, 'link');
+  else if (a === 'xpcheck') hdXpDoku(id, 'check');
+  else if (a === 'xpwa') hdXpWa(id, b.dataset.v);
+  else if (a === 'xpcopy') hdXpCopy(id, b.dataset.v);
+  else if (a === 'xpext') hdXpRun(id, 'extend', {}, x => { x.ob.xp.hold = xpAddH(x.ob.xp.hold, 1); }, () => htoast(hm('\uE000Slot ditahan +1 jam.\uE001Slot held for +1 hour.\uE002'), 'success'));
+  else if (a === 'xpundo') confirmBox(hm('\uE000Batalkan status Paid? Booking kembali menunggu pembayaran.\uE001Undo the paid status? The booking goes back to awaiting payment.\uE002'), hl('\uE000Ya, batalkan Paid\uE001Yes, undo paid\uE002'), hl('\uE000Batal\uE001Cancel\uE002')).then(ok => { if (ok) hdXpRun(id, 'undo', {}, x => { x.ob.st = 'PENDING'; x.ob.xp.pay = 'WAIT'; x.evStatus = 'Tentative'; x.payStatus = 'Unpaid'; if (x.pay) { x.pay.paid = 0; x.pay.bal = x.pay.total; } }); });
   else if (a === 'wdel') hdWalkDel(id);
   else if (a === 'wedit') hdCardEdit(id);
   else if (a === 'pay') hdPayForm(id);
@@ -22525,6 +22771,71 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('nbModal')) nbLater(); });
 setInterval(() => { if (!document.hidden) checkNewBuild(false); }, 5 * 60 * 1000);   // ringan; tidak mengecek saat tab/aplikasi di latar belakang
 setTimeout(() => { nbLoadSeen(); if (nbIsNew()) nbPill(); checkNewBuild(true); }, 300);   // langsung saat dibuka, sebelum login
+/* =====================================================================
+ *  POP-UP BOOKING ONLINE BARU (muncul di halaman mana pun)
+ *  Akun yang boleh melihat Hostess Desk dicek tiap 15 dtk (hanya saat layar terlihat) lewat apiObPing: panggilan ringan, versi tabel dicek lewat cache sehingga sheet
+ *  baru dibaca bila ada perubahan. Booking yang masuk setelah pengecekan terakhir di perangkat ini memunculkan pop-up (seperti pop-up "Versi baru");
+ *  saat aplikasi dibuka, booking yang masih menunggu tindak lanjut (Payment Link / persetujuan) diingatkan satu kali.
+ * ===================================================================== */
+const OBP_KEY = 'fbObpSeen', OBP = { v: '', seen: '', busy: 0, first: true, queue: null, retry: 0 };
+(function () { try { OBP.seen = localStorage.getItem(OBP_KEY) || ''; } catch (e) { OBP.seen = ''; } })();
+function obpSave() { try { localStorage.setItem(OBP_KEY, OBP.seen || ''); } catch (e) { /* tanpa penyimpanan */ } }
+function obpOn() { return !!(S.user && perm('events.host')); }
+function obpReset() { OBP.v = ''; OBP.first = true; OBP.queue = null; setTimeout(obpPoll, 1200); }
+async function obpPoll() {
+  if (OBP.busy || document.hidden || !obpOn()) return;
+  OBP.busy = 1;
+  try {
+    const r = await quietCall('apiObPing', OBP.v, OBP.seen);
+    if (!r || r.same) return;
+    OBP.v = r.v || '';
+    if (!OBP.seen && r.now) { OBP.seen = r.now; obpSave(); }                      // perangkat baru: mulai dari sekarang, riwayat lama tidak dimunculkan
+    const fresh = (r.fresh || []).filter(b => b.at > OBP.seen), todo = r.todo || { n: 0, items: [] };
+    if (fresh.length) { OBP.queue = { kind: 'new', items: fresh, n: Math.max(fresh.length, todo.n || 0), todo: todo.n || 0 }; }
+    else if (OBP.first && todo.n > 0 && !OBP.queue) { OBP.queue = { kind: 'todo', items: todo.items || [], n: todo.n, todo: todo.n }; }
+    OBP.first = false;
+    obpTry();
+  } catch (e) { /* senyap: dicoba lagi pada pengecekan berikutnya */ }
+  finally { OBP.busy = 0; }
+}
+function obpTry() {
+  if (!OBP.queue) return;
+  if (document.getElementById('obpModal')) return;
+  if (document.hidden || nbBusy() || document.getElementById('nbModal')) { if (!OBP.retry) OBP.retry = setTimeout(() => { OBP.retry = 0; obpTry(); }, 5000); return; }   // sedang mengisi form / pop-up versi baru: tunda sebentar
+  const q = OBP.queue; OBP.queue = null; obpOpen(q);
+}
+function obpStat(b) {
+  if (b.pack) return String(b.pay || 'WAIT') === 'WAIT' ? (b.link ? xB('Menunggu pembayaran', 'Awaiting payment') : xB('Kirim Payment Link', 'Send payment link')) : xB('Terkonfirmasi', 'Confirmed');
+  return b.st === 'PENDING' ? xB('Menunggu persetujuan', 'Awaiting approval') : xB('Terkonfirmasi otomatis', 'Auto-confirmed');
+}
+function obpOpen(q) {
+  const all = q.items || [], items = all.slice(0, 5), tot = q.kind === 'new' ? all.length : (q.n || all.length), more = Math.max(0, tot - items.length);
+  const esc2 = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const dt = b => { const p = String(b.date || '').split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : esc2(b.date); };
+  const rows = items.map(b => '<div class="rounded-lg bg-slate-900/60 border border-slate-700 p-2.5 text-sm"><div class="flex flex-wrap items-center justify-between gap-1"><b class="text-white">' + esc2(b.name) + '</b><span class="text-[11px] font-bold text-amber-300">' + obpStat(b) + '</span></div>' +
+    '<div class="text-slate-300">' + (b.pack ? esc2(b.pn || b.pack) : xB('Reservasi meja', 'Table reservation')) + ' · ' + (Number(b.pax) || 0) + ' pax</div><div class="text-[11px] text-slate-400">' + dt(b) + ' · ' + esc2(b.time) + (b.phone ? ' · ' + esc2(b.phone) : '') + '</div></div>').join('');
+  const title = q.kind === 'new' ? xB('Booking online baru!', 'New online booking!') : xB('Booking online menunggu follow-up', 'Online bookings waiting for follow-up');
+  const m = document.createElement('div'); m.id = 'obpModal'; m.className = 'fixed inset-0 bg-slate-950/85 flex items-center justify-center p-4'; m.style.zIndex = '91';
+  m.innerHTML = '<div class="bg-slate-800 border border-amber-500/50 rounded-2xl max-w-md w-full p-5 space-y-3 shadow-2xl" role="dialog" aria-modal="true"><div class="flex items-center gap-2 text-amber-300 font-bold text-base"><i class="fa-solid fa-bell"></i> ' + title +
+    (tot > 1 ? ' <span class="ml-1 bg-rose-500 text-white rounded-full px-2 text-xs font-black">' + tot + '</span>' : '') + '</div><div class="space-y-2 overflow-y-auto pr-1" style="max-height:38vh;-webkit-overflow-scrolling:touch">' + rows + (more ? '<div class="text-xs text-slate-400">+ ' + more + ' ' + xB('lainnya', 'more') + '</div>' : '') + '</div>' + (q.kind === 'new' && q.todo > all.length ? '<div class="text-[11px] text-slate-400">' + xB('Total menunggu follow-up: ' + q.todo, 'Total waiting for follow-up: ' + q.todo) + '</div>' : '') +
+    '<div class="rounded-lg bg-amber-500/10 border border-amber-500/30 p-2.5 text-[12px] text-amber-100 leading-snug">' + xB('Tim Hostess: segera follow up tamu lewat WhatsApp. Buka Hostess Desk lalu klik tombol “Online” (ikon globe) di bilah atas untuk melihat detail, nomor WhatsApp dan Payment Link.', 'Hostess team: please follow up with the guest on WhatsApp right away. Open the Hostess Desk and click the “Online” button (globe icon) in the top bar to see the details, WhatsApp number and payment link.') + '</div>' +
+    '<div class="flex flex-col sm:flex-row gap-2 pt-1"><button type="button" class="btn btn-amber w-full sm:flex-1" style="white-space:normal;line-height:1.25;text-align:center" data-act="obp-open"><i class="fa-solid fa-globe"></i> ' + xB('Buka Hostess Desk › Online', 'Open Hostess Desk › Online') + '</button><button type="button" class="btn btn-slate w-full sm:w-auto" style="white-space:normal" data-act="obp-later">' + xB('Nanti', 'Later') + '</button></div></div>';
+  document.body.appendChild(m);
+  if (q.kind === 'new') { let mx = OBP.seen || ''; (q.items || []).forEach(b => { if (b.at > mx) mx = b.at; }); OBP.seen = mx; obpSave(); }
+  try { if (navigator.vibrate) navigator.vibrate([120, 60, 120]); } catch (e) { /* senyap */ }
+  const bo = m.querySelector('[data-act="obp-open"]'), bl = m.querySelector('[data-act="obp-later"]');
+  if (bo) bo.addEventListener('click', ev => { ev.stopPropagation(); obpGo(); }); if (bl) bl.addEventListener('click', ev => { ev.stopPropagation(); obpClose(); });
+}
+function obpClose() { const m = document.getElementById('obpModal'); if (m) m.remove(); if (OBP.queue) setTimeout(obpTry, 300); }
+async function obpGo() {
+  obpClose();
+  try { await switchTab('hostdesk'); } catch (e) { /* senyap */ }
+  setTimeout(() => { try { if (typeof obOpen === 'function') obOpen(); } catch (e) { /* senyap */ } }, 350);      // buka langsung daftar "Online" di Hostess Desk
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('obpModal')) obpClose(); });
+setInterval(() => { if (!document.hidden) obpPoll(); }, 15000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { obpPoll(); obpTry(); } });
+window.addEventListener('focus', () => { if (!document.hidden && S.user) obpPoll(); });
 setInterval(() => autoRefreshTick(false), 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { autoRefreshTick(false); checkNewBuild(false); } });
 window.addEventListener('online', () => { autoRefreshTick(true); checkNewBuild(true); });
@@ -22547,6 +22858,7 @@ function hotelApply(h, full) {
     if (typeof HOTEL.invOutlet === 'string') INV_OUTLET = HOTEL.invOutlet;
     const lg = $('loginLogo'); if (lg && h.logo !== undefined) { if (safeImg(h.logo)) lg.src = h.logo; }
     if (h.name && $('loginBrand') && !(S.branding && S.branding.name)) $('loginBrand').textContent = h.name;
+    if (h.name && !(S.branding && S.branding.name)) { try { document.title = h.name + ' - F&B Operation Team Suite'; } catch (e) { /* senyap */ } }
   }
   if ('training' in h) trainingUi(h.training || null);
   try { langStatic(); } catch (e) { /* senyap */ }
