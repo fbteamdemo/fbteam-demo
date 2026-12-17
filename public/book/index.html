@@ -74,6 +74,8 @@ h2{font:600 28px/1.1 var(--serif);margin:0 0 4px}
 .sunline{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#fff1d6,#ffe3c4);border:1px solid #f6cf93;border-radius:14px;padding:10px 12px;font-size:13.5px;color:#7a3b00;margin:10px 0 0}
 .sunline svg{flex:none;width:28px;height:28px}
 .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slotgrp{margin:14px 0 8px;font:700 11.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.slotgrp:first-child{margin-top:2px}
 .slot{position:relative;border:1.5px solid var(--line);background:#fff;border-radius:14px;min-height:54px;padding:8px 4px;font:700 17px var(--sans);color:var(--ink);cursor:pointer;transition:.15s}
 .slot:hover{border-color:var(--gold)}
 .slot.on{background:linear-gradient(135deg,var(--coral),var(--gold));color:#fff;border-color:transparent;box-shadow:0 8px 18px -6px rgba(245,158,11,.65);transform:translateY(-1px)}
@@ -215,7 +217,7 @@ var TXT = {
  en: { kick: 'Tanjung Benoa · Bali', h1: 'Dinner where the sun <em>meets the sea</em>', sub: 'Barefoot luxury, golden-hour light and a table waiting just for you.',
   pInstant: 'Instant confirmation', pInstantN: 'Instant confirmation up to {n} guests', pPerson: 'Personally confirmed by our team', pFree: 'Free cancellation up to {h} h before', pFree0: 'Free cancellation', pSun: 'Sunset ≈ {t}',
   official: 'Official online booking', s1: 'Table', s2: 'Details', s3: 'Confirm', t1: 'Choose your table', l1: 'It takes less than a minute.', guests: 'Guests', guest1: 'guest', guestN: 'guests', date: 'Date', time: 'Time', more: 'More dates',
-  sunBn: 'Sunset is at about {t}. Golden-hour tables go first.', tagSun: 'Sunset', tagLow: 'Few left', full: 'Fully booked on this date.', tryDate: 'Next available: {d}', closed: 'We are closed on this date.', big: 'For more than {n} guests please message us and we will arrange everything.', msgUs: 'Message us on WhatsApp',
+  sunBn: 'Sunset is at about {t}. Golden-hour tables go first.', tagSun: 'Sunset', gMorn: 'Morning', gAft: 'Afternoon', gEve: 'Evening', tagLow: 'Few left', full: 'Fully booked on this date.', tryDate: 'Next available: {d}', closed: 'We are closed on this date.', big: 'For more than {n} guests please message us and we will arrange everything.', msgUs: 'Message us on WhatsApp',
   past: 'Please choose a later date.', far: 'Bookings open up to {n} days ahead.', pickTime: 'Choose a time', cont: 'Continue', back: 'Back', review: 'Review', loadErr: 'We could not load availability. Please try again.', retry: 'Try again',
   t2: 'A little about you', l2: 'So we can confirm your table.', fname: 'Full name', fnat: 'Nationality', natPick: 'Select your country…', natOther: 'Other', eNat: 'Please select your nationality.', fphone: 'WhatsApp number', phoneH: 'With country code, e.g. +62 812 3456 7890', femail: 'Email', emailH: 'Your confirmation is sent here', stay: 'Where are you staying?', stayIH: 'At {h}', stayOS: 'Another hotel or villa', stayLoc: 'Not staying (local)', room: 'Room number', hotelF: 'Hotel or villa (optional)',
   occ: 'Is it a special occasion?', occ_birthday: 'Birthday', occ_anniversary: 'Anniversary', occ_proposal: 'Proposal', occ_honeymoon: 'Honeymoon', occ_romantic: 'Romantic', occ_family: 'Family', occ_business: 'Business', occ_other: 'Other', occMsg: 'Lovely! Our team will add a little surprise.',
@@ -228,7 +230,7 @@ var TXT = {
  id: { kick: 'Tanjung Benoa · Bali', h1: 'Makan malam saat matahari <em>bertemu laut</em>', sub: 'Kemewahan berkaki telanjang, cahaya senja keemasan, dan meja yang menunggu Anda.',
   pInstant: 'Konfirmasi instan', pInstantN: 'Konfirmasi instan sampai {n} tamu', pPerson: 'Dikonfirmasi langsung oleh tim kami', pFree: 'Batal gratis sampai {h} jam sebelumnya', pFree0: 'Batal gratis', pSun: 'Matahari terbenam ≈ {t}',
   official: 'Booking online resmi', s1: 'Meja', s2: 'Data', s3: 'Konfirmasi', t1: 'Pilih meja Anda', l1: 'Tidak sampai satu menit.', guests: 'Tamu', guest1: 'tamu', guestN: 'tamu', date: 'Tanggal', time: 'Jam', more: 'Tanggal lain',
-  sunBn: 'Matahari terbenam sekitar pukul {t}. Meja jam senja cepat terisi.', tagSun: 'Senja', tagLow: 'Tinggal sedikit', full: 'Tanggal ini sudah penuh.', tryDate: 'Tersedia berikutnya: {d}', closed: 'Kami tutup pada tanggal ini.', big: 'Untuk lebih dari {n} tamu, silakan hubungi kami dan kami atur semuanya.', msgUs: 'Hubungi lewat WhatsApp',
+  sunBn: 'Matahari terbenam sekitar pukul {t}. Meja jam senja cepat terisi.', tagSun: 'Senja', gMorn: 'Pagi', gAft: 'Siang', gEve: 'Malam', tagLow: 'Tinggal sedikit', full: 'Tanggal ini sudah penuh.', tryDate: 'Tersedia berikutnya: {d}', closed: 'Kami tutup pada tanggal ini.', big: 'Untuk lebih dari {n} tamu, silakan hubungi kami dan kami atur semuanya.', msgUs: 'Hubungi lewat WhatsApp',
   past: 'Pilih tanggal yang lebih akhir.', far: 'Booking dibuka sampai {n} hari ke depan.', pickTime: 'Pilih jam', cont: 'Lanjut', back: 'Kembali', review: 'Periksa', loadErr: 'Ketersediaan tidak dapat dimuat. Coba lagi.', retry: 'Coba lagi',
   t2: 'Sedikit tentang Anda', l2: 'Supaya kami dapat mengonfirmasi meja Anda.', fname: 'Nama lengkap', fnat: 'Kewarganegaraan', natPick: 'Pilih negara Anda…', natOther: 'Lainnya', eNat: 'Pilih kewarganegaraan Anda.', fphone: 'Nomor WhatsApp', phoneH: 'Dengan kode negara, mis. +62 812 3456 7890', femail: 'Email', emailH: 'Konfirmasi dikirim ke sini', stay: 'Anda menginap di mana?', stayIH: 'Di {h}', stayOS: 'Hotel atau vila lain', stayLoc: 'Tidak menginap (lokal)', room: 'Nomor kamar', hotelF: 'Hotel atau vila (opsional)',
   occ: 'Ada momen spesial?', occ_birthday: 'Ulang tahun', occ_anniversary: 'Anniversary', occ_proposal: 'Melamar', occ_honeymoon: 'Bulan madu', occ_romantic: 'Romantis', occ_family: 'Keluarga', occ_business: 'Bisnis', occ_other: 'Lainnya', occMsg: 'Indah! Tim kami akan menyiapkan kejutan kecil.',
@@ -412,13 +414,16 @@ function renderSlotsArea() {
   }
   var ss = sunset(S.date), best = -1, bi = -1;
   r.slots.forEach(function (x, i) { var m = toMin(x.t), d = ss - m; if (x.ok && d >= -15 && d <= 60 && (best < 0 || Math.abs(d - 20) < best)) { best = Math.abs(d - 20); bi = i; } });
-  var grid = el('div', { class: 'slots', role: 'group', 'aria-label': t('time') });
+  var grpOf = function (x) { var m = toMin(x.t); return m < 720 ? 'gMorn' : m < 1020 ? 'gAft' : 'gEve'; }, grps = {}, many;
+  r.slots.forEach(function (x) { grps[grpOf(x)] = 1; }); many = Object.keys(grps).length > 1;      // jam bentang pagi–malam: kelompokkan; hanya malam tampil seperti biasa
+  var grid = null, cur = '', box = el('div', { role: 'group', 'aria-label': t('time') });
   r.slots.forEach(function (x, i) {
+    var g = grpOf(x); if (!grid || (many && g !== cur)) { cur = g; if (many) box.appendChild(el('div', { class: 'slotgrp', text: t(g) })); grid = el('div', { class: 'slots' }); box.appendChild(grid); }
     var kids = [x.t]; if (x.ok && i === bi) kids.push(el('em', { class: 'gl', text: '🌅 ' + t('tagSun') })); else if (x.low) kids.push(el('em', { class: 'low', text: t('tagLow') }));
     var b = el('button', { type: 'button', class: 'slot' + (S.time === x.t ? ' on' : ''), 'aria-pressed': S.time === x.t ? 'true' : 'false', onclick: function () { S.time = x.t; vib(10); renderSlotsArea(); syncGo(); } }, kids);
     if (!x.ok) b.disabled = true; grid.appendChild(b);
   });
-  a.appendChild(grid);
+  a.appendChild(box);
 }
 function updateNext() { /* reserved */ }
 /* ----- step 2 ----- */
