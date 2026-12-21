@@ -2696,7 +2696,7 @@ async function logout() {
 }
 
 /** Interval auto-refresh (5/10/15 menit) dari server; tampil di footer sidebar dan dipakai penyegaran modul terbuka. */
-const APP_BUILD = '20Dec-2320', APP_BUILD_NO = 202612202320;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
+const APP_BUILD = '21Dec-1400', APP_BUILD_NO = 202612211400;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
 (function () { const v = document.getElementById('loginVer'); if (v) v.textContent = APP_BUILD; const c = document.getElementById('loginCopy'); if (c) { const y = new Date().getFullYear(); c.textContent = '2026' + (y > 2026 ? '\u2013' + y : '') + ' I Putu Ananta Putra Negara'; } })();   // layar login: versi + hak cipta
 /* Deteksi versi baru: lihat checkNewBuild() */   // penanda versi: dipakai untuk memastikan file terbaru sudah aktif (tampil di header, di samping nama resort)
 (function () {   // Login: ukur bagian layar yang BENAR-BENAR terlihat. Di Google Sites iframe aplikasi bisa lebih tinggi dari layar HP sehingga bagian bawah kartu (kotak akun Training) tersembunyi; IntersectionObserver (lintas-origin) memberi area yang terlihat, lalu kartu dipadatkan agar muat di sana. Di APK / jendela penuh hasilnya 0 sehingga tampilan tidak berubah. Murni pengukuran, tanpa touch handler.
@@ -13662,6 +13662,8 @@ const prPts = (d, suf, inv) => { if (d == null || !isFinite(d)) return ''; const
 const prRag = (v, good, warn, hi) => v == null || !isFinite(v) ? 'n' : hi ? (v >= good ? 'g' : v >= warn ? 'a' : 'r') : (v <= good ? 'g' : v <= warn ? 'a' : 'r');
 const prKpi = (l, v, s, cls, rag) => '<div class="pr-card"><div class="pr-k">' + (rag ? '<i class="pr-rag ' + rag + '"></i>' : '') + l + '</div><div class="pr-v ' + (cls || '') + '">' + v + '</div><div class="pr-s">' + (s || '&nbsp;') + '</div></div>';
 /** KPI Average Check 3 baris: F&B (besar), di bawahnya Food dan Beverage (lebih kecil). Nilai angka atau null. */
+/** Nilai KPI berupa nama panjang (mis. produk): huruf mengecil dan boleh turun baris supaya tidak terpotong. */
+const prFitV = raw => { const t = String(raw == null ? '' : raw), n = t.length, fs = n <= 11 ? 0 : n <= 16 ? 30 : n <= 24 ? 24 : 20; return fs ? '<span style="display:block;font-size:' + fs + 'px;line-height:1.12;white-space:normal;overflow-wrap:anywhere">' + esc(t) + '</span>' : esc(t); };
 const prAvgKpi = (fb, fd, bv, sub) => { const f = v => v != null && isFinite(v) && v > 0 ? prCur() + ' ' + prNf0(v) : '-', ln = (l, v) => '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px;line-height:1.5;color:#cbd5e1;white-space:nowrap"><span>' + l + '</span><b style="color:#e2e8f0;font-weight:800">' + f(v) + '</b></div>';
   return '<div class="pr-card"><div class="pr-k">' + prB('F&amp;B Average Check', '\uE000Rata-rata Cek F&amp;B\uE001Average Check F&amp;B\uE002') + '</div><div class="pr-v">' + f(fb) + '</div><div style="margin-top:6px;border-top:1px solid #334155;padding-top:5px">' + ln(prB('Food Average Check', '\uE000Rata-rata Cek Food\uE001Average Check Food\uE002'), fd) + ln(prB('Beverage Average Check', '\uE000Rata-rata Cek Beverage\uE001Average Check Beverage\uE002'), bv) + '</div>' + (sub ? '<div class="pr-s">' + sub + '</div>' : '') + '</div>'; };
 const prLi = (t, h) => '<div class="pr-li ' + t + '"><div>' + h + '</div></div>';
@@ -13754,6 +13756,7 @@ async function prLoad(force, quiet) {
   jobs.push((hit && okSp(await spNt) ? Promise.resolve((await spNt).v) : tk(L(() => call('apiPresNotes', ym)))).then(n => { s.notes = n.notes; s.notesSnap = JSON.stringify(n.notes); }).catch(e => { s.notes = null; s.notesErr = e.message; }));
   await Promise.all(jobs);
   await sphFullLoad(s);
+  try { await prLoadMonths(s, !!force); } catch (e) { /* senyap: slide per bulan memakai data yang ada */ }
   try { localStorage.setItem('prLast1', JSON.stringify({ y: s.year, mo: s.mo, mo0: s.mo0 })); } catch (e) { /* abaikan */ }
   if (!s.notes) { s.notes = { headline: '', wins: '', risks: '', outlook: '', decisions: '', actions: [], updatedAt: '', saved: false }; s.notesSnap = JSON.stringify(s.notes); }
   s.loaded = true; s.busy = false; s.at = Date.now();
@@ -13774,6 +13777,7 @@ async function prSetPeriod(year, mo0, mo) {
   try { const n = await call('apiPresNotes', ym); s.notes = n.notes; s.notesSnap = JSON.stringify(n.notes); } catch (e) { }
   try { s.extra = await call('apiPresExtra', ym, false); } catch (e) { s.extra = null; }
   await sphFullLoad(s);
+  try { await prLoadMonths(s, false); } catch (e) { /* senyap */ }
   s.busy = false; renderPres();
 }
 
@@ -14234,8 +14238,8 @@ function prBiHtml(html) {
 /*PRBI-END*/
 function prBi(sl, c) {
   if (sl.tEn) return [sl.tEn, sl.tId || ''];
-  const id = String(sl.id || ''), f = PR_BI[id];
-  if (f) return f(c, sl.title, sl);
+  const id = prBase(sl.id || ''), f = PR_BI[id];
+  if (f) return f(sl.cx || c, sl.title, sl);
   if (/^(mo_|ox_|mp_)/.test(id)) return [sl.title, 'Revenue, Cover &amp; Capture Ratio — ' + esc(sl.short || '')];
   return null;
 }
@@ -14250,7 +14254,7 @@ function prStageHtml(sl, i, n, c) {
     return LR(h, 'en');
   };
   const html = post(prBiHtml(prEn('<div class="prs' + (phk ? ' spph' : '') + '"><div class="pbg" style="background:' + (phk ? '#050d18' : th.bg) + '">' + (phk ? '<i data-spph="1"></i>' : prBg(th)) + '</div><div class="bar" style="width:' + ((i + 1) / n * 100) + '%"></div>' + (sl.full ? sl.body : (() => { const bi = prBi(sl, c); const PL = LANG_FORCE || LANG, two = bi && bi[1] && PL === 'both'; return '<div class="hd' + (two ? ' bi' : '') + '">' + (c.spa ? '' : '<div class="kick">' + sl.kick + '</div>') + '<div class="ttl">' + (bi ? (PL === 'id' && bi[1] ? prMonId(bi[1]) : bi[0]) : sl.title) + '</div>' + (two ? '<div class="ttl2">' + prMonId(bi[1]) + '</div>' : '') + (sl.sub ? '<div class="sub">' + sl.sub + '</div>' : '') + '</div><div class="bd">' + sl.body + '</div>'; })()) + prLogos(c) +
-    '<div class="ft"><span>' + brand.toUpperCase() + ' • ' + (c.foot || 'F&amp;B OPERATION TEAM') + '</span>' + (src ? '<span>' + LC(['Sumber data: ', 0], ['Data source: ', 0], [prSrcM(esc(src))]) + '</span>' : '<span></span>') + '<span>' + prB(esc(c.label) + ' • ' + (i + 1) + ' / ' + n, prMonId(esc(c.label)) + ' • ' + (i + 1) + ' / ' + n) + '</span></div></div>')));
+    '<div class="ft"><span>' + brand.toUpperCase() + ' • ' + (c.foot || 'F&amp;B OPERATION TEAM') + '</span>' + (src ? '<span>' + LC(['Sumber data: ', 0], ['Data source: ', 0], [prSrcM(esc(src))]) + '</span>' : '<span></span>') + '<span>' + prB(esc(sl.lbl || c.label) + ' • ' + (i + 1) + ' / ' + n, prMonId(esc(sl.lbl || c.label)) + ' • ' + (i + 1) + ' / ' + n) + '</span></div></div>')));
   return phk ? html.replace('<i data-spph="1"></i>', () => phk) : html;
 }
 function prDrawCharts(sl, hostSel) {
@@ -15040,7 +15044,7 @@ const PR_AGENDA_GROUPS = [
 /** Susun isi slide Agenda dari slide yang benar-benar dipakai (urutan & nomor halaman mengikuti presentasi). */
 function prAgendaFill(list) {
   const ai = list.findIndex(x => x.id === 'agenda'); if (ai < 0) return list;
-  const items = PR_AGENDA_GROUPS.map(g => { const idx = []; list.forEach((x, i) => { if (x.id !== 'agenda' && g[2].test(String(x.id))) idx.push(i); }); return idx.length ? { t: g[0], ic: g[1], ti: g[3], idx } : null; }).filter(Boolean);
+  const items = PR_AGENDA_GROUPS.map(g => { const idx = []; list.forEach((x, i) => { if (x.id !== 'agenda' && g[2].test(prBase(x.id))) idx.push(i); }); return idx.length ? { t: g[0], ic: g[1], ti: g[3], idx } : null; }).filter(Boolean);
   const SB = { 'Event Outlook': ['Event Outlook', 'Outlook Event'], 'Outlook per bulan': ['Outlook by month', 'Outlook per bulan'], 'Agenda': ['Agenda', 'Agenda'], 'Profil Tamu': ['Guest Profile', 'Profil Tamu'], 'Review per Tahun': ['Reviews per Year', 'Review per Tahun'], 'Bulan Digabung': ['Combined Months', 'Bulan Digabung'], 'Item tidak tersedia': ['Items Not Available', 'Item tidak tersedia'], 'Biaya departemen': ['Dept. expenses', 'Biaya departemen'], 'Budget tahun depan': ['Next-year budget', 'Budget tahun depan'], 'Capture Ratio': ['Capture Ratio', '\uE000Rasio Capture\uE001Capture Ratio\uE002'], 'Capture Santai': ['Santai Capture', 'Capture Santai'], 'Event': ['Events', 'Event'], 'FB Revenue': ['F&B Revenue', 'Pendapatan F&B'],
     'Food cost & harga bahan': ['Food cost & ingredient prices', 'Food cost & harga bahan'], 'Kompetitor': ['Competitors', 'Kompetitor'], 'Kontribusi outlet': ['Outlet contribution', 'Kontribusi outlet'], 'Kontrol biaya': ['Cost control', 'Kontrol biaya'], 'Nationality': ['Nationality', 'Kebangsaan'], 'Occupancy & Breakfast': ['Occupancy & Breakfast', 'Okupansi & Sarapan'],
     '\uE000Operasional\uE001Operations\uE002': ['Operations', '\uE000Operasional\uE001Operations\uE002'], 'P&L ringkasan': ['P&L summary', 'Ringkasan P&L'], 'P&L tren': ['P&L trend', 'Tren P&L'], 'Pencapaian & risiko': ['Achievements & risks', 'Pencapaian & risiko'], 'Penutup': ['Closing', 'Penutup'], 'People': ['People', 'SDM'], 'Rencana aksi': ['Action plan', 'Rencana aksi'], 'Revenue Forecast': ['Revenue Forecast', 'Proyeksi Pendapatan'],
@@ -15599,14 +15603,14 @@ const PR_NA_DEF = ['na', 'Item Tidak Tersedia (Not Available)', 'fa-box-open', c
 }];
 const PR_UP_DEF = ['up', 'Upselling Product', 'fa-tags', c => {
   const o = c.ops && c.ops.naup; if (!o) return '\uE000Data Upselling tidak tersedia (tanpa akses Checklist / belum ada catatan).\uE001Upselling data is not available (no Checklist access / no records yet).\uE002';
-  const U = o.up, n = c.m + 1, ms = o.months.slice(0, n); if (!ms.some(x => x.ue > 0)) return LC(['Belum ada catatan Upselling Product pada ', 0, '.'], ['No Upselling Product records on ', 0, '.'], [c.year]);
+  const U = o.up, spl = !!c.mSplit, tO = spl && c.tm && c.tm.naup ? c.tm.naup : o, n = (spl && c.mEnd != null ? c.mEnd : c.m) + 1, ms = tO.months.slice(0, n), upCol = (col, dim) => spl ? ms.map((x, k) => k === c.mi ? col : (c.hl && c.hl.indexOf(k) >= 0 ? col + 'bb' : col + dim)) : col; if (spl ? !(U && U.entries > 0) : !ms.some(x => x.ue > 0)) return LC(['Belum ada catatan Upselling Product pada ', 0, '.'], ['No Upselling Product records on ', 0, '.'], [spl ? c.label : c.year]);
   const dE = U.prevEntries > 0 ? (U.entries - U.prevEntries) / U.prevEntries * 100 : null, dD = U.prevDays > 0 ? (U.days - U.prevDays) / U.prevDays * 100 : null;
   const tiles = prSc(prKpi('\uE000Produk Upselling\uE001Upselling Product\uE002', prJf(U.products), 'produk berbeda yang didorong') + prKpi('Total Catatan', prJf(U.entries), dE != null ? prDl(dE, 'vs periode lalu') : '\uE000periode \uE001period \uE002' + esc(c.sh)) +
-    prKpi('Hari Tercatat', prJf(U.days), dD != null ? prDl(dD, 'vs periode lalu') : '\uE000hari ada upselling\uE001days with upselling\uE002') + prKpi('Produk Teratas', U.top.length ? esc(U.top[0].item) : '-', U.top.length ? prJf(U.top[0].days) + ' hari tercatat' : ''), 'grid-template-columns:repeat(4,1fr)');
+    prKpi('Hari Tercatat', prJf(U.days), dD != null ? prDl(dD, 'vs periode lalu') : '\uE000hari ada upselling\uE001days with upselling\uE002') + prKpi('Produk Teratas', U.top.length ? prFitV(U.top[0].item) : '-', U.top.length ? prJf(U.top[0].days) + ' hari tercatat' : ''), 'grid-template-columns:repeat(4,1fr)');
   const tb = U.top.length ? prTbl(['~Produk', '\uE000Hari\uE001Day\uE002', 'Entri', '~Outlet'], U.top.map(x => [esc(x.item), prJf(x.days), prJf(x.entries), esc(x.outlets)])) : '<div class="pr-s">\uE000Tidak ada catatan pada periode ini.\uE001No records in this period.\uE002</div>';
-  return { short: 'Upselling', kick: 'Sales Initiative • Upselling', title: 'UPSELLING PRODUCT — ' + esc(c.label), sub: 'Produk yang didorong tim saat service (catatan Checklist harian) • tren Jan–' + MONTHS_EN[c.m].slice(0, 3), theme: 'sunset', src: 'Checklist (Upselling Product log)',
+  return { short: 'Upselling', kick: 'Sales Initiative • Upselling', title: 'UPSELLING PRODUCT — ' + esc(c.label), sub: spl ? '\uE000Produk yang didorong tim saat service (catatan Checklist harian) • tren Jan–\uE001Products promoted by the team during service (daily Checklist log) • trend Jan–\uE002' + MONTHS_EN[n - 1].slice(0, 3) : 'Produk yang didorong tim saat service (catatan Checklist harian) • tren Jan–' + MONTHS_EN[c.m].slice(0, 3), theme: 'sunset', src: 'Checklist (Upselling Product log)',
     body: tiles + '<div style="display:grid;grid-template-columns:1fr 600px;gap:18px;margin-top:16px"><div class="pr-card" style="padding:12px 16px">' + prCv('prcUp', 400) + '</div><div class="pr-card pr-sm" style="padding:12px 16px;align-self:start"><div class="pr-h">\uE000Produk paling sering didorong\uE001Most frequently pushed products\uE002</div>' + tb + '</div></div>',
-    draw: [prChL('prcUp', 'bar', { labels: MON3.slice(0, n), datasets: [{ label: 'Catatan upselling', data: ms.map(x => x.ue > 0 ? x.ue : null), backgroundColor: '#22d3ee', borderRadius: 4, gl: { pos: 'top', size: 13, fmt: v => prJf(v) } }, { label: '\uE000Hari tercatat\uE001Days recorded\uE002', data: ms.map(x => x.ud > 0 ? x.ud : null), backgroundColor: '#a78bfa', borderRadius: 4, gl: { pos: 'top', size: 13, fmt: v => prJf(v) } }] },
+    draw: [prChL('prcUp', 'bar', { labels: MON3.slice(0, n), datasets: [{ label: '\uE000Catatan upselling\uE001Upselling entries\uE002', data: ms.map(x => x.ue > 0 ? x.ue : null), backgroundColor: upCol('#22d3ee', '55'), borderRadius: 4, gl: { pos: 'top', size: 13, fmt: v => prJf(v) } }, { label: '\uE000Hari tercatat\uE001Days recorded\uE002', data: ms.map(x => x.ud > 0 ? x.ud : null), backgroundColor: upCol('#a78bfa', '55'), borderRadius: 4, gl: { pos: 'top', size: 13, fmt: v => prJf(v) } }] },
       prChartOpt({ layout: { padding: { top: 22 } }, scales: Object.assign(prScales(LC(['Jumlah'], ['Count'], [])), { y: Object.assign(prScales(LC(['Jumlah'], ['Count'], [])).y, { grace: '15%' }) }) }))],
     talk: [LC(['Upselling dicatat '], ['Upselling recorded '], []) + '<b>' + prJf(U.entries) + '</b>' + LC([' kali pada ', 0, ' hari di ', 1, ' (', 2, ' produk berbeda).'], [' times in ', 0, ' days in ', 1, ' (', 2, ' different products).'], [prJf(U.days), esc(c.label), prJf(U.products)]), U.top.length ? LC(['Produk yang paling konsisten didorong: '], ['Most consistently pushed product: '], []) + '<b>' + esc(U.top[0].item) + '</b>' + LC([' (', 0, ' hari).'], [' (', 0, ' days).'], [prJf(U.top[0].days)]) : '', '\uE000Catatan ini menunjukkan frekuensi upselling oleh tim, bukan nilai rupiah penjualan.\uE001These records show the frequency of upselling by the team, not the rupiah sales value.\uE002'].filter(Boolean) };
 }];
@@ -15734,7 +15738,7 @@ const PR_DEFS = [
   const mt = prTbl(['\uE000Bulan\uE001Month\uE002', 'Actual', 'Budget', 'Ach.'], idx.map(i => { const x = g.months[i]; return [MONTHS_EN[i] + (y.partial && i === y.lastMonth - 1 ? '*' : ''), prRp(x.mtd), prRp(x.budget), '<b class="' + prAchCls(prAch(x.mtd, x.budget)) + '">' + prP1(prAch(x.mtd, x.budget)) + '</b>']; }), ['TOTAL', prRp(t.mtd), prRp(t.budget), '<b class="' + prAchCls(ach) + '">' + prP1(ach) + '</b>']);
   return { short: 'Revenue setahun', kick: 'Revenue', title: LC(['Revenue ', 0, ' — Tren Bulanan' + (c.range ? '' : ' & Kuartal')], ['Revenue ', 0, ' — Monthly Trend' + (c.range ? '' : ' & Quarter')], [(c.range ? esc(c.label) : y.year)]), sub: 'Actual vs Budget per bulan dan tahun lalu',
     body: tiles + '<div style="display:grid;grid-template-columns:1fr 520px;gap:20px;margin-top:18px"><div class="pr-card">' + prCv('prcB', 420) + '</div><div class="pr-card' + (c.range ? ' pr-sm' : '') + '" style="padding:14px 18px">' + (c.range ? '<div class="pr-h">Revenue per Bulan</div>' + mt : '<div class="pr-h">' + 'Revenue by Quarter' + '</div>' + qt + '<div class="pr-m" style="font-size:13px;margin-top:10px">' + LC(['* kuartal berjalan / belum lengkap 3 bulan'], ['* current quarter / fewer than 3 months complete'], []) + '</div>') + '</div></div>',
-    draw: [prCh('prcB', 'bar', { labels: idx.map(i => BP_M[i]), datasets: [{ label: 'Actual', data: idx.map(i => prJt(g.months[i].mtd)), backgroundColor: PR_COL.g, borderRadius: 5, order: 2 }, { label: 'Budget', data: idx.map(i => prJt(g.months[i].budget)), backgroundColor: PR_COL.s, borderRadius: 5, order: 3 }, { label: 'Last Year', type: 'line', data: idx.map(i => prJt(g.months[i].ly)), borderColor: PR_COL.a, backgroundColor: PR_COL.a, tension: .25, pointRadius: 4, borderWidth: 3, order: 1 }] }, prChartOpt({ scales: prScales(LC(['juta IDR'], ['million IDR'], [])) }))],
+    draw: [prCh('prcB', 'bar', { labels: idx.map(i => BP_M[i]), datasets: [{ label: 'Actual', data: idx.map(i => prJt(g.months[i].mtd)), backgroundColor: PR_COL.g, borderRadius: 5, order: 2, borderColor: idx.map(i => c.hl && c.hl.indexOf(i) >= 0 ? '#fbbf24' : 'rgba(0,0,0,0)'), borderWidth: idx.map(i => c.hl && c.hl.indexOf(i) >= 0 ? 3 : 0) }, { label: 'Budget', data: idx.map(i => prJt(g.months[i].budget)), backgroundColor: PR_COL.s, borderRadius: 5, order: 3 }, { label: 'Last Year', type: 'line', data: idx.map(i => prJt(g.months[i].ly)), borderColor: PR_COL.a, backgroundColor: PR_COL.a, tension: .25, pointRadius: 4, borderWidth: 3, order: 1 }] }, prChartOpt({ scales: prScales(LC(['juta IDR'], ['million IDR'], [])) }))],
     talk: [(c.range ? 'Revenue ' + c.label : 'Revenue YTD') + ' ' + prRp(t.mtd) + ' = ' + prP1(ach) + ' \uE000dari budget\uE001of budget\uE002' + (c.range ? '' : ' YTD') + (t.lyVarPct != null ? LC([', ', 0, ' dibanding tahun lalu.'], [', ', 0, ' compared with last year.'], [prPctS(t.lyVarPct)]) : '.'), (() => { const m = idx.filter(i => g.months[i].budget > 0 && !(y.partial && i === y.lastMonth - 1)).map(i => ({ i, a: prAch(g.months[i].mtd, g.months[i].budget) })).sort((a, b) => b.a - a.a); return m.length > 1 ? LC(['Bulan terkuat: ', 0, ' (', 1, '); terlemah: ', 2, ' (', 3, ').'], ['Strongest month: ', 0, ' (', 1, '); weakest: ', 2, ' (', 3, ').'], [MONTHS_EN[m[0].i], prP1(m[0].a), MONTHS_EN[m[m.length - 1].i], prP1(m[m.length - 1].a)]) : ''; })()].filter(Boolean) };
  }],
  ['mix', 'Kontribusi Outlet & Rata-rata Cek', 'fa-chart-pie', c => {
@@ -15971,10 +15975,10 @@ const PR_DEFS = [
       g != null ? LC(['Dibanding bulan yang sama tahun lalu: ', 0, '.'], ['Compared with the same months last year: ', 0, '.'], [prPctS(g)]) : ''].filter(Boolean) };
  }],
  ['evmo', 'Event Overview Bulan Ini', 'fa-calendar-check', c => {
-  const d = c.s.extra && c.s.extra.evm; if (!d || !d.cur) return 'Data event tidak tersedia (tanpa akses / tanpa data).Event data is not available (no access / no data).';
-  if (!d.cur.n && !(d.walk && d.walk.n)) return 'Belum ada event pada bulan ini.No events this month.';
+  const d = c.s.extra && c.s.extra.evm; if (!d || !d.cur) return '\uE000Data event tidak tersedia (tanpa akses / tanpa data).\uE001Event data is not available (no access / no data).\uE002';
+  if (!d.cur.n && !(d.walk && d.walk.n)) return '\uE000Belum ada event pada bulan ini.\uE001No events this month.\uE002';
   const th = Object.assign({}, OVW_DARK, { f: 15, vf: '34px', money: prRp, tile: '#1e293b', cell: '#0f172a' }), o = ovwHtml(d, th, 'dots'), [yy, mm] = d.ym.split('-').map(Number), ml = MONTHS_EN[mm - 1] + ' ' + yy;
-  return { short: 'Event Overview', kick: 'Event & Banquet', tEn: 'Event Overview — ' + esc(ml), tId: 'Event Overview — ' + esc(ml), title: 'EVENT OVERVIEW • ' + esc(ml), sub: 'Kalender dan ringkasan event bulan ini dalam satu tampilan',
+  return { short: 'Event Overview', kick: 'Event & Banquet', tEn: 'Event Overview — ' + esc(ml), tId: 'Event Overview — ' + esc(ml), title: 'EVENT OVERVIEW • ' + esc(ml), sub: '\uE000Kalender dan ringkasan event bulan ini dalam satu tampilan\uE001Calendar and event summary for this month in one view\uE002',
     body: o.kpi + '<div style="display:grid;grid-template-columns:690px 1fr;gap:20px;margin-top:16px;align-items:start"><div>' + o.cal + '</div><div class="pr-card" style="padding:12px 16px">' + o.types + o.walk + '</div></div>',
     talk: [LC([0, ': ', 1, ' event, ', 2, ' pax, nilai ', 3, '.'], [0, ': ', 1, ' events, ', 2, ' pax, worth ', 3, '.'], [ml, d.cur.n, costN(d.cur.pax), prRp(d.cur.rev)]),
       d.busy ? LC(['Hari tersibuk ', 0, ' dengan ', 1, ' event.'], ['Busiest day ', 0, ' with ', 1, ' events.'], [d.busy.d.slice(5).split('-').reverse().join('/'), d.busy.n]) : '',
@@ -16051,10 +16055,51 @@ const PR_DEFS = [
  }],
  ['end', 'Penutup', 'fa-handshake', c => ({ raw: 1, full: 1, cover: 'thanks', short: 'Penutup', body: '<img class="pt-bg" src="' + prThanksImg(c) + '" alt=""><img class="pt-ph" src="' + prThanksImg(c) + '" alt="\uE000Terima Kasih\uE001Thank You\uE002">' + (c.s.assets && c.s.assets.coverLogo === '0' ? '' : (HOTEL.legacy || HOTEL.origin ? prLogos().replace(/<img class="lgl"[^>]*>/, '<img class="lgl" src="' + PR_SADARA_WHITE + '" alt="Sadara Resort">') : prLogos()).replace(/class="/g, 'class="cvl ')), talk: ['\uE000Penutup: terima kasih. Buka sesi tanya jawab dan catat keputusan yang disepakati.\uE001Closing: thank you. Open a Q&A session and record the agreed decisions.\uE002'] })]
 ];
-function prSlidesBuild(c) {
-  return repOrder(PR_DEFS.flatMap(d => { let r; try { r = d[3](c); } catch (e) { console.error('slide ' + d[0], e); r = '\uE000Gagal dibuat: \uE001Could not build: \uE002' + e.message; } if (Array.isArray(r)) return r.map(x => Object.assign({ icon: d[2], ok: true }, x)); return [typeof r === 'string' ? { id: d[0], label: d[1], icon: d[2], ok: false, why: r } : Object.assign({ id: d[0], label: d[1], icon: d[2], ok: true }, r)]; }));
+/* ---------- Periode 2–3 bulan: slide bertema bulanan dibuat PER BULAN (Okt lalu Nov berdampingan); slide tren / setahun tampil sekali; ringkasan tetap satu ----------
+ *  Data tiap bulan (Ops + Extra) dimuat terpisah ke S.pr.mm[bulan] (prLoadMonths). Tiap slide per-bulan dibangun dengan konteks bulan itu saja (seperti presentasi satu bulan),
+ *  id-nya diberi akhiran __m<bulan> (mis. revm__m9). Lebih dari PR_SPLIT_MAX bulan: tetap digabung seperti sebelumnya. */
+const PR_SPLIT_MAX = 3;
+const PR_KIND = (() => { const o = {};
+  ['revm', 'mix', 'plhead', 'cost', 'exp', 'guest', 'gcc', 'gccp', 'events', 'evmo', 'ops', 'people', 'nat', 'winner', 'up', 'na', 'wom', 'theme'].forEach(k => { o[k] = 'm'; });        // per bulan
+  ['revy', 'room', 'mealcap', 'mo', 'cap', 'capt', 'occ', 'fbrev', 'yoym', 'yoyt', 'yoyg', 'yoys', 'fcst', 'pltrend', 'rvtr', 'rvyr', 'rvmo', 'recog'].forEach(k => { o[k] = 'y'; });     // grafik setahun: tampil sekali
+  return o; })();
+const prBase = id => String(id == null ? '' : id).replace(/__m\d+$/, '');
+const prIncOn = (inc, id) => inc[id] !== false && inc[prBase(id)] !== false;
+function prSplitList(s) { if (!s || s.mo0 == null || s.mo == null || s.mo0 < 0 || s.mo0 >= s.mo || s.mo - s.mo0 + 1 > PR_SPLIT_MAX) return null; const a = []; for (let i = s.mo0; i <= s.mo; i++) a.push(i); return a; }
+/** Muat data TIAP bulan pada periode 2–3 bulan (dipakai ulang < 5 menit). Gagal satu bulan tidak menggagalkan yang lain. */
+async function prLoadMonths(s, force) {
+  const sp = prSplitList(s); if (!sp) { s.mm = null; return; }
+  const mm = s.mm = s.mm || {}, T = Date.now(), need = sp.filter(i => force || !mm[i] || T - mm[i].at > 300000), ym = i => s.year + '-' + ('0' + (i + 1)).slice(-2);
+  const one = async i => { const [o, x] = await Promise.all([call('apiPresOps', ym(i), ym(i), !!force).catch(() => null), call('apiPresExtra', ym(i), !!force).catch(() => null)]); mm[i] = { at: T, ops: o, extra: x }; };
+  for (let k = 0; k < need.length; k += 2) await Promise.all(need.slice(k, k + 2).map(one));
 }
-const prPick = (all, inc) => prAgendaFill(all.filter(x => x.ok && inc[x.id] !== false));
+function prDefSlides(d, c, suf, mon, lbl) {
+  let r; try { r = d[3](c); } catch (e) { console.error('slide ' + d[0], e); r = '\uE000Gagal dibuat: \uE001Could not build: \uE002' + e.message; }
+  const a = Array.isArray(r) ? r.map(x => Object.assign({ icon: d[2], ok: true }, x)) : [typeof r === 'string' ? { id: d[0], label: d[1], icon: d[2], ok: false, why: r } : Object.assign({ id: d[0], label: d[1], icon: d[2], ok: true }, r)];
+  if (c.hl) a.forEach(x => { x.cx = c; });      // judul dua bahasa (PR_BI) memakai konteks bulan / tahun slide itu, bukan konteks gabungan
+  if (suf) a.forEach(x => { const b = x.id; x.id = b + suf; x.mon = mon; x.lbl = lbl; if (!x.theme && PR_THEME[b]) x.theme = PR_THEME[b]; if (!x.src && PR_SLIDE_SRC[b]) x.src = PR_SLIDE_SRC[b]; });
+  return a;
+}
+function prSlidesBuild(c) {
+  const s = S.pr, sp = prSplitList(s);
+  if (!sp) return repOrder(PR_DEFS.flatMap(d => prDefSlides(d, c, '', '', '')));
+  const cx = {}, last = sp[sp.length - 1];
+  /* konteks bulan i: s.mo / s.mo0 / s.ops / s.extra diganti SEMENTARA selama slide bulan itu dibangun (builder membaca c.s.extra saat dipanggil), lalu dikembalikan */
+  const withM = (i, yr, fn) => { const mm = (s.mm && s.mm[i]) || {}, keep = { mo: s.mo, mo0: s.mo0, ops: s.ops, extra: s.extra };
+    s.mo = i; s.mo0 = i; s.ops = mm.ops || keep.ops; s.extra = mm.extra || keep.extra;
+    try { const k = i + (yr ? 'y' : 'm'); const ci = cx[k] || (cx[k] = Object.assign(prCtx(), yr ? { hl: sp.slice() } : { mSplit: true, mi: i, hl: sp.slice(), mEnd: last, tm: keep.ops })); return fn(ci); }
+    finally { s.mo = keep.mo; s.mo0 = keep.mo0; s.ops = keep.ops; s.extra = keep.extra; } };
+  return repOrder(PR_DEFS.flatMap(d => {
+    const k = PR_KIND[d[0]];
+    if (k === 'm') return sp.flatMap(i => withM(i, false, ci => {
+      const mon = MONTHS_EN[i].slice(0, 3);
+      if (/^(plhead|cost|exp)$/.test(d[0]) && ci.P && !ci.P.has[i]) return [{ id: d[0] + '__m' + i, label: d[1], icon: d[2], ok: false, why: LC(['P&L ', 0, ' belum ada.'], ['P&L for ', 0, ' is not available yet.'], [ci.label]), mon, lbl: ci.label }];
+      return prDefSlides(d, ci, '__m' + i, mon, ci.label); }));
+    if (k === 'y') return withM(last, true, ci => prDefSlides(d, ci, '', '', ''));
+    return prDefSlides(d, c, '', '', '');
+  }));
+}
+const prPick = (all, inc) => prAgendaFill(all.filter(x => x.ok && prIncOn(inc, x.id)));
 
 /* ---------- halaman modul Presentation ---------- */
 const prEd = () => perm('pres.save') === 'E';
@@ -16092,7 +16137,7 @@ function prPhChk(s) {
 function renderPres() {
   const box = $('prBody'); if (!box) return; const s = S.pr;
   if (!s || (!s.loaded && s.busy)) { box.innerHTML = '<div class="glass-card p-8 rounded-xl text-center text-slate-400 text-sm"><i class="fa-solid fa-spinner fa-spin mr-2"></i>\uE000Mengumpulkan data Revenue, P&amp;L, Budget, QA, Guest, Event, dan Operasional…\uE001Gathering data…\uE002<span id="prProg" class="ml-1 font-mono text-slate-500"></span></div>'; $('prInfo').textContent = '\uE000Menyusun bahan presentasi…\uE001Preparing presentation material…\uE002'; prTick(); return; }
-  const c = prCtx(), all = prSlidesBuild(c), H = prHealth(c), F = prFindings(c), SV = typeof GM !== 'undefined' && GM.view === 'story', n = SV ? prStoryBuild(all, c).length : all.filter(x => x.ok && s.inc[x.id] !== false).length;
+  const c = prCtx(), all = prSlidesBuild(c), H = prHealth(c), F = prFindings(c), SV = typeof GM !== 'undefined' && GM.view === 'story', n = SV ? prStoryBuild(all, c).length : all.filter(x => x.ok && prIncOn(s.inc, x.id)).length;
   const years = ((s.P && s.P.years) || (s.rev && s.rev.years) || [s.year]).slice(); if (years.indexOf(s.year) < 0) years.push(s.year);
   $('prInfo').innerHTML = LC(['Presentasi eksekutif untuk Owner &amp; Management • '], ['Executive presentation for Owner &amp; Management • '], []) + '<b class="text-amber-300">' + esc(c.label) + '</b>' + ' • ' + (c.range ? (c.m - c.m0 + 1) + LC([' bulan • '], [' months • '], []) : '') + n + LC([' slide siap'], [' slides ready'], []) + (s.busy ? ' • <i class="fa-solid fa-spinner fa-spin"></i> ' + LC(['memuat…'], ['loading…'], []) : '');
   const hasM = i => (s.P && s.P.has[i]) || (s.rev && s.rev.have && s.rev.have[i]);
@@ -16101,8 +16146,8 @@ function renderPres() {
   const md = (k, t) => '<button data-act="pr-mode" data-mode="' + k + '" class="btn btn-sm ' + (s.mode === k ? 'btn-cyan' : 'btn-slate') + '">' + t + '</button>';
   const qb = (k, t) => '<button data-act="pr-rng" data-r="' + k + '" class="btn btn-sm btn-slate">' + t + '</button>', lb = t => '<span class="text-[11px] text-slate-400 font-semibold">' + t + '</span>';
   const ctl = '<div class="flex flex-wrap items-center gap-2 bg-slate-900/60 border border-slate-800 rounded-lg p-2"><span class="text-[10px] uppercase font-bold text-slate-500 px-1">' + LC(['Periode'], ['Period'], []) + '</span>' + lb('\uE000Dari\uE001From\uE002') + '<select data-change="pr-from" class="inp !w-auto !py-1 text-xs">' + mopt(c.m0) + '</select>' + lb('\uE000Sampai\uE001To\uE002') + '<select data-change="pr-to" class="inp !w-auto !py-1 text-xs">' + mopt(s.mo) + '</select><select data-change="pr-year" class="inp !w-auto !py-1 text-xs" title="TahunYear">' + years.map(v => '<option value="' + v + '"' + (v === s.year ? ' selected' : '') + '>' + v + '</option>').join('') + '</select><span class="mx-1 text-slate-700">' + '|' + '</span>' + qb('q1', 'Q1') + qb('q2', 'Q2') + qb('q3', 'Q3') + qb('q4', 'Q4') + qb('ytd', 'YTD') + qb('all', '\uE000Setahun\uE001Full year\uE002') + (c.range ? '' : '<span class="mx-1 text-slate-700">|</span>' + md('month', '\uE000P&amp;L Bulanan\uE001Monthly P&amp;L\uE002') + md('ytd', 'P&amp;L YTD')) + '</div>';
-  const list = all.map((x, i) => { const on = x.ok && s.inc[x.id] !== false;
-    return '<div class="flex items-center gap-3 p-2 rounded-lg border ' + (x.ok ? (on ? 'border-amber-500/40 bg-amber-500/5' : 'border-slate-700 bg-slate-900/40') : 'border-slate-800 bg-slate-900/30 opacity-60') + '"><i class="fa-solid ' + x.icon + ' w-5 text-center ' + (x.ok ? 'text-amber-400' : 'text-slate-600') + '"></i><div class="min-w-0 flex-1"><div class="text-xs font-bold ' + (x.ok ? 'text-white' : 'text-slate-400') + '">' + (i + 1) + '. ' + prLbl(x.label) + '</div><div class="text-[10px] text-slate-500 truncate">' + (x.ok ? (on ? '\uE000Tampil di presentasi\uE001Shown in presentation\uE002' : '\uE000Disembunyikan\uE001Hidden\uE002') : esc(x.why)) + repGmTag(x.id) + '</div></div>' +
+  const list = all.map((x, i) => { const on = x.ok && prIncOn(s.inc, x.id);
+    return '<div class="flex items-center gap-3 p-2 rounded-lg border ' + (x.ok ? (on ? 'border-amber-500/40 bg-amber-500/5' : 'border-slate-700 bg-slate-900/40') : 'border-slate-800 bg-slate-900/30 opacity-60') + '"><i class="fa-solid ' + x.icon + ' w-5 text-center ' + (x.ok ? 'text-amber-400' : 'text-slate-600') + '"></i><div class="min-w-0 flex-1"><div class="text-xs font-bold ' + (x.ok ? 'text-white' : 'text-slate-400') + '">' + (i + 1) + '. ' + prLbl(x.label) + (x.mon ? ' <span class="badge b-amber" style="margin-left:6px">' + esc(x.mon) + '</span>' : '') + '</div><div class="text-[10px] text-slate-500 truncate">' + (x.ok ? (on ? '\uE000Tampil di presentasi\uE001Shown in presentation\uE002' : '\uE000Disembunyikan\uE001Hidden\uE002') : esc(x.why)) + repGmTag(prBase(x.id)) + '</div></div>' +
       (repEd() && x.id !== 'cover' && x.id !== 'end' ? '<span class="flex flex-col"><button data-act="pr-mv" data-id="' + x.id + '" data-d="-1" class="btn btn-sm btn-slate !py-0 !px-1.5" title="' + LC(['Naik'], ['Move up'], []) + '"' + (i <= 1 ? ' disabled' : '') + '><i class="fa-solid fa-chevron-up"></i></button><button data-act="pr-mv" data-id="' + x.id + '" data-d="1" class="btn btn-sm btn-slate !py-0 !px-1.5" title="' + LC(['Turun'], ['Move down'], []) + '"' + (i >= all.length - 2 ? ' disabled' : '') + '><i class="fa-solid fa-chevron-down"></i></button></span>' : '') +
       (x.ok ? '<button data-act="pr-pv" data-id="' + x.id + '" class="btn btn-sm btn-slate" title="' + LC(['Preview slide ini'], ['Preview this slide'], []) + '"><i class="fa-solid fa-display"></i></button>' : '') +
       (x.ok ? '<button data-act="pr-inc" data-id="' + x.id + '" class="btn btn-sm ' + (on ? 'btn-emerald' : 'btn-slate') + '" title="\uE000Tampilkan / sembunyikan\uE001Show / hide\uE002"><i class="fa-solid ' + (on ? 'fa-eye' : 'fa-eye-slash') + '"></i></button>' : '') + '</div>'; }).join('');
@@ -16143,11 +16188,12 @@ const PR_ST_APP = { k: 'ap', ic: 'fa-book-open', kk: ['APPENDIX', 'LAMPIRAN'], e
 const prStCh = (ch0, o) => ch0.v ? Object.assign({}, ch0, ch0.v[o.clim] || ch0.v.treasure) : ch0;
 /** Rencana cerita: bab → slide yang tersedia (data ada + tidak disembunyikan) dan lampiran. */
 function prStoryPlan(all, c) {
-  const s = S.pr, o = prStOpt(), by = new Map(all.map(x => [x.id, x])), used = new Set(['cover', 'end', 'agenda']);
-  const ok = id => { const x = by.get(id); return !!x && x.ok && s.inc[id] !== false; };
+  const s = S.pr, o = prStOpt(), by = new Map(), grp = new Map(), used = new Set(['cover', 'end', 'agenda']);
+  all.forEach(x => { const b = prBase(x.id); if (!grp.has(b)) { grp.set(b, []); by.set(b, x); } grp.get(b).push(x); });      // slide per bulan (revm__m9, revm__m10) ikut bab yang sama dengan id dasarnya
+  const items = id => (grp.get(id) || []).filter(x => x.ok && prIncOn(s.inc, x.id)), ok = id => items(id).length > 0;
   const chs = PR_STORY.map(c0 => prStCh(c0, o)); chs.forEach(ch => ch.ids.forEach(i => used.add(i)));
-  const pl = chs.map(ch => Object.assign({}, ch, { sl: ch.ids.filter(ok).map(i => by.get(i)) })).filter(ch => ch.sl.length);
-  return { o, by, ok, chs, pl, app: all.filter(x => !used.has(x.id) && ok(x.id)) };
+  const pl = chs.map(ch => Object.assign({}, ch, { sl: ch.ids.flatMap(items) })).filter(ch => ch.sl.length);
+  return { o, by, grp, ok, chs, pl, app: all.filter(x => !used.has(prBase(x.id)) && x.ok && prIncOn(s.inc, x.id)) };
 }
 function prStoryArt(top, pos, castle, egg) {
   const gy = 700, x0 = 210, span = 560, ty = gy - span * top, px = y => Math.round(x0 + 34 * Math.sin((gy - y) / 48)), pts = [];
@@ -16208,14 +16254,14 @@ function prStoryCard(all, c) {
     lb(LC(['Klimaks bulan ini'], ["This month's climax"], [])) + tg('clim', 'treasure', '<i class="fa-solid fa-trophy"></i> ' + LC(['Harta (pencapaian)'], ['Treasure (win)'], []), o.clim === 'treasure') + tg('clim', 'giant', '<i class="fa-solid fa-mountain"></i> ' + LC(['Raksasa (tantangan)'], ['Giant (challenge)'], []), o.clim === 'giant') +
     '<span class="text-slate-700">|</span>' + lb(LC(['Slide pembatas bab'], ['Chapter slides'], [])) + tg('div', '1', LC(['Ya'], ['On'], []), o.div) + tg('div', '0', LC(['Tidak'], ['Off'], []), !o.div) +
     '<span class="text-slate-700">|</span>' + lb(LC(['Lampiran'], ['Appendix'], [])) + tg('app', '1', LC(['Ikut'], ['Include'], []), o.app) + tg('app', '0', LC(['Tidak'], ['Off'], []), !o.app) + '</div>';
-  const row = (x, i) => { const on = x.ok && s.inc[x.id] !== false;
+  const row = (x, i) => { const on = x.ok && prIncOn(s.inc, x.id);
     return '<div class="flex items-center gap-3 p-2 rounded-lg border ' + (x.ok ? (on ? 'border-amber-500/40 bg-amber-500/5' : 'border-slate-700 bg-slate-900/40') : 'border-slate-800 bg-slate-900/30 opacity-60') + '"><i class="fa-solid ' + x.icon + ' w-5 text-center ' + (x.ok ? 'text-amber-400' : 'text-slate-600') + '"></i><div class="min-w-0 flex-1"><div class="text-xs font-bold ' + (x.ok ? 'text-white' : 'text-slate-400') + '">' + prLbl(x.label) + '</div><div class="text-[10px] text-slate-500 truncate">' + (x.ok ? (on ? LC(['Tampil di presentasi'], ['Shown in presentation'], []) : LC(['Disembunyikan'], ['Hidden'], [])) : esc(x.why)) + '</div></div>' +
       (x.ok ? '<button data-act="pr-pv" data-id="' + x.id + '" class="btn btn-sm btn-slate" title="' + LC(['Preview slide ini'], ['Preview this slide'], []) + '"><i class="fa-solid fa-display"></i></button>' : '') +
       (x.ok ? '<button data-act="pr-inc" data-id="' + x.id + '" class="btn btn-sm ' + (on ? 'btn-emerald' : 'btn-slate') + '" title="' + LC(['Tampilkan / sembunyikan'], ['Show / hide'], []) + '"><i class="fa-solid ' + (on ? 'fa-eye' : 'fa-eye-slash') + '"></i></button>' : '') + '</div>'; };
-  const blk = (ch, ids) => { const xs = ids.map(i => by.get(i)).filter(Boolean); if (!xs.length) return ''; const nOn = xs.filter(x => x.ok && s.inc[x.id] !== false).length;
+  const blk = (ch, ids) => { const xs = ids.flatMap(i => P.grp.get(i) || []); if (!xs.length) return ''; const nOn = xs.filter(x => x.ok && prIncOn(s.inc, x.id)).length;
     return '<div class="space-y-2"><div class="flex items-center gap-2 pt-2"><i class="fa-solid ' + ch.ic + ' text-amber-400"></i><div class="text-sm font-bold text-white">' + LC([ch.kk[1] + ' — ' + ch.id], [ch.kk[0] + ' — ' + ch.en], []) + '</div><span class="text-[10px] text-slate-500">' + nOn + '/' + xs.length + '</span></div><div class="grid grid-cols-1 md:grid-cols-2 gap-2">' + xs.map(row).join('') + '</div></div>'; };
   const chHtml = PR_STORY.map(c0 => prStCh(c0, o)).map(ch => blk(ch, ch.ids)).join('');
-  const apHtml = P.app.length || !o.app ? blk(PR_ST_APP, P.app.map(x => x.id)) : '';
+  const apHtml = P.app.length || !o.app ? blk(PR_ST_APP, [...new Set(P.app.map(x => prBase(x.id)))]) : '';
   return '<div class="xl:col-span-2 glass-card rounded-xl p-4 space-y-3"><div class="flex items-center gap-2"><h3 class="text-sm font-bold text-white"><i class="fa-solid fa-book-open text-amber-400"></i> Storyline — Jack and the Beanstalk <span class="text-slate-500 font-normal">' + LC(['(', 0, ' slide dipakai)'], ['(', 0, ' slides in use)'], [tot]) + '</span></h3></div>' + opt +
     '<p class="text-[11px] text-slate-400">' + LC(['Pembukaan → Menanjak → Klimaks → Menurun → Penutup. Memakai slide yang sama dengan tab Slides; ikon mata berlaku untuk kedua tab. Tekan Mulai Presentasi / Export PDF untuk memakai versi Storyline ini.'], ['Opening → Rising → Climax → Cooling down → Closing. Uses the same slides as the Slides tab; the eye icons apply to both tabs. Press Present / Export PDF to use this Storyline version.'], []) + '</p>' + chHtml + apHtml + '</div>';
 }
@@ -16256,7 +16302,7 @@ async function prPreview(id) {
   prOpen(list, c, k < 0 ? 0 : k, true);
 }
 function prPvLbl() {
-  const b = $('prPvBtn'); if (!b || !PR.pv) return; const sl = PR.slides[PR.i], on = !!sl && !!S.pr && S.pr.inc[sl.id] !== false;
+  const b = $('prPvBtn'); if (!b || !PR.pv) return; const sl = PR.slides[PR.i], on = !!sl && !!S.pr && prIncOn(S.pr.inc, sl.id);
   b.className = 'btn btn-sm ' + (on ? 'btn-emerald' : 'btn-slate');
   b.innerHTML = '<i class="fa-solid ' + (on ? 'fa-eye' : 'fa-eye-slash') + '"></i> <span class="bl">' + (on ? LC(['Tampil'], ['Shown'], []) : LC(['Disembunyikan'], ['Hidden'], [])) + '</span>';
 }
