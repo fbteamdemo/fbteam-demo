@@ -659,7 +659,7 @@ function homeMode() { return xp() ? 'home' : 'book'; }
 function idr(n) { return 'IDR ' + String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 function gross(n) { return Math.round(n * (1 + (xp() ? xp().tax : 21) / 100)); }
 function packOf(k) { var a = (xp() && xp().packs) || []; for (var i = 0; i < a.length; i++) if (a[i].k === k) return a[i]; return null; }
-function imgUrl(n) { if (!n) return ''; var b = (xp() && xp().imgBase) || ''; if (!b && /^https?:$/.test(location.protocol) && !/googleusercontent|script\.google/.test(location.hostname)) b = 'img/'; return b ? b + n : ''; }
+function imgUrl(n) { if (!n) return ''; var b = (xp() && xp().imgBase) || ''; if (!b && /^https?:$/.test(location.protocol) && !/googleusercontent|script\.google/.test(location.hostname)) b = '/img/'; return b ? b + n : ''; }
 function photo(n, cls, pos) { var u = imgUrl(n); if (!u) return null; return el('img', { class: cls || '', src: u, alt: '', loading: 'lazy', style: pos ? 'object-position:' + pos : null, onerror: function () { this.style.display = 'none'; } }); }
 function go(mode) { S.mode = mode; stopPoll(); applyStatic(); setHero(mode === 'xp' && S.x ? (function () { var cx = XC[S.x.pk] || {}; return cx.hero !== undefined ? cx.hero : cx.img; })() : ''); render(); scrollTop(); }
 function setHero(file) {
