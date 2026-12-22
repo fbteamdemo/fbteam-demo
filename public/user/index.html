@@ -2708,7 +2708,7 @@ async function logout() {
 }
 
 /** Interval auto-refresh (5/10/15 menit) dari server; tampil di footer sidebar dan dipakai penyegaran modul terbuka. */
-const APP_BUILD = '22Dec-1500', APP_BUILD_NO = 202612221500;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
+const APP_BUILD = '22Dec-1600', APP_BUILD_NO = 202612221600;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
 (function () { const v = document.getElementById('loginVer'); if (v) v.textContent = APP_BUILD; const c = document.getElementById('loginCopy'); if (c) { const y = new Date().getFullYear(); c.textContent = '2026' + (y > 2026 ? '\u2013' + y : '') + ' I Putu Ananta Putra Negara'; } })();   // layar login: versi + hak cipta
 /* Deteksi versi baru: lihat checkNewBuild() */   // penanda versi: dipakai untuk memastikan file terbaru sudah aktif (tampil di header, di samping nama resort)
 (function () {   // Login: ukur bagian layar yang BENAR-BENAR terlihat. Di Google Sites iframe aplikasi bisa lebih tinggi dari layar HP sehingga bagian bawah kartu (kotak akun Training) tersembunyi; IntersectionObserver (lintas-origin) memberi area yang terlihat, lalu kartu dipadatkan agar muat di sana. Di APK / jendela penuh hasilnya 0 sehingga tampilan tidak berubah. Murni pengukuran, tanpa touch handler.

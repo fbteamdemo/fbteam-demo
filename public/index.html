@@ -281,6 +281,18 @@ h2{font:300 26px/1.15 var(--serif);letter-spacing:.08em;text-transform:uppercase
 .xsum .xtotal{border-top-color:var(--off)}.xsum .xtotal b{font:400 24px var(--mono)}
 .xsteps li.now b{background:var(--off);color:var(--lime)}
 .day.wa{border-color:#6f8f78}.day.wa span{color:#3d6b50}.day.wa.on{background:var(--off);border-color:var(--off)}
+.gtk{margin:16px 0 0}
+.gtk-l{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink2)}
+.gtk-d{flex:none;width:6px;height:6px;border-radius:50%;background:var(--off);margin-top:8px}
+.gtk-x{margin-top:12px;border:1px solid var(--lin);border-radius:2px;background:#fff}
+.gtk-x summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;min-height:46px;font:400 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.gtk-x summary::-webkit-details-marker{display:none}
+.gtk-x summary:after{content:"+";font:300 20px var(--sans);letter-spacing:0}
+.gtk-x[open] summary:after{content:"\2212"}
+.gtk-b{padding:0 14px 12px}
+.gtk-r{display:flex;gap:12px;padding:8px 0;border-top:1px dashed var(--line);font-size:13.5px;color:var(--ink2)}
+.gtk-r b{flex:0 0 96px;font:400 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);padding-top:2px}
+.gtk-wa{display:inline-block;margin-top:8px;padding:11px 16px;border:1px solid var(--lin);border-radius:2px;font:400 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none;background:var(--lime)}
 </style></head><body>
 <div class="sky"></div><div class="hero-img" id="heroImg"></div><div class="stars" id="stars" aria-hidden="true"></div><div class="sun" aria-hidden="true"></div>
 <div class="sea" aria-hidden="true">
@@ -311,7 +323,7 @@ var BOOT = /*BOOT*/{}/*END*/;
 var TXT = {
  en: { kick: 'Tanjung Benoa · Bali', h1: 'Dinner where the sun <em>meets the sea</em>', sub: 'Barefoot luxury, golden-hour light and a table waiting just for you.',
   pInstant: 'Instant confirmation', pInstantN: 'Instant confirmation up to {n} guests', pPerson: 'Personally confirmed by our team', pFree: 'Free cancellation up to {h} h before', pFree0: 'Free cancellation', pSun: 'Sunset ≈ {t}',
-  official: 'Official online booking', s1: 'Table', s2: 'Details', s3: 'Confirm', t1: 'Choose your table', l1: 'It takes less than a minute.', guests: 'Guests', guest1: 'guest', guestN: 'guests', date: 'Date', time: 'Time', more: 'More dates',
+  official: 'Official online booking', gtkHold: 'Your table is held for 15 minutes after the reservation time.', gtkGroup: 'For 10 or more guests, please contact us on WhatsApp.', gtkCancel: 'Free cancellation up to {h} h before.', gtkTitle: 'Good to know', gtkDressK: 'Dress code', gtkDressV: 'Smart casual', gtkArrK: 'Arrival', gtkArrV: 'Please arrive within 30 minutes of your reservation time.', gtkOutK: 'Outside items', gtkOutV: 'Outside food, beverages and pets are not permitted.', gtkLoK: 'Last order', gtkLoV: 'Breakfast 10:00 · Lunch 17:00 · Dinner 22:00', gtkHhK: 'Happy hour', gtkHhV: '15:00 – 17:00', gtkDietK: 'Dietary needs', gtkDietV: 'Please note any allergies or dietary restrictions in the fields above.', gtkWa: 'WhatsApp Hostess', s1: 'Table', s2: 'Details', s3: 'Confirm', t1: 'Choose your table', l1: 'It takes less than a minute.', guests: 'Guests', guest1: 'guest', guestN: 'guests', date: 'Date', time: 'Time', more: 'More dates',
   sunBn: 'Sunset is at about {t}. Golden-hour tables go first.', tagSun: 'Sunset', gMorn: 'Morning', gAft: 'Afternoon', gEve: 'Evening', tagLow: 'Few left', full: 'Fully booked on this date.', tryDate: 'Next available: {d}', closed: 'We are closed on this date.', big: 'For more than {n} guests please message us and we will arrange everything.', msgUs: 'Message us on WhatsApp',
   past: 'Please choose a later date.', far: 'Bookings open up to {n} days ahead.', pickTime: 'Choose a time', cont: 'Continue', back: 'Back', review: 'Review', loadErr: 'We could not load availability. Please try again.', retry: 'Try again',
   t2: 'A little about you', l2: 'So we can confirm your table.', fname: 'Full name', fnat: 'Nationality', natPick: 'Select your country…', natOther: 'Other', eNat: 'Please select your nationality.', fphone: 'WhatsApp number', phoneH: 'With country code, e.g. +62 812 3456 7890', femail: 'Email', emailH: 'Your confirmation is sent here', stay: 'Where are you staying?', stayIH: 'At {h}', stayOS: 'Another hotel or villa', stayLoc: 'Not staying (local)', room: 'Room number', hotelF: 'Hotel or villa (optional)',
@@ -324,7 +336,7 @@ var TXT = {
   paused: 'Online reservations are paused', pausedL: 'Please message us and we will gladly book your table.', netErr: 'Connection problem. Please check your internet and try again.', taken: 'That time was just taken. Please choose another.', welcome: 'Welcome back, {n}', foot: 'Santai Beach House · {h}', mine: 'Your booking', notFound: 'We could not find this booking.' },
  id: { kick: 'Tanjung Benoa · Bali', h1: 'Makan malam saat matahari <em>bertemu laut</em>', sub: 'Kemewahan berkaki telanjang, cahaya senja keemasan, dan meja yang menunggu Anda.',
   pInstant: 'Konfirmasi instan', pInstantN: 'Konfirmasi instan sampai {n} tamu', pPerson: 'Dikonfirmasi langsung oleh tim kami', pFree: 'Batal gratis sampai {h} jam sebelumnya', pFree0: 'Batal gratis', pSun: 'Matahari terbenam ≈ {t}',
-  official: 'Booking online resmi', s1: 'Meja', s2: 'Data', s3: 'Konfirmasi', t1: 'Pilih meja Anda', l1: 'Tidak sampai satu menit.', guests: 'Tamu', guest1: 'tamu', guestN: 'tamu', date: 'Tanggal', time: 'Jam', more: 'Tanggal lain',
+  official: 'Booking online resmi', gtkHold: 'Meja ditahan 15 menit setelah jam reservasi.', gtkGroup: 'Untuk 10 tamu atau lebih, hubungi kami lewat WhatsApp.', gtkCancel: 'Batal gratis sampai {h} jam sebelumnya.', gtkTitle: 'Perlu diketahui', gtkDressK: 'Dress code', gtkDressV: 'Smart casual', gtkArrK: 'Kedatangan', gtkArrV: 'Mohon datang maksimal 30 menit dari jam reservasi.', gtkOutK: 'Dari luar', gtkOutV: 'Makanan, minuman, dan hewan dari luar tidak diizinkan.', gtkLoK: 'Last order', gtkLoV: 'Sarapan 10:00 · Makan siang 17:00 · Makan malam 22:00', gtkHhK: 'Happy hour', gtkHhV: '15:00 – 17:00', gtkDietK: 'Kebutuhan makanan', gtkDietV: 'Tulis alergi atau pantangan makanan pada kolom di atas.', gtkWa: 'WhatsApp Hostess', s1: 'Meja', s2: 'Data', s3: 'Konfirmasi', t1: 'Pilih meja Anda', l1: 'Tidak sampai satu menit.', guests: 'Tamu', guest1: 'tamu', guestN: 'tamu', date: 'Tanggal', time: 'Jam', more: 'Tanggal lain',
   sunBn: 'Matahari terbenam sekitar pukul {t}. Meja jam senja cepat terisi.', tagSun: 'Senja', gMorn: 'Pagi', gAft: 'Siang', gEve: 'Malam', tagLow: 'Tinggal sedikit', full: 'Tanggal ini sudah penuh.', tryDate: 'Tersedia berikutnya: {d}', closed: 'Kami tutup pada tanggal ini.', big: 'Untuk lebih dari {n} tamu, silakan hubungi kami dan kami atur semuanya.', msgUs: 'Hubungi lewat WhatsApp',
   past: 'Pilih tanggal yang lebih akhir.', far: 'Booking dibuka sampai {n} hari ke depan.', pickTime: 'Pilih jam', cont: 'Lanjut', back: 'Kembali', review: 'Periksa', loadErr: 'Ketersediaan tidak dapat dimuat. Coba lagi.', retry: 'Coba lagi',
   t2: 'Sedikit tentang Anda', l2: 'Supaya kami dapat mengonfirmasi meja Anda.', fname: 'Nama lengkap', fnat: 'Kewarganegaraan', natPick: 'Pilih negara Anda…', natOther: 'Lainnya', eNat: 'Pilih kewarganegaraan Anda.', fphone: 'Nomor WhatsApp', phoneH: 'Dengan kode negara, mis. +62 812 3456 7890', femail: 'Email', emailH: 'Konfirmasi dikirim ke sini', stay: 'Anda menginap di mana?', stayIH: 'Di {h}', stayOS: 'Hotel atau vila lain', stayLoc: 'Tidak menginap (lokal)', room: 'Nomor kamar', hotelF: 'Hotel atau vila (opsional)',
@@ -568,8 +580,17 @@ function renderStep2(p) {
   p.appendChild(el('div', { style: 'height:12px' }));
   p.appendChild(field('fAll', t('allergy'), 'text', f.allergy, { key: 'allergy', ph: t('allergyP'), max: 160 }));
   p.appendChild(field('fNote', t('special'), 'text', f.note, { key: 'note', area: true, ph: t('specialP'), max: 300 }));
+  p.appendChild(gtkBlock());
   p.appendChild(el('input', { type: 'text', id: 'hp', name: 'website', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true', style: 'position:absolute;left:-9999px;opacity:0;height:0' }));
   p.appendChild(el('div', { class: 'btns' }, [el('button', { type: 'button', class: 'btn ghost', text: t('back'), onclick: function () { S.step = 1; render(); scrollTop(); } }), el('button', { type: 'button', class: 'btn pri', text: t('review'), onclick: toStep3 })]));
+}
+function gtkBlock() {
+  var kids = [], hrs = Math.round((CFG.cancelMin || 0) / 60);
+  [['ti-clock', t('gtkHold')], CFG.wa ? ['ti-users', t('gtkGroup')] : null, hrs > 0 ? ['ti-calendar-x', t('gtkCancel', { h: hrs })] : null].forEach(function (x) { if (x) kids.push(el('div', { class: 'gtk-l' }, [el('span', { class: 'gtk-d', 'aria-hidden': 'true' }), el('span', { text: x[1] })])); });
+  var rows = [['gtkDressK', 'gtkDressV'], ['gtkArrK', 'gtkArrV'], ['gtkOutK', 'gtkOutV'], ['gtkLoK', 'gtkLoV'], ['gtkHhK', 'gtkHhV'], ['gtkDietK', 'gtkDietV']].map(function (r) { return el('div', { class: 'gtk-r' }, [el('b', { text: t(r[0]) }), el('span', { text: t(r[1]) })]); });
+  if (CFG.wa) rows.push(el('a', { class: 'gtk-wa', href: waLink(''), target: '_blank', rel: 'noopener', text: t('gtkWa') }));
+  kids.push(el('details', { class: 'gtk-x' }, [el('summary', { text: t('gtkTitle') }), el('div', { class: 'gtk-b' }, rows)]));
+  return el('div', { class: 'gtk' }, kids);
 }
 function validate() {
   var f = S.f, e = {}; if (String(f.name).trim().length < 2) e.name = t('eName');
