@@ -382,6 +382,14 @@
 /* Kolom angka tidak boleh saling menempel (HP & laptop): beri jarak kiri pada sel rata-kanan yang belum punya padding sendiri */
 table :is(td,th).text-right:not([class*="px-"]):not([class*="pl-"]):not([class^="p-"]):not([class*=" p-"]),
 table :is(td,th).text-right + :is(td,th):not(.text-right):not([class*="px-"]):not([class*="pl-"]):not([class^="p-"]):not([class*=" p-"]){padding-left:.5rem}
+  /* Spa Laporan Harian: daftar detail baris tersimpan (tabel di laptop, kartu bertumpuk di HP; tanpa gulir samping) */
+  .spa-ds-h,.spa-ds-r{display:grid;grid-template-columns:30px minmax(150px,2.2fr) minmax(110px,1.4fr) minmax(100px,1.2fr) minmax(100px,1.1fr) minmax(110px,1.2fr) minmax(80px,1fr);gap:4px 12px;align-items:center;padding:10px 6px}
+  .spa-ds-h{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#94a3b8;padding-bottom:6px}
+  .spa-ds-r{border-top:1px solid rgba(51,65,85,.7);font-size:14px;line-height:1.35;color:#e2e8f0}
+  .spa-ds-r .n{color:#5eead4;font-weight:700}.spa-ds-r .mu{color:#94a3b8}.spa-ds-r .rem{color:#cbd5e1}
+  .spa-ds-h .p,.spa-ds-r .p{text-align:right;font-weight:700;white-space:nowrap}.spa-ds-r .p{font-weight:800}
+  .spa-ds-r span:empty{display:none}
+  @media(max-width:699px){.spa-ds-h{display:none}.spa-ds-r{grid-template-columns:28px 1fr auto;padding:10px 4px}.spa-ds-r .t{grid-column:2;font-size:15px}.spa-ds-r .p{grid-column:3;grid-row:1;font-size:15px}.spa-ds-r .g{grid-column:2 / 4}.spa-ds-r .th{grid-column:2}.spa-ds-r .pay{grid-column:3;text-align:right;font-size:12px;color:#94a3b8}.spa-ds-r .rem{grid-column:2 / 4;font-size:13px}.spa-ds-r .g,.spa-ds-r .th{font-size:13px;color:#cbd5e1}}
   /* ===== Beranda tema Soft Glass (pilihan per perangkat; tema klasik tetap bawaan) ===== */
   #sgAv,.sg-only{display:none}
   #tab-dashboard.sg #sgAv{display:flex}
@@ -400,13 +408,16 @@ table :is(td,th).text-right + :is(td,th):not(.text-right):not([class*="px-"]):no
   #tab-dashboard.sg #dRev .kt{padding:22px 24px!important;border-radius:24px}
   #tab-dashboard.sg #dRev .kt [class*="text-2xl"]{font-size:38px;letter-spacing:-.02em}
   #tab-dashboard.sg .glass-card{border-radius:24px;background:linear-gradient(180deg,rgba(30,41,59,.78),rgba(15,23,42,.85));border-color:rgba(148,163,184,.2);box-shadow:0 14px 30px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06)}
-  .sg-tgt{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:16px 22px;border-radius:20px;font-size:15px;line-height:1.5}
+  .sg-tgt{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:18px 24px;border-radius:20px;font-size:16px;line-height:1.45}
+  #sgTgt:empty{display:none}
   .sg-tgt.warn{background:rgba(245,158,11,.1);border:1px solid rgba(251,191,36,.4);color:#fde68a}
   .sg-tgt.good{background:rgba(16,185,129,.1);border:1px solid rgba(52,211,153,.4);color:#6ee7b7}
   .sg-tgt.idle{background:rgba(148,163,184,.1);border:1px solid rgba(148,163,184,.35);color:#cbd5e1}
-  .sg-tgt .ic{width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:rgba(251,191,36,.18);color:#fbbf24;flex:none}
-  .sg-tgt p{margin:0;flex:1 1 320px;min-width:0}
-  .sg-tgt .tag{font-size:12px;font-weight:700;color:#fbbf24;letter-spacing:.08em}
+  .sg-tgt .ic{width:48px;height:48px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:rgba(251,191,36,.18);color:#fbbf24;flex:none;font-size:20px}
+  .sg-tgt p{margin:0;flex:1 1 320px;min-width:0;font-size:17px}
+  .sg-tgt .tag{font-size:20px;font-weight:800;color:#fbbf24;letter-spacing:.1em;flex:none}
+  .sg-tgt .num{font-size:32px;font-weight:800;color:#fff;letter-spacing:-.01em;line-height:1.1;margin-right:4px}
+  @media(max-width:520px){.sg-tgt{padding:14px 16px;gap:8px 12px}.sg-tgt .ic{width:40px;height:40px;font-size:17px}.sg-tgt .tag{font-size:16px}.sg-tgt .num{font-size:26px}.sg-tgt p{font-size:15px;flex-basis:100%}}
   .sg-ttl{font-size:16px;font-weight:800;color:#f1f5f9;margin:0 0 16px}
   .sg-ob{margin-bottom:18px}.sg-ob:last-child{margin-bottom:0}
   .sg-ob .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
@@ -914,7 +925,7 @@ table :is(td,th).text-right + :is(td,th):not(.text-right):not([class*="px-"]):no
           <button type="button" id="sgTog" data-act="sg-toggle" class="btn btn-slate" aria-pressed="false"><i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> <span class="sg-hide">&#xE000;Tema Soft Glass&#xE001;Soft Glass theme&#xE002;</span><span class="sg-only">&#xE000;Tema Klasik&#xE001;Classic theme&#xE002;</span></button>
         </div>
       </div>
-      <div id="sgTgt" class="sg-only"></div>
+      <div id="sgTgt"></div>
       <div id="dRev" class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="kt kt-emerald rounded-xl p-4"><div class="flex justify-between text-slate-400 text-[11px] font-semibold uppercase"><span>Revenue MTD <span id="dRevSub" class="normal-case font-normal text-slate-500 ml-1"></span></span><i class="fa-solid fa-chart-line text-emerald-400"></i></div>
           <div class="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1"><span id="dRevMtd" class="text-2xl font-bold text-emerald-400">-</span><span id="dRevMtdVar" class="text-sm"></span></div><div id="dRevMtdBar" class="mt-2"></div></div>
@@ -2697,7 +2708,7 @@ async function logout() {
 }
 
 /** Interval auto-refresh (5/10/15 menit) dari server; tampil di footer sidebar dan dipakai penyegaran modul terbuka. */
-const APP_BUILD = '21Dec-1610', APP_BUILD_NO = 202612211610;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
+const APP_BUILD = '22Dec-1050', APP_BUILD_NO = 202612221050;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
 (function () { const v = document.getElementById('loginVer'); if (v) v.textContent = APP_BUILD; const c = document.getElementById('loginCopy'); if (c) { const y = new Date().getFullYear(); c.textContent = '2026' + (y > 2026 ? '\u2013' + y : '') + ' I Putu Ananta Putra Negara'; } })();   // layar login: versi + hak cipta
 /* Deteksi versi baru: lihat checkNewBuild() */   // penanda versi: dipakai untuk memastikan file terbaru sudah aktif (tampil di header, di samping nama resort)
 (function () {   // Login: ukur bagian layar yang BENAR-BENAR terlihat. Di Google Sites iframe aplikasi bisa lebih tinggi dari layar HP sehingga bagian bawah kartu (kotak akun Training) tersembunyi; IntersectionObserver (lintas-origin) memberi area yang terlihat, lalu kartu dipadatkan agar muat di sana. Di APK / jendela penuh hasilnya 0 sehingga tampilan tidak berubah. Murni pengukuran, tanpa touch handler.
@@ -15345,7 +15356,7 @@ function sgRefresh() {
   const t = $('tab-dashboard'); if (!t) return;
   t.classList.toggle('sg', SGT.on);
   const b = $('sgTog'); if (b) b.setAttribute('aria-pressed', SGT.on ? 'true' : 'false');
-  if (SGT.on) { sgAvPaint(); sgRevPaint(); sgQuickPaint(); sgNavPaint(); }
+  if (SGT.on) { sgAvPaint(); sgRevPaint(); sgQuickPaint(); sgNavPaint(); } else { try { sgTgtPaint(); } catch (e) { /* senyap */ } }
 }
 function sgSet(v) { SGT.ld = true; SGT.on = !!v; try { if (v) localStorage.setItem('fbSoftGlass', '1'); else localStorage.removeItem('fbSoftGlass'); } catch (e) { /* abaikan */ } sgRefresh(); }
 function sgAvPaint() {
@@ -15353,7 +15364,7 @@ function sgAvPaint() {
   const nm = S.user ? S.user.name : '', ini = String(nm).split(' ').filter(Boolean).slice(0, 2).map(x => x.charAt(0).toUpperCase()).join('');
   b.innerHTML = MYP.photo ? '<img src="' + MYP.photo + '" alt="" style="width:100%;height:100%;object-fit:cover;display:block">' : esc(ini || '•');
 }
-function sgRevPaint() { if (!SGT.on) return; sgTgtPaint(); sgOutPaint(); }
+function sgRevPaint() { sgTgtPaint(); if (SGT.on) sgOutPaint(); }      // banner Target Harian tampil di kedua tema; kartu capaian per outlet hanya di Soft Glass
 /** Kalimat target harian untuk staf (angka dari data Revenue MTD yang sama dengan kartu di bawahnya; budget = budget bulan penuh). */
 function sgTgtPaint() {
   const box = $('sgTgt'); if (!box) return;
@@ -15361,13 +15372,13 @@ function sgTgtPaint() {
   if (!g || !C || (DASH_REV.d && DASH_REV.d.hideMoney) || !(Number(g.budget) > 0)) { box.innerHTML = ''; return; }
   const n = revDtNums(g, C); let msg, cls = 'warn';
   if (n.need != null) {
-    const nd = '<b style="color:#fff">' + nf(Math.round(n.need)) + '</b>';
-    msg = n.avg > 0
-      ? LC(['Untuk mencapai budget bulan penuh, sisa ', 0, ' hari harus menghasilkan ', 1, ' per hari (rata-rata saat ini ', 2, ', ', 3, ').'], ['To reach the full-month budget, the remaining ', 0, ' days must make ', 1, ' per day (current average ', 2, ', ', 3, ').'], [String(C.left), nd, nf(Math.round(n.avg)), pctT((n.need / n.avg - 1) * 100)])
-      : LC(['Untuk mencapai budget bulan penuh, sisa ', 0, ' hari harus menghasilkan ', 1, ' per hari.'], ['To reach the full-month budget, the remaining ', 0, ' days must make ', 1, ' per day.'], [String(C.left), nd]);
+    const nd = '<span class="num">' + nf(Math.round(n.need)) + '</span>';
+    msg = nd + ' ' + (n.avg > 0
+      ? LC(['per hari, untuk mencapai budget bulan penuh, sisa ', 0, ' hari harus menghasilkannya (rata-rata saat ini ', 1, ', ', 2, ').'], ['per day, to reach the full-month budget, the remaining ', 0, ' days must make it (current average ', 1, ', ', 2, ').'], [String(C.left), nf(Math.round(n.avg)), pctT((n.need / n.avg - 1) * 100)])
+      : LC(['per hari, untuk mencapai budget bulan penuh, sisa ', 0, ' hari harus menghasilkannya.'], ['per day, to reach the full-month budget, the remaining ', 0, ' days must make it.'], [String(C.left)]));
   } else if (n.rem <= 0) { cls = 'good'; msg = '\uE000Budget bulan penuh sudah tercapai. Pertahankan rata-rata harian.\uE001The full-month budget has been reached. Keep up the daily average.\uE002'; }
   else { cls = 'idle'; msg = '\uE000Bulan sudah selesai.\uE001The month is complete.\uE002'; }
-  box.innerHTML = '<div class="sg-tgt ' + cls + '"><div class="ic"><i class="fa-solid fa-bullseye"></i></div><p>' + msg + '</p><span class="tag">\uE000TARGET HARIAN\uE001DAILY TARGET\uE002</span></div>';
+  box.innerHTML = '<div class="sg-tgt ' + cls + '"><div class="ic"><i class="fa-solid fa-bullseye"></i></div><span class="tag">\uE000TARGET HARIAN\uE001DAILY TARGET\uE002</span><p>' + msg + '</p></div>';
 }
 /** Capaian MTD tiap outlet terhadap budget bulan penuh; garis putih = laju ideal pada hari ini (hari berjalan ÷ jumlah hari bulan). */
 function sgOutPaint() {
@@ -17521,6 +17532,33 @@ function spaDayRowHtml(r, i, can) {
     G(130, '<div>' + spaDayLabel('\uE000Pembayaran\uE001Payment\uE002') + '<select class="inp"' + f('pay') + '>' + spaDayOpts(SPA_PAYS, r.pay, '-') + '</select></div><div>' + spaDayLabel('Therapist') + ti('th', r.th, '', 'spaDayThDl') + '</div><div>' + spaDayLabel('\uE000Therapist ke-2 (couple)\uE0012nd Therapist (couple)\uE002') + ti('th2', r.th2, '', 'spaDayThDl') + '</div><div>' + spaDayLabel('\uE000Catatan\uE001Remarks\uE002') + ti('rem', r.rem) + '</div>') +
     '<details style="margin-top:8px"' + (r.rt.some(x => x >= 0) ? ' open' : '') + '><summary style="cursor:pointer;font-size:11px;font-weight:700;color:#cbd5e1">\uE000Penilaian tamu (opsional)\uE001Guest comment ratings (optional)\uE002</summary>' + G(110, rate) + '</details></div>';
 }
+/** Daftar detail baris laporan harian yang sudah tersimpan (hanya baca; huruf dibesarkan agar mudah dibaca). */
+function spaDaySavedHtml(D, can) {
+  const n = D.nSaved || 0, rows = D.rows.slice(0, n);
+  const body = rows.map((r, i) => {
+    const free = r.pay === 'Complimentary', pay = SPA_PAYS.find(x => x[0] === r.pay), who = [r.g ? esc(r.g) : '', r.rm ? '<span class="mu">(' + esc(r.rm) + ')</span>' : ''].filter(Boolean).join(' '), ths = [r.th, r.th2].filter(Boolean).map(esc).join(' + ');
+    return '<div class="spa-ds-r"><span class="n">' + (i + 1) + '</span><span class="t"><b>' + esc(r.t || '-') + '</b>' + (r.mn > 0 ? ' <span class="mu">' + r.mn + '\u2032</span>' : '') + '</span><span class="g">' + who + '</span><span class="th">' + ths + '</span><span class="pay">' + (free ? '' : pay ? pay[1] : esc(r.pay || '')) + '</span><span class="p">' + (free ? '<span style="color:#fbbf24">\uE000Gratis\uE001Complimentary\uE002</span>' : spaRpX(r.p)) + '</span><span class="rem">' + esc(r.rem || '') + '</span></div>';
+  }).join('');
+  return '<div class="spa-daysaved" style="border:1px solid rgba(45,212,191,.35);border-radius:12px;background:rgba(15,23,42,.55);padding:10px 12px">' +
+    '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><h4 style="font-size:15px;font-weight:800;color:#5eead4;margin:0"><i class="fa-solid fa-list-check"></i> ' + LC(['Detail laporan tersimpan (', 0, ' baris)'], ['Saved report details (', 0, ' lines)'], [String(n)]) + '</h4>' +
+    '<span style="font-size:11px;color:#94a3b8"><i class="fa-solid fa-lock"></i> ' + (can ? '\uE000Hanya Spa Manager, Manager F&B atau staf yang ditunjuk yang dapat mengubah baris ini. Anda dapat menambah baris baru di bawah.\uE001Only the Spa Manager, the F&B Manager or the appointed staff member can change these lines. You can add new lines below.\uE002' : '\uE000Hanya lihat\uE001View only\uE002') + '</span></div>' +
+    '<div style="margin-top:6px"><div class="spa-ds-h"><span>#</span><span>Treatment</span><span>\uE000Tamu / Kamar\uE001Guest / Room\uE002</span><span>Therapist</span><span>\uE000Pembayaran\uE001Payment\uE002</span><span class="p">\uE000Harga (bruto)\uE001Price (gross)\uE002</span><span>\uE000Catatan\uE001Remarks\uE002</span></div>' + body + '</div></div>';
+}
+/** Hanya untuk pemegang izin spa.dayedit: tunjuk SATU staf Spa agar boleh mengubah / menghapus baris yang sudah tersimpan. */
+function spaDayEditorHtml(D) {
+  const E = D.list && D.list.editors; if (!E) return '';
+  const opts = '<option value=""' + (!E.cur ? ' selected' : '') + '>\uE000— tidak ada —\uE001— none —\uE002</option>' + E.cands.map(c => '<option value="' + esc(c.id) + '"' + (c.id === E.cur ? ' selected' : '') + '>' + esc(c.name) + '</option>').join('') + (E.cur && !E.cands.some(c => c.id === E.cur) ? '<option value="' + esc(E.cur) + '" selected>' + esc(E.curName || E.cur) + '</option>' : '');
+  return '<details style="border:1px solid rgba(51,65,85,.9);border-radius:12px;padding:10px 12px;background:rgba(15,23,42,.45)"><summary style="cursor:pointer;font-size:13px;font-weight:700;color:#cbd5e1"><i class="fa-solid fa-user-lock text-amber-300"></i> \uE000Akses ubah laporan harian\uE001Daily report edit access\uE002' + (E.cur ? ' <span style="color:#5eead4">• ' + esc(E.curName || E.cur) + '</span>' : '') + '</summary>' +
+    '<p style="font-size:12px;color:#94a3b8;margin:8px 0">\uE000Staf Spa hanya dapat menambah baris. Tunjuk satu staf agar dapat mengubah atau menghapus baris yang sudah tersimpan. Setiap perubahan tercatat di Audit Log.\uE001Spa staff can only add lines. Appoint one staff member who can change or delete saved lines. Every change is recorded in the Audit Log.\uE002</p>' +
+    (E.cands.length || E.cur ? '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><select id="spaDayEdSel" class="inp !w-auto" style="min-width:200px">' + opts + '</select><button data-act="spa-day-editor-save" class="btn btn-sm btn-teal"' + (D.busy ? ' disabled' : '') + '><i class="fa-solid fa-floppy-disk"></i> \uE000Simpan\uE001Save\uE002</button></div>' : '<p style="font-size:12px;color:#fbbf24">\uE000Belum ada akun staf Spa (departemen SPA) yang aktif.\uE001There is no active Spa staff account (department SPA) yet.\uE002</p>') + '</details>';
+}
+async function spaDayEditorSave() {
+  const s = S.spa, D = s && s.day, el = $('spaDayEdSel'); if (!D || !el || D.busy) return;
+  D.busy = 'ed'; renderSpa();
+  try { const r = await quietCall('apiSpaDayEditorSet', { id: el.value }); if (D.list) D.list.editors = r.editors; toast(hm(el.value ? '\uE000Staf pengubah laporan harian disimpan.\uE001The daily report editor was saved.\uE002' : '\uE000Akses staf pengubah dicabut.\uE001The staff editor access was removed.\uE002'), 'success'); }
+  catch (e) { toast(ihMsg(e), 'error'); }
+  D.busy = ''; renderSpa();
+}
 function spaDayHtml() {
   const s = S.spa; if (!s.day) { s.day = { date: todayStr(), rows: [], base: '', list: null, dirty: false, busy: '', loaded: false, last: 0 }; }
   const D = s.day, can = canEdit('spa.day'); if (!s.ops) spaOpsKick('day');
@@ -17540,9 +17578,10 @@ function spaDayHtml() {
   if (D.last > 0 && !D.noLast && Number(D.date.slice(8, 10)) <= D.last) h += '<div class="text-[11px] text-sky-200 bg-sky-500/10 border border-sky-500/30 rounded-lg p-2">' + LC(['Tanggal ini sudah termasuk dalam berkas laporan harian yang diimpor (sampai tanggal ', 0, '). Isian di sini tersimpan sebagai arsip tetapi tidak dihitung dua kali.'], ['This date is already included in the imported daily report file (up to day ', 0, '). What you enter here is kept as a record but is not counted twice.'], [String(D.last)]) + '</div>';
   if (D.loading) h += '<p class="text-xs text-slate-300"><i class="fa-solid fa-spinner fa-spin mr-1"></i>\uE000Memuat laporan hari ini…\uE001Loading today\'s report…\uE002</p>';
   else {
-    h += '<div id="spaDayTot">' + spaDayTotHtml() + '</div><div style="display:flex;flex-direction:column;gap:10px">' + (D.rows.length ? D.rows.map((r, i) => spaDayRowHtml(r, i, can)).join('') : '<p class="text-xs text-slate-400">\uE000Belum ada baris untuk ' + '\uE001No lines yet for \uE002' + tzDay + '</p>') + '</div>';
-    if (can) h += '<div style="display:flex;flex-wrap:wrap;gap:8px"><button data-act="spa-day-add" class="btn btn-slate"><i class="fa-solid fa-plus"></i> \uE000Tambah baris\uE001Add line\uE002</button><button data-act="spa-day-save" class="btn btn-teal"' + (D.busy ? ' disabled' : '') + '><i class="fa-solid ' + (D.busy === 'save' ? 'fa-spinner fa-spin' : 'fa-floppy-disk') + '"></i> \uE000Simpan laporan hari ini\uE001Save today\'s report\uE002</button>' + (D.base ? '<button data-act="spa-day-delete" class="btn btn-slate"' + (D.busy ? ' disabled' : '') + '><i class="fa-solid fa-trash text-rose-400"></i> \uE000Hapus laporan tanggal ini\uE001Delete this day\'s report\uE002</button>' : '') + '</div>' +
+    h += '<div id="spaDayTot">' + spaDayTotHtml() + '</div>' + (D.nSaved > 0 ? spaDaySavedHtml(D, can) : '') + '<div style="display:flex;flex-direction:column;gap:10px">' + (D.rows.length ? D.rows.map((r, i) => i < (D.nSaved || 0) ? '' : spaDayRowHtml(r, i, can)).join('') : '<p class="text-xs text-slate-400">\uE000Belum ada baris untuk ' + '\uE001No lines yet for \uE002' + tzDay + '</p>') + '</div>';
+    if (can) h += '<div style="display:flex;flex-wrap:wrap;gap:8px"><button data-act="spa-day-add" class="btn btn-slate"><i class="fa-solid fa-plus"></i> \uE000Tambah baris\uE001Add line\uE002</button><button data-act="spa-day-save" class="btn btn-teal"' + (D.busy ? ' disabled' : '') + '><i class="fa-solid ' + (D.busy === 'save' ? 'fa-spinner fa-spin' : 'fa-floppy-disk') + '"></i> \uE000Simpan laporan hari ini\uE001Save today\'s report\uE002</button>' + (D.base && D.canFix ? '<button data-act="spa-day-delete" class="btn btn-slate"' + (D.busy ? ' disabled' : '') + '><i class="fa-solid fa-trash text-rose-400"></i> \uE000Hapus laporan tanggal ini\uE001Delete this day\'s report\uE002</button>' : '') + '</div>' +
       (D.dirty ? '<p class="text-[11px] text-amber-300"><i class="fa-solid fa-pen"></i> \uE000Ada perubahan yang belum disimpan.\uE001There are unsaved changes.\uE002</p>' : '') + (D.base ? '<p class="text-[11px] text-slate-500">' + LC(['Terakhir disimpan: ', 0], ['Last saved: ', 0], [esc(D.by || '') + (D.base ? ' • ' + esc(String(D.base).replace('T', ' ').slice(0, 16)) : '')]) + '</p>' : '');
+    h += spaDayEditorHtml(D);
   }
   return h + '</div>';
 }
@@ -17552,7 +17591,10 @@ async function spaDayLoad(date) {
   try {
     const ym = date.slice(0, 7), need = !D.list || D.list.ym !== ym, [g, l] = await Promise.all([call('apiSpaDayGet', date), need ? call('apiSpaDayList', ym) : Promise.resolve(D.list)]);
     if (S.spa !== s || D.date !== date) return;
-    D.rows = (g.rows || []).map(r => Object.assign(spaDayRow0(), r, { rt: Array.isArray(r.rt) && r.rt.length === 5 ? r.rt.map(Number) : [-1, -1, -1, -1, -1] })); if (!D.rows.length) D.rows = [spaDayRow0()];
+    const rows0 = (g.rows || []).map(r => Object.assign(spaDayRow0(), r, { rt: Array.isArray(r.rt) && r.rt.length === 5 ? r.rt.map(Number) : [-1, -1, -1, -1, -1] }));
+    // Hak ubah: Spa Manager / Manager / Supervisor / Super Admin / 1 staf yang ditunjuk boleh mengubah semua baris. Staf lain hanya MENAMBAH baris: baris tersimpan tampil sebagai daftar detail (hanya baca).
+    const canAdd = canEdit('spa.day'); D.canFix = !!g.canFix && canAdd; D.nSaved = D.canFix ? 0 : rows0.length;
+    D.rows = rows0; if (canAdd && (D.nSaved > 0 || !rows0.length)) D.rows.push(spaDayRow0());
     D.base = g.at || ''; D.by = g.by || ''; D.last = g.last || 0; D.noLast = !!g.noLast; D.list = l; D.dirty = false;
   } catch (e) { toast(ihMsg(e), 'error'); if (!D.rows.length) D.rows = [spaDayRow0()]; }
   D.loading = false; D.loaded = true; if (S.spa === s) renderSpa();
@@ -17581,12 +17623,14 @@ function spaDayField(el, isChange) {
 async function spaDaySave() {
   const s = S.spa, D = s && s.day; if (!D || D.busy || D.loading) return;
   const rows = D.rows.filter(r => r.t || r.th || r.g);
+  if (!D.canFix && rows.length <= (D.nSaved || 0)) { toast(hm('\uE000Belum ada baris baru untuk disimpan.\uE001There are no new lines to save yet.\uE002'), 'info'); return; }
   const bad = rows.find(r => r.t && r.pay !== 'Complimentary' && !(r.p > 0));
   if (bad && !(await confirmBox('\uE000Ada baris treatment tanpa harga (akan dihitung gratis). Tetap simpan?\uE001Some treatment lines have no price (they will count as free). Save anyway?\uE002'))) return;
   D.busy = 'save'; renderSpa();
   try {
     const agg = rows.length ? spaDayAgg(D.date, rows).agg : {}, r = await quietCall('apiSpaDaySave', { date: D.date, rows: rows, agg: agg, base: D.base });
     D.base = r.at || ''; D.by = (S.user && S.user.name) || ''; D.last = r.last || D.last; D.dirty = false; if (!rows.length) D.rows = [spaDayRow0()]; else D.rows = rows;
+    if (!D.canFix) { D.nSaved = rows.length; D.rows.push(spaDayRow0()); }
     toast(LC(['Laporan ', 0, ' tersimpan'], ['Report for ', 0, ' saved'], [D.date]), 'success'); D.list = null; s.ops = null;
     D.busy = ''; renderSpa(); spaDayRefreshList(D); spaOpsEnsure(true).then(() => { if (S.spa === s && s.sec === 'day') renderSpa(); });
   } catch (e) { toast(ihMsg(e), 'error'); D.busy = ''; renderSpa(); }
@@ -18139,14 +18183,15 @@ async function spaPdf() {
   const c = spaCtx(), sl = spaSel(c); if (!sl.length) { toast('\uE000Tidak ada slide yang dipilih / bisa dibuat.\uE001No slides to show.\uE002', 'error'); return; }
   exportBlob('Spa Presentation ' + c.label, prog => prBuildPdf(sl, c, prog));
 }
-Object.assign(ACT_FEAT, { 'spa-start': 'spa.pres', 'spa-pv': 'spa.pres', 'spa-pdf': 'spa.pres', 'spa-his-save': 'spa.hist', 'spa-csv-read': 'spa.hist', 'spa-his-addy': 'spa.hist', 'spa-plan-save': 'spa.plan', 'spa-plan-clear': 'spa.plan', 'spa-plan-recalc': 'spa.plan', 'spa-imp-save': 'spa.ops', 'spa-day-save': 'spa.day', 'spa-day-setlast': 'spa.ops', 'spa-day-delete': 'spa.day', 'spa-day-add': 'spa.day', 'spa-day-dup': 'spa.day', 'spa-day-del-row': 'spa.day' });
+Object.assign(ACT_FEAT, { 'spa-start': 'spa.pres', 'spa-pv': 'spa.pres', 'spa-pdf': 'spa.pres', 'spa-his-save': 'spa.hist', 'spa-csv-read': 'spa.hist', 'spa-his-addy': 'spa.hist', 'spa-plan-save': 'spa.plan', 'spa-plan-clear': 'spa.plan', 'spa-plan-recalc': 'spa.plan', 'spa-imp-save': 'spa.ops', 'spa-day-save': 'spa.day', 'spa-day-setlast': 'spa.ops', 'spa-day-delete': 'spa.day', 'spa-day-add': 'spa.day', 'spa-day-dup': 'spa.day', 'spa-day-del-row': 'spa.day', 'spa-day-editor-save': 'spa.dayedit' });
 Object.assign(ACTIONS, {
   'spa-refresh': () => LOADERS.spa(true), 'spa-rpt-pdf': () => spaRepPdf(), 'spa-rpt-xls': () => spaRepXls(), 'spa-start': () => spaStart(false), 'spa-pv': el => spaStart(true, el.dataset.id || ''), 'spa-pdf': () => spaPdf(),
   'spa-sec': el => { const k = el.dataset.sec; S.spa.sec = ['pres', 'det', 'cmp', 'ana', 'plan', 'his', 'ops', 'prf', 'imp', 'day', 'mix', 'pnl', 'eng'].indexOf(k) >= 0 && (k !== 'pnl' || perm('spa.pnl')) ? k : 'sum'; renderSpa(); },
   'spa-day-go': el => spaDayGo(el.dataset.d), 'spa-day-prev': () => spaDayGo(spaDayShift(S.spa.day.date, -1)), 'spa-day-next': () => spaDayGo(spaDayShift(S.spa.day.date, 1)), 'spa-day-today': () => spaDayGo(todayStr()),
   'spa-day-add': () => { const D = S.spa.day; if (D.rows.length < 80) { D.rows.push(spaDayRow0()); D.dirty = true; renderSpa(); } }, 'spa-day-save': () => spaDaySave(), 'spa-day-setlast': () => spaDaySetLast(), 'spa-day-delete': () => spaDayDelete(),
-  'spa-day-dup': el => { const D = S.spa.day, r = D.rows[Number(el.dataset.i)]; if (r && D.rows.length < 80) { const c = JSON.parse(JSON.stringify(r)); c.g = ''; c.rm = ''; c.rt = [-1, -1, -1, -1, -1]; D.rows.splice(Number(el.dataset.i) + 1, 0, c); D.dirty = true; renderSpa(); } },
-  'spa-day-del-row': el => { const D = S.spa.day; D.rows.splice(Number(el.dataset.i), 1); if (!D.rows.length) D.rows.push(spaDayRow0()); D.dirty = true; renderSpa(); },
+  'spa-day-dup': el => { const D = S.spa.day, r = D.rows[Number(el.dataset.i)]; if (r && Number(el.dataset.i) >= (D.nSaved || 0) && D.rows.length < 80) { const c = JSON.parse(JSON.stringify(r)); c.g = ''; c.rm = ''; c.rt = [-1, -1, -1, -1, -1]; D.rows.splice(Number(el.dataset.i) + 1, 0, c); D.dirty = true; renderSpa(); } },
+  'spa-day-del-row': el => { const D = S.spa.day; if (Number(el.dataset.i) < (D.nSaved || 0)) return; D.rows.splice(Number(el.dataset.i), 1); if (D.rows.length <= (D.nSaved || 0)) D.rows.push(spaDayRow0()); D.dirty = true; renderSpa(); },
+  'spa-day-editor-save': () => spaDayEditorSave(),
   'spa-om': el => { S.spa.om = Number(el.dataset.m); renderSpa(); }, 'spa-pbs': el => { S.spa.pbs = el.dataset.k; renderSpa(); }, 'spa-met': el => { S.spa.meT = Number(el.dataset.k); renderSpa(); }, 'spa-ecls': el => { const k = el.dataset.k; S.spa.meK = S.spa.meK === k ? '' : k; renderSpa(); if (S.spa.meK) setTimeout(() => { const d = document.getElementById('spaEngDet'); if (d && d.scrollIntoView) d.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 60); }, 'spa-imp-save': () => spaImpSave(), 'spa-imp-clear': () => { S.spa.imp = null; renderSpa(); },
   'spa-plan-save': () => spaPlanSave(false), 'spa-plan-clear': () => spaPlanSave(true), 'spa-plan-recalc': () => { const g = Number(($('spapG') || {}).value); if (isFinite(g)) spaPlanAuto(g, true); },
   'spa-his-save': () => spaHisSave(), 'spa-csv-read': () => spaCsvRead(), 'spa-csv-clear': () => { const t = $('sphCsv'); if (t) t.value = ''; },
