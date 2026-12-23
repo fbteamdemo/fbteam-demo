@@ -293,6 +293,17 @@ h2{font:300 26px/1.15 var(--serif);letter-spacing:.08em;text-transform:uppercase
 .gtk-r{display:flex;gap:12px;padding:8px 0;border-top:1px dashed var(--line);font-size:13.5px;color:var(--ink2)}
 .gtk-r b{flex:0 0 96px;font:400 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);padding-top:2px}
 .gtk-wa{display:inline-block;margin-top:8px;padding:11px 16px;border:1px solid var(--lin);border-radius:2px;font:400 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none;background:var(--lime)}
+
+.hhb{background:#15140B;color:#FAF8EF;border-radius:3px;padding:16px 14px;margin:14px 0 0;text-align:center}
+.hhb-t{font:400 11px var(--mono);letter-spacing:.34em;color:#C9C9C5}
+.hhb-m{font:500 24px var(--sans);letter-spacing:.12em;border-top:1px solid #46443a;border-bottom:1px solid #46443a;padding:6px 0;margin:8px 0}
+.hhb p{margin:0;font-size:14px;line-height:1.55;color:#EFEDE2}.hhb p b{font-weight:500;color:#FAF8EF}
+.hhr{display:flex;gap:9px;align-items:flex-start;margin:14px 0 0;padding:10px 12px;border:1px solid var(--ink);border-radius:3px;background:var(--paper2);font-size:13.5px;color:var(--ink2)}
+.rainb{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;padding:12px;border:1px solid var(--ink);border-radius:3px;background:#fff;font-size:14px;line-height:1.45;color:var(--ink);cursor:pointer}
+.rainb input,.promob input{flex:none;width:22px;height:22px;margin-top:1px;accent-color:#15140B}
+.promob{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;font-size:13.5px;color:var(--ink2);cursor:pointer}
+.gtk-r.hl{background:#15140B;border-top:0;border-radius:3px;padding:9px 10px;margin:8px 0 2px}.gtk-r.hl b,.gtk-r.hl span{color:#FAF8EF}
+.day.blk{border-style:dashed}.day.blk span{color:var(--mut)}.slot.blk{border-style:dashed;text-decoration:none}
 </style></head><body>
 <div class="sky"></div><div class="hero-img" id="heroImg"></div><div class="stars" id="stars" aria-hidden="true"></div><div class="sun" aria-hidden="true"></div>
 <div class="sea" aria-hidden="true">
@@ -323,7 +334,7 @@ var BOOT = /*BOOT*/{}/*END*/;
 var TXT = {
  en: { kick: 'Tanjung Benoa · Bali', h1: 'Dinner where the sun <em>meets the sea</em>', sub: 'Barefoot luxury, golden-hour light and a table waiting just for you.',
   pInstant: 'Instant confirmation', pInstantN: 'Instant confirmation up to {n} guests', pPerson: 'Personally confirmed by our team', pFree: 'Free cancellation up to {h} h before', pFree0: 'Free cancellation', pSun: 'Sunset ≈ {t}',
-  official: 'Official online booking', gtkHold: 'Your table is held for 15 minutes after the reservation time.', gtkGroup: 'For 10 or more guests, please contact us on WhatsApp.', gtkCancel: 'Free cancellation up to {h} h before.', gtkTitle: 'Good to know', gtkDressK: 'Dress code', gtkDressV: 'Smart casual', gtkArrK: 'Arrival', gtkArrV: 'Please arrive within 30 minutes of your reservation time.', gtkOutK: 'Outside items', gtkOutV: 'Outside food, beverages and pets are not permitted.', gtkLoK: 'Last order', gtkLoV: 'Breakfast 10:00 · Lunch 17:00 · Dinner 22:00', gtkHhK: 'Happy hour', gtkHhV: '15:00 – 17:00', gtkDietK: 'Dietary needs', gtkDietV: 'Please note any allergies or dietary restrictions in the fields above.', gtkWa: 'WhatsApp Hostess', s1: 'Table', s2: 'Details', s3: 'Confirm', t1: 'Choose your table', l1: 'It takes less than a minute.', guests: 'Guests', guest1: 'guest', guestN: 'guests', date: 'Date', time: 'Time', more: 'More dates',
+  official: 'Official online booking', gtkHold: 'Your table is held for 15 minutes after the reservation time.', gtkGroup: 'For 10 or more guests, please contact us on WhatsApp.', gtkCancel: 'Free cancellation up to {h} h before.', gtkTitle: 'Good to know', gtkDressK: 'Dress code', gtkDressV: 'Smart casual', gtkArrK: 'Arrival', gtkArrV: 'Please arrive within 30 minutes of your reservation time.', gtkOutK: 'Outside items', gtkOutV: 'Outside food, beverages and pets are not permitted.', gtkLoK: 'Last order', gtkLoV: 'Breakfast 10:00 · Lunch 17:00 · Dinner 22:00', gtkHhK: 'Happy hour', gtkHhV: '12:00 – 18:00 · Beers, cocktails & wine', gtkDietK: 'Dietary needs', gtkDietV: 'Please note any allergies or dietary restrictions in the fields above.', gtkWa: 'WhatsApp Hostess', s1: 'Table', s2: 'Details', s3: 'Confirm', t1: 'Choose your table', l1: 'It takes less than a minute.', guests: 'Guests', guest1: 'guest', guestN: 'guests', date: 'Date', time: 'Time', more: 'More dates',
   sunBn: 'Sunset is at about {t}. Golden-hour tables go first.', tagSun: 'Sunset', gMorn: 'Morning', gAft: 'Afternoon', gEve: 'Evening', tagLow: 'Few left', full: 'Fully booked on this date.', tryDate: 'Next available: {d}', closed: 'We are closed on this date.', big: 'For more than {n} guests please message us and we will arrange everything.', msgUs: 'Message us on WhatsApp',
   past: 'Please choose a later date.', far: 'Bookings open up to {n} days ahead.', pickTime: 'Choose a time', cont: 'Continue', back: 'Back', review: 'Review', loadErr: 'We could not load availability. Please try again.', retry: 'Try again',
   t2: 'A little about you', l2: 'So we can confirm your table.', fname: 'Full name', fnat: 'Nationality', natPick: 'Select your country…', natOther: 'Other', eNat: 'Please select your nationality.', fphone: 'WhatsApp number', phoneH: 'With country code, e.g. +62 812 3456 7890', femail: 'Email', emailH: 'Your confirmation is sent here', stay: 'Where are you staying?', stayIH: 'At {h}', stayOS: 'Another hotel or villa', stayLoc: 'Not staying (local)', room: 'Room number', hotelF: 'Hotel or villa (optional)',
@@ -333,10 +344,10 @@ var TXT = {
   rTitleC: 'You are all set!', rTitleP: 'Request received', rLeadC: 'Your table is reserved. We cannot wait to welcome you.', rLeadP: 'We are confirming your table. This page updates by itself, and we will email you too.', rLeadD: 'Sorry, we could not confirm this booking.', rLeadX: 'This reservation is cancelled.',
   bC: 'Confirmed', bP: 'Awaiting confirmation', bD: 'Not available', bX: 'Cancelled', code: 'Booking code', cal: 'Add to calendar', gcal: 'Google Calendar', dir: 'Directions', wa: 'WhatsApp us', cancel: 'Cancel booking', again: 'Book another time', share: 'Share',
   cTitle: 'Cancel this booking?', cText: 'This frees your table for other guests.', cYes: 'Yes, cancel', cNo: 'Keep it', cDone: 'Booking cancelled.', cLate: 'Online cancellation is closed. Please message us.', declReason: 'Note from our team', confirmedNow: 'Great news — your table is confirmed!',
-  paused: 'Online reservations are paused', pausedL: 'Please message us and we will gladly book your table.', netErr: 'Connection problem. Please check your internet and try again.', taken: 'That time was just taken. Please choose another.', welcome: 'Welcome back, {n}', foot: 'Santai Beach House · {h}', mine: 'Your booking', notFound: 'We could not find this booking.' },
+  paused: 'Online reservations are paused', pausedL: 'Please message us and we will gladly book your table.', netErr: 'Connection problem. Your details are safe. Please check your internet and press Try again.', taken: 'That time was just taken. Please choose another.', welcome: 'Welcome back, {n}', foot: 'Santai Beach House · {h}', mine: 'Your booking', notFound: 'We could not find this booking.' },
  id: { kick: 'Tanjung Benoa · Bali', h1: 'Makan malam saat matahari <em>bertemu laut</em>', sub: 'Kemewahan berkaki telanjang, cahaya senja keemasan, dan meja yang menunggu Anda.',
   pInstant: 'Konfirmasi instan', pInstantN: 'Konfirmasi instan sampai {n} tamu', pPerson: 'Dikonfirmasi langsung oleh tim kami', pFree: 'Batal gratis sampai {h} jam sebelumnya', pFree0: 'Batal gratis', pSun: 'Matahari terbenam ≈ {t}',
-  official: 'Booking online resmi', gtkHold: 'Meja ditahan 15 menit setelah jam reservasi.', gtkGroup: 'Untuk 10 tamu atau lebih, hubungi kami lewat WhatsApp.', gtkCancel: 'Batal gratis sampai {h} jam sebelumnya.', gtkTitle: 'Perlu diketahui', gtkDressK: 'Dress code', gtkDressV: 'Smart casual', gtkArrK: 'Kedatangan', gtkArrV: 'Mohon datang maksimal 30 menit dari jam reservasi.', gtkOutK: 'Dari luar', gtkOutV: 'Makanan, minuman, dan hewan dari luar tidak diizinkan.', gtkLoK: 'Last order', gtkLoV: 'Sarapan 10:00 · Makan siang 17:00 · Makan malam 22:00', gtkHhK: 'Happy hour', gtkHhV: '15:00 – 17:00', gtkDietK: 'Kebutuhan makanan', gtkDietV: 'Tulis alergi atau pantangan makanan pada kolom di atas.', gtkWa: 'WhatsApp Hostess', s1: 'Meja', s2: 'Data', s3: 'Konfirmasi', t1: 'Pilih meja Anda', l1: 'Tidak sampai satu menit.', guests: 'Tamu', guest1: 'tamu', guestN: 'tamu', date: 'Tanggal', time: 'Jam', more: 'Tanggal lain',
+  official: 'Booking online resmi', gtkHold: 'Meja ditahan 15 menit setelah jam reservasi.', gtkGroup: 'Untuk 10 tamu atau lebih, hubungi kami lewat WhatsApp.', gtkCancel: 'Batal gratis sampai {h} jam sebelumnya.', gtkTitle: 'Perlu diketahui', gtkDressK: 'Dress code', gtkDressV: 'Smart casual', gtkArrK: 'Kedatangan', gtkArrV: 'Mohon datang maksimal 30 menit dari jam reservasi.', gtkOutK: 'Dari luar', gtkOutV: 'Makanan, minuman, dan hewan dari luar tidak diizinkan.', gtkLoK: 'Last order', gtkLoV: 'Sarapan 10:00 · Makan siang 17:00 · Makan malam 22:00', gtkHhK: 'Happy hour', gtkHhV: '12:00 – 18:00 · Bir, koktail & wine', gtkDietK: 'Kebutuhan makanan', gtkDietV: 'Tulis alergi atau pantangan makanan pada kolom di atas.', gtkWa: 'WhatsApp Hostess', s1: 'Meja', s2: 'Data', s3: 'Konfirmasi', t1: 'Pilih meja Anda', l1: 'Tidak sampai satu menit.', guests: 'Tamu', guest1: 'tamu', guestN: 'tamu', date: 'Tanggal', time: 'Jam', more: 'Tanggal lain',
   sunBn: 'Matahari terbenam sekitar pukul {t}. Meja jam senja cepat terisi.', tagSun: 'Senja', gMorn: 'Pagi', gAft: 'Siang', gEve: 'Malam', tagLow: 'Tinggal sedikit', full: 'Tanggal ini sudah penuh.', tryDate: 'Tersedia berikutnya: {d}', closed: 'Kami tutup pada tanggal ini.', big: 'Untuk lebih dari {n} tamu, silakan hubungi kami dan kami atur semuanya.', msgUs: 'Hubungi lewat WhatsApp',
   past: 'Pilih tanggal yang lebih akhir.', far: 'Booking dibuka sampai {n} hari ke depan.', pickTime: 'Pilih jam', cont: 'Lanjut', back: 'Kembali', review: 'Periksa', loadErr: 'Ketersediaan tidak dapat dimuat. Coba lagi.', retry: 'Coba lagi',
   t2: 'Sedikit tentang Anda', l2: 'Supaya kami dapat mengonfirmasi meja Anda.', fname: 'Nama lengkap', fnat: 'Kewarganegaraan', natPick: 'Pilih negara Anda…', natOther: 'Lainnya', eNat: 'Pilih kewarganegaraan Anda.', fphone: 'Nomor WhatsApp', phoneH: 'Dengan kode negara, mis. +62 812 3456 7890', femail: 'Email', emailH: 'Konfirmasi dikirim ke sini', stay: 'Anda menginap di mana?', stayIH: 'Di {h}', stayOS: 'Hotel atau vila lain', stayLoc: 'Tidak menginap (lokal)', room: 'Nomor kamar', hotelF: 'Hotel atau vila (opsional)',
@@ -346,9 +357,9 @@ var TXT = {
   rTitleC: 'Semua beres!', rTitleP: 'Permintaan diterima', rLeadC: 'Meja Anda sudah dipesan. Kami tak sabar menyambut Anda.', rLeadP: 'Kami sedang mengonfirmasi meja Anda. Halaman ini berubah otomatis, dan kami juga kirim email.', rLeadD: 'Maaf, booking ini belum dapat kami konfirmasi.', rLeadX: 'Reservasi ini sudah dibatalkan.',
   bC: 'Terkonfirmasi', bP: 'Menunggu konfirmasi', bD: 'Tidak tersedia', bX: 'Dibatalkan', code: 'Kode booking', cal: 'Tambah ke kalender', gcal: 'Google Kalender', dir: 'Petunjuk arah', wa: 'WhatsApp kami', cancel: 'Batalkan booking', again: 'Pilih jam lain', share: 'Bagikan',
   cTitle: 'Batalkan booking ini?', cText: 'Meja Anda akan dibuka untuk tamu lain.', cYes: 'Ya, batalkan', cNo: 'Tetap simpan', cDone: 'Booking dibatalkan.', cLate: 'Pembatalan online sudah ditutup. Silakan hubungi kami.', declReason: 'Catatan dari tim kami', confirmedNow: 'Kabar baik — meja Anda dikonfirmasi!',
-  paused: 'Reservasi online sedang dijeda', pausedL: 'Silakan hubungi kami, dengan senang hati kami bantu memesan meja.', netErr: 'Koneksi bermasalah. Periksa internet Anda lalu coba lagi.', taken: 'Jam itu baru saja terisi. Pilih jam lain.', welcome: 'Selamat datang kembali, {n}', foot: 'Santai Beach House · {h}', mine: 'Booking Anda', notFound: 'Booking ini tidak ditemukan.' }
+  paused: 'Reservasi online sedang dijeda', pausedL: 'Silakan hubungi kami, dengan senang hati kami bantu memesan meja.', netErr: 'Koneksi bermasalah. Isian Anda aman. Periksa internet Anda lalu tekan Coba lagi.', taken: 'Jam itu baru saja terisi. Pilih jam lain.', welcome: 'Selamat datang kembali, {n}', foot: 'Santai Beach House · {h}', mine: 'Booking Anda', notFound: 'Booking ini tidak ditemukan.' }
 };
-var LANG = 'en', CFG = null, S = { pax: 2, date: '', time: '', step: 1, days: [], daysFor: 0, slots: null, slotsKey: '', loading: false, f: { nat: '', name: '', phone: '', email: '', stay: 'OS', room: '', hotel: '', occ: '', allergy: '', note: '' }, err: {}, bk: null, mode: 'book', poll: null, busy: false };
+var LANG = 'en', CFG = null, S = { pax: 2, date: '', time: '', step: 1, days: [], daysFor: 0, slots: null, slotsKey: '', loading: false, f: { nat: '', name: '', phone: '', email: '', stay: 'OS', room: '', hotel: '', occ: '', allergy: '', note: '', promo: false }, err: {}, bk: null, mode: 'book', poll: null, busy: false };
 var $ = function (id) { return document.getElementById(id); };
 function t(k, v) { var s = (TXT[LANG] && TXT[LANG][k]) || TXT.en[k] || k; if (v) for (var x in v) s = s.split('{' + x + '}').join(v[x]); return s; }
 function el(tag, a, kids) {
@@ -364,10 +375,11 @@ function toast(m) { var x = $('toast'); x.textContent = m; x.classList.add('on')
 function call(fn, args) {
   return new Promise(function (res, rej) {
     if (window.google && window.google.script && window.google.script.run) { try { window.google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn].apply(null, args || []); } catch (e) { rej(e); } return; }
-    fetch(window.SADARA_API || '/api.php', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, a: args || [] }), cache: 'no-store' })
-      .then(function (r) { return r.text(); })
-      .then(function (x) { var j; try { j = JSON.parse(x); } catch (e) { throw new Error('NET'); } if (j && j.ok) res(j.r); else rej(new Error(String((j && j.e) || 'Error'))); })
-      .catch(rej);
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 45000);
+ fetch(window.SADARA_API || '/api.php', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, a: args || [] }), cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+ .then(function (r) { return r.text(); })
+ .then(function (x) { clearTimeout(tm); var j; try { j = JSON.parse(x); } catch (e) { throw new Error('NET'); } if (j && j.ok) res(j.r); else rej(new Error(String((j && j.e) || 'Error'))); })
+ .catch(function (e) { clearTimeout(tm); rej(e && e.name === 'AbortError' ? new Error('NET') : e); });
   });
 }
 function errText(e) {
@@ -377,6 +389,14 @@ function errText(e) {
   if (!had && (/NET|Failed to fetch|NetworkError|Load failed|timeout/i.test(m) || !m)) return t('netErr');
   return m;
 }
+
+/* ---------- isian tidak hilang saat sinyal putus / halaman dimuat ulang (sessionStorage; dihapus setelah booking berhasil) ---------- */
+var DRAFT_KEY = 'sbhDraft';
+function draftSave() { try { var f = {}; for (var k in S.f) if (k !== 'promo' && typeof S.f[k] !== 'object') f[k] = S.f[k]; sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ t: Date.now(), f: f, pax: S.pax })); } catch (e) { /* no-op */ } }
+function draftLoad() { try { var d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || 'null'); if (!d || !d.f || Date.now() - d.t > 3 * 3600 * 1000) return; for (var k in d.f) if (k in S.f && k !== 'promo') S.f[k] = d.f[k]; if (d.pax >= 1) S.pax = d.pax; } catch (e) { /* no-op */ } }
+function draftClear() { try { sessionStorage.removeItem(DRAFT_KEY); } catch (e) { /* no-op */ } }
+(function () { var tm = 0; function later() { clearTimeout(tm); tm = setTimeout(draftSave, 500); } document.addEventListener('input', later); document.addEventListener('change', later); })();
+function isNet(e) { var m = String((e && e.message) || e || ''); return !m || (/NET|Failed to fetch|NetworkError|Load failed|timeout/i.test(m) && !/\uE000|SLOT_TAKEN/.test(m)); }
 function isTaken(e) { return /SLOT_TAKEN/.test(String((e && e.message) || e || '')); }
 /* ---------- dates ---------- */
 function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -490,8 +510,9 @@ function renderDays() {
   if (S.date && !list.some(function (x) { return x.d === S.date; })) list = list.concat([{ d: S.date, st: 'open', extra: true }]);
   list.forEach(function (x) {
     var b = el('button', { type: 'button', class: 'day' + (S.date === x.d ? ' on' : ''), 'aria-pressed': S.date === x.d ? 'true' : 'false', onclick: function () { pickDate(x.d); } }, [
-      el('small', { text: fmtDay(x.d, { weekday: 'short' }) }), el('b', { text: String(+x.d.slice(8)) }), el('span', { text: x.st === 'open' ? fmtDay(x.d, { month: 'short' }) : (x.st === 'full' ? (LANG === 'id' ? 'Penuh' : 'Full') : (LANG === 'id' ? 'Tutup' : 'Closed')) })]);
-    if (x.st !== 'open' && S.date !== x.d) b.disabled = true;
+      el('small', { text: fmtDay(x.d, { weekday: 'short' }) }), el('b', { text: String(+x.d.slice(8)) }), el('span', { text: x.st === 'open' ? fmtDay(x.d, { month: 'short' }) : (x.st === 'full' ? (LANG === 'id' ? 'Penuh' : 'Full') : (x.st === 'blocked' ? t('blkDay') : (LANG === 'id' ? 'Tutup' : 'Closed'))) })]);
+    if (x.st === 'blocked') b.className += ' blk';
+    if (x.st !== 'open' && x.st !== 'blocked' && S.date !== x.d) b.disabled = true;
     box.appendChild(b);
   });
   var mx = dadd(CFG.today, CFG.advDays), inp = el('input', { type: 'date', min: CFG.today, max: mx, 'aria-label': t('more'), onchange: function (e) { if (e.target.value) pickDate(e.target.value); } });
@@ -513,6 +534,12 @@ function renderSlotsArea() {
   if (S.loading) { var g = el('div', { class: 'slots' }); for (var i = 0; i < 6; i++) g.appendChild(el('div', { class: 'sk' })); a.appendChild(g); return; }
   if (S.slotsErr) { a.appendChild(el('div', { class: 'note err' }, [t('loadErr') + ' ', el('a', { href: '#', text: t('retry'), onclick: function (e) { e.preventDefault(); loadSlots(); } })])); return; }
   var r = S.slots; if (!r) return;
+  if (!r.open && r.reason === 'blocked') {
+    a.appendChild(el('div', { class: 'note info' }, [(r.blk && r.blk.msg) ? r.blk.msg : t('blkDef')]));
+    if (CFG.wa) a.appendChild(el('a', { class: 'btn pri', style: 'display:flex;align-items:center;justify-content:center;margin-top:10px;color:#FAF8EF;text-decoration:none', href: waLink(t('blkWaMsg', { d: fmtDay(S.date, { day: 'numeric', month: 'long' }) })), target: '_blank', rel: 'noopener', text: t('gtkWa') }));
+    if (r.next) a.appendChild(el('button', { type: 'button', class: 'btn line', style: 'margin-top:10px;width:100%', text: t('tryDate', { d: fmtDay(r.next, { weekday: 'short', day: 'numeric', month: 'short' }) }), onclick: function () { pickDate(r.next); } }));
+    return;
+  }
   if (!r.open) {
     var msg = r.reason === 'closed' ? t('closed') : r.reason === 'past' ? t('past') : r.reason === 'far' ? t('far', { n: CFG.advDays }) : t('full');
     var n = el('div', { class: 'note warn' }, [msg]); a.appendChild(n);
@@ -528,9 +555,11 @@ function renderSlotsArea() {
     var g = grpOf(x); if (!grid || (many && g !== cur)) { cur = g; if (many) box.appendChild(el('div', { class: 'slotgrp', text: t(g) })); grid = el('div', { class: 'slots' }); box.appendChild(grid); }
     var kids = [x.t]; if (x.ok && i === bi) kids.push(el('em', { class: 'gl', text: '🌅 ' + t('tagSun') })); else if (x.low) kids.push(el('em', { class: 'low', text: t('tagLow') }));
     var b = el('button', { type: 'button', class: 'slot' + (S.time === x.t ? ' on' : ''), 'aria-pressed': S.time === x.t ? 'true' : 'false', onclick: function () { S.time = x.t; vib(10); renderSlotsArea(); syncGo(); } }, kids);
-    if (!x.ok) b.disabled = true; grid.appendChild(b);
+    if (!x.ok) b.disabled = true; if (x.blk) b.className += ' blk'; grid.appendChild(b);
   });
   a.appendChild(box);
+  (r.blkT || []).forEach(function (z) { a.appendChild(el('div', { class: 'note info', text: t('blkTime', { a: z[0], b: z[1] }) })); });
+  if (S.time) a.appendChild(hhBanner('table', S.time));
 }
 function updateNext() { /* reserved */ }
 /* ----- step 2 ----- */
@@ -580,14 +609,18 @@ function renderStep2(p) {
   p.appendChild(el('div', { style: 'height:12px' }));
   p.appendChild(field('fAll', t('allergy'), 'text', f.allergy, { key: 'allergy', ph: t('allergyP'), max: 160 }));
   p.appendChild(field('fNote', t('special'), 'text', f.note, { key: 'note', area: true, ph: t('specialP'), max: 300 }));
+  p.appendChild(promoBox());
   p.appendChild(gtkBlock());
   p.appendChild(el('input', { type: 'text', id: 'hp', name: 'website', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true', style: 'position:absolute;left:-9999px;opacity:0;height:0' }));
   p.appendChild(el('div', { class: 'btns' }, [el('button', { type: 'button', class: 'btn ghost', text: t('back'), onclick: function () { S.step = 1; render(); scrollTop(); } }), el('button', { type: 'button', class: 'btn pri', text: t('review'), onclick: toStep3 })]));
 }
-function gtkBlock() {
-  var kids = [], hrs = Math.round((CFG.cancelMin || 0) / 60);
-  [['ti-clock', t('gtkHold')], CFG.wa ? ['ti-users', t('gtkGroup')] : null, hrs > 0 ? ['ti-calendar-x', t('gtkCancel', { h: hrs })] : null].forEach(function (x) { if (x) kids.push(el('div', { class: 'gtk-l' }, [el('span', { class: 'gtk-d', 'aria-hidden': 'true' }), el('span', { text: x[1] })])); });
-  var rows = [['gtkDressK', 'gtkDressV'], ['gtkArrK', 'gtkArrV'], ['gtkOutK', 'gtkOutV'], ['gtkLoK', 'gtkLoV'], ['gtkHhK', 'gtkHhV'], ['gtkDietK', 'gtkDietV']].map(function (r) { return el('div', { class: 'gtk-r' }, [el('b', { text: t(r[0]) }), el('span', { text: t(r[1]) })]); });
+function gtkBlock(kind) {
+  var din = kind === 'dinner', kids = [], hrs = Math.round((CFG.cancelMin || 0) / 60);
+  if (!din) [['ti-clock', t('gtkHold')], CFG.wa ? ['ti-users', t('gtkGroup')] : null, hrs > 0 ? ['ti-calendar-x', t('gtkCancel', { h: hrs })] : null].forEach(function (x) { if (x) kids.push(el('div', { class: 'gtk-l' }, [el('span', { class: 'gtk-d', 'aria-hidden': 'true' }), el('span', { text: x[1] })])); });
+  var at = S.x && S.x.time ? S.x.time : '18:00';
+  var spec = din ? [['gtkHhK', t('gtkHhV'), 1], ['gtkDressK', t('gtkDressV')], ['gtkArrK', t('gtkArrD', { t: at })], ['gtkLoK', t('gtkLoV')], ['gtkRainK', t('gtkRainV')], ['gtkOutK', t('gtkOutV')], ['gtkDietK', t('gtkDietV')]]
+    : [['gtkHhK', t('gtkHhV'), 1], ['gtkDressK', t('gtkDressV')], ['gtkArrK', t('gtkArrV')], ['gtkOutK', t('gtkOutV')], ['gtkLoK', t('gtkLoV')], ['gtkDietK', t('gtkDietV')]];
+  var rows = spec.map(function (r) { return el('div', { class: 'gtk-r' + (r[2] ? ' hl' : '') }, [el('b', { text: t(r[0]) }), el('span', { text: r[1] })]); });
   if (CFG.wa) rows.push(el('a', { class: 'gtk-wa', href: waLink(''), target: '_blank', rel: 'noopener', text: t('gtkWa') }));
   kids.push(el('details', { class: 'gtk-x' }, [el('summary', { text: t('gtkTitle') }), el('div', { class: 'gtk-b' }, rows)]));
   return el('div', { class: 'gtk' }, kids);
@@ -598,6 +631,7 @@ function validate() {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(f.email).trim())) e.email = t('eEmail');
   if (!String(f.nat || '').trim()) e.nat = t('eNat');
   if (f.stay === 'IH' && !String(f.room).trim()) e.room = t('eRoom');
+  if (S.mode === 'xp' && S.x && xRain(packOf(S.x.pk)) && !S.x.menu) e.menu = t('eMenu');
   S.err = e; return !Object.keys(e).length;
 }
 function toStep3() {
@@ -615,6 +649,7 @@ function renderStep3(p) {
   p.appendChild(s);
   var auto = CFG.mode === 'auto' || (CFG.mode === 'smart' && S.pax <= CFG.smartMax), h = Math.round(CFG.cancelMin / 60);
   p.appendChild(el('div', { class: 'note ' + (auto ? 'ok' : 'info'), text: (auto ? '✓ ' + t('policyA') : '⏳ ' + t('policyP')) + (h > 0 ? ' ' + t('policyC', { h: h }) : '') }));
+  p.appendChild(hhReminder('table', S.time));
   p.appendChild(el('div', { class: 'note err hide', id: 'subErr' }));
   var btn = el('button', { type: 'button', class: 'btn pri', id: 'subBtn', text: t('confirm'), onclick: submit });
   p.appendChild(el('div', { class: 'btns' }, [el('button', { type: 'button', class: 'btn ghost', text: t('edit'), onclick: function () { S.step = 2; render(); scrollTop(); } }), btn]));
@@ -623,13 +658,12 @@ function renderStep3(p) {
 function submit() {
   if (S.busy) return; var f = S.f, b = $('subBtn'), er = $('subErr'), hp = $('hp') ? $('hp').value : '';
   S.busy = true; b.disabled = true; b.innerHTML = ''; b.appendChild(el('span', { class: 'spin' })); b.appendChild(document.createTextNode(t('sending'))); er.classList.add('hide');
-  var body = { name: f.name.trim(), phone: f.phone.trim(), email: f.email.trim(), nat: f.nat, pax: S.pax, date: S.date, time: S.time, occ: f.occ, note: f.note.trim(), allergy: f.allergy.trim(), stay: f.stay, room: f.stay === 'IH' ? f.room.trim() : '', hotel: f.stay === 'OS' && !f.local ? f.hotel.trim() : '', lang: LANG, hp: hp };
+  var body = { name: f.name.trim(), phone: f.phone.trim(), email: f.email.trim(), nat: f.nat, pax: S.pax, date: S.date, time: S.time, occ: f.occ, note: f.note.trim(), allergy: f.allergy.trim(), stay: f.stay, room: f.stay === 'IH' ? f.room.trim() : '', hotel: f.stay === 'OS' && !f.local ? f.hotel.trim() : '', lang: LANG, hp: hp, promo: !!f.promo };
   call('apiPubBookCreate', [body]).then(function (r) {
-    S.busy = false; S.bk = r; S.mode = 'ticket';
-    store('sbhGuest', JSON.stringify({ name: body.name, phone: body.phone, email: body.email, nat: body.nat })); store('sbhLast', JSON.stringify({ c: r.code, t: r.token }));
+    S.busy = false; S.bk = r; S.mode = 'ticket'; draftClear(); store('sbhGuest', JSON.stringify({ name: body.name, phone: body.phone, email: body.email, nat: body.nat })); store('sbhLast', JSON.stringify({ c: r.code, t: r.token }));
     vib([30, 60, 30]); render(); scrollTop(); if (r.status === 'CONFIRMED') confetti(); startPoll();
   }).catch(function (e) {
-    S.busy = false; b.disabled = false; b.textContent = t('confirm'); er.textContent = errText(e); er.classList.remove('hide'); vib([20, 40, 20]);
+    S.busy = false; b.disabled = false; b.textContent = isNet(e) ? t('retry') : t('confirm'); er.textContent = errText(e); er.classList.remove('hide'); vib([20, 40, 20]);
     if (isTaken(e)) { S.slots = null; S.slotsKey = ''; S.time = ''; S.step = 1; render(); var n = $('slotArea'); if (n) n.insertBefore(el('div', { class: 'note warn', text: errText(e) }), n.firstChild); }
   });
 }
@@ -743,6 +777,55 @@ var XT = {
   xcText: 'Tanggal yang kami tahan akan dibuka untuk tamu lain.', xPaidNote: 'Untuk mengubah atau membatalkan booking yang sudah dibayar, hubungi kami lewat WhatsApp.', xWa: 'Halo, saya sudah memesan {p} (kode {c}). Mohon kirimkan tautan pembayarannya.', xPaidTxt: 'Lunas', xConfirmedNow: 'Pembayaran diterima — booking Anda terkonfirmasi!', xRefund: 'Pengembalian dana akan dikirim ke metode pembayaran asal.' }
 };
 for (var xl in XT) for (var xk in XT[xl]) TXT[xl][xk] = XT[xl][xk];
+
+var HT = {
+  en: { hhT: 'HAPPY HOUR', hhTime: '12:00 – 18:00',
+    hhDinH: 'Make an afternoon of it.', hhDinP: 'Cold beers, signature cocktails and wine by the sea. Arrive early and toast the sunset before your dinner begins.',
+    hhInH: 'Your table falls in Happy Hour.', hhInP: 'Cold beers, signature cocktails and wine by the sea, while you dine.',
+    hhEarH: 'Arrive earlier?', hhEarP: 'Happy Hour runs 12:00 – 18:00. Cold beers, signature cocktails and wine by the sea.',
+    hhLatH: 'Stay a little longer?', hhLatP: 'Happy Hour starts at 12:00. Cold beers, signature cocktails and wine by the sea.',
+    hhRemD: 'Happy Hour 12:00 – 18:00. Arrive early and enjoy a drink before your dinner.', hhRemIn: 'Your table falls in Happy Hour (12:00 – 18:00).', hhRemOut: 'Happy Hour 12:00 – 18:00. Come early and enjoy a drink.',
+    rainTxt: 'If it rains, my dinner will be moved to the indoor Rasala restaurant with standard set up.', menuL: 'Menu', menuW: 'Western', menuA: 'Asian', menuV: 'Vegetarian', eMenu: 'Please choose your menu.', rMenu: 'Menu', promoL: 'Send me the latest offers (optional)',
+    blkDay: 'Private', blkDef: 'Santai is hosting a private event on this date. Please message us on WhatsApp.', blkTime: '{a} – {b} is reserved for a private group. Other times are available.', blkWaMsg: 'Hello, I would like to ask about a table on {d}.',
+    gtkArrD: 'Please arrive on time so we can welcome you at {t}.', gtkRainK: 'Rain', gtkRainV: 'Your dinner moves to the indoor Rasala restaurant with standard set up.', tkRain: 'If it rains, your dinner moves to the indoor Rasala restaurant with standard set up.' },
+  id: { hhT: 'HAPPY HOUR', hhTime: '12:00 – 18:00',
+    hhDinH: 'Jadikan sore Anda lebih istimewa.', hhDinP: 'Bir dingin, koktail khas, dan wine di tepi laut. Datanglah lebih awal dan bersulang menyambut sunset sebelum dinner dimulai.',
+    hhInH: 'Meja Anda jatuh di jam Happy Hour.', hhInP: 'Bir dingin, koktail khas, dan wine di tepi laut, sambil menikmati hidangan.',
+    hhEarH: 'Mau datang lebih awal?', hhEarP: 'Happy Hour berlangsung 12:00 – 18:00. Bir dingin, koktail khas, dan wine di tepi laut.',
+    hhLatH: 'Mau tinggal lebih lama?', hhLatP: 'Happy Hour mulai pukul 12:00. Bir dingin, koktail khas, dan wine di tepi laut.',
+    hhRemD: 'Happy Hour 12:00 – 18:00. Datang lebih awal dan nikmati minuman sebelum dinner.', hhRemIn: 'Meja Anda jatuh di jam Happy Hour (12:00 – 18:00).', hhRemOut: 'Happy Hour 12:00 – 18:00. Datang lebih awal dan nikmati minuman.',
+    rainTxt: 'Jika hujan, dinner saya dipindahkan ke restoran indoor Rasala dengan set up standar.', menuL: 'Menu', menuW: 'Western', menuA: 'Asian', menuV: 'Vegetarian', eMenu: 'Pilih menu Anda.', rMenu: 'Menu', promoL: 'Kirimi saya promo terbaru (opsional)',
+    blkDay: 'Privat', blkDef: 'Santai sedang menerima acara privat pada tanggal ini. Silakan hubungi kami lewat WhatsApp.', blkTime: '{a} – {b} dipakai untuk grup privat. Jam lain masih tersedia.', blkWaMsg: 'Halo, saya ingin menanyakan meja pada {d}.',
+    gtkArrD: 'Mohon datang tepat waktu agar kami bisa menyambut Anda pukul {t}.', gtkRainK: 'Hujan', gtkRainV: 'Dinner dipindahkan ke restoran indoor Rasala dengan set up standar.', tkRain: 'Jika hujan, dinner Anda dipindahkan ke restoran indoor Rasala dengan set up standar.' }
+};
+for (var hl_ in HT) for (var hk_ in HT[hl_]) TXT[hl_][hk_] = HT[hl_][hk_];
+function xRain(pk) { return !!(pk && pk.dinner && !pk.journey); }          // Candle Light, Romantic, Dream
+function hhMin(tm) { var m = /^(\d{1,2}):(\d{2})/.exec(String(tm || '')); return m ? +m[1] * 60 + +m[2] : -1; }
+/* Banner Happy Hour (12:00-18:00): kind = 'dinner' | 'table' (tamu meja: kalimat menyesuaikan jam yang dipilih) */
+function hhBanner(kind, tm) {
+  var h = 'hhDinH', pp = 'hhDinP';
+  if (kind === 'table') { var m = hhMin(tm); if (m >= 720 && m < 1080) { h = 'hhInH'; pp = 'hhInP'; } else if (m >= 0 && m < 720) { h = 'hhLatH'; pp = 'hhLatP'; } else { h = 'hhEarH'; pp = 'hhEarP'; } }
+  return el('div', { class: 'hhb' }, [el('div', { class: 'hhb-t', text: t('hhT') }), el('div', { class: 'hhb-m', text: t('hhTime') }), el('p', null, [el('b', { text: t(h) + ' ' }), t(pp)])]);
+}
+function hhReminder(kind, tm) {
+  var k = 'hhRemD'; if (kind === 'table') { var m = hhMin(tm); k = m >= 720 && m < 1080 ? 'hhRemIn' : 'hhRemOut'; }
+  return el('div', { class: 'hhr' }, [el('span', { 'aria-hidden': 'true', text: '🍹' }), el('span', { text: t(k) })]);
+}
+function promoBox() {
+  var cb = el('input', { type: 'checkbox', id: 'fPromo' }); cb.checked = !!S.f.promo; cb.addEventListener('change', function () { S.f.promo = cb.checked; });
+  return el('label', { class: 'promob' }, [cb, el('span', { text: t('promoL') })]);
+}
+function rainBox() {
+  var x = S.x, cb = el('input', { type: 'checkbox', id: 'xRain' }); cb.checked = !!x.rain; cb.addEventListener('change', function () { x.rain = cb.checked; vib(8); syncXGo(); });
+  return el('label', { class: 'rainb' }, [cb, el('span', null, ['☔ ', t('rainTxt')])]);
+}
+function menuField() {
+  var x = S.x, w = el('div', { class: 'field' + (S.err.menu ? ' bad' : '') }, [el('label', null, [t('menuL'), el('span', { class: 'rq', text: ' *' })])]), seg = el('div', { class: 'seg', role: 'group', 'aria-label': t('menuL') });
+  [['western', 'menuW'], ['asian', 'menuA'], ['vegetarian', 'menuV']].forEach(function (m) {
+    var on = x.menu === m[0]; seg.appendChild(el('button', { type: 'button', class: on ? 'on' : '', 'aria-pressed': on ? 'true' : 'false', text: t(m[1]), onclick: function () { x.menu = m[0]; delete S.err.menu; vib(8); render(); } }));
+  });
+  w.appendChild(seg); if (S.err.menu) w.appendChild(el('div', { class: 'err', text: S.err.menu })); return w;
+}
 function L2(en, id) { return LANG === 'id' ? id : en; }
 var XC = {
  candle: { img: 'a_candle.jpg', pos: '50% 60%', tag: ['BEACHFRONT · CANDLELIT', 'TEPI PANTAI · CAHAYA LILIN'], desc: ['An intimate table by the sea, where the ocean breeze and the glow of candlelight set the stage for cherished memories.', 'Meja intim di tepi laut, tempat hembusan angin laut dan cahaya lilin menghadirkan kenangan yang indah.'],
@@ -809,7 +892,7 @@ function renderHome(p) {
 /* ----- alur satu pengalaman ----- */
 function startX(k) {
   var pk = packOf(k); if (!pk) return;
-  S.f.stay = 'OS'; S.f.local = false; S.x = { pk: k, qty: 1, wine: false, date: pk.date || '', time: '', step: 1, days: [], daysKey: '', loading: false, err: false, agree: false };
+  S.f.stay = 'OS'; S.f.local = false; S.x = { pk: k, qty: 1, wine: false, date: pk.date || '', time: '', step: 1, days: [], daysKey: '', loading: false, err: false, agree: false, rain: false, menu: '' };
   go('xp'); loadXDays();
 }
 function xGuests() { var pk = packOf(S.x.pk); return pk.couple ? S.x.qty * 2 : S.x.qty; }
@@ -834,7 +917,7 @@ function autoTime() {
   var x = S.x, d = xDay(); x.time = ''; if (!d) return;
   var ok = (d.slots || []).filter(function (s) { return s.ok; }); if (ok.length) x.time = ok[0].t;
 }
-function syncXGo() { var g = $('xgo1'); if (g) g.disabled = !(S.x && S.x.date && S.x.time); }
+function syncXGo() { var g = $('xgo1'); if (g) g.disabled = !(S.x && S.x.date && S.x.time && (!xRain(packOf(S.x.pk)) || S.x.rain)); }
 function renderXp(p) {
   var x = S.x; if (!x) { go('home'); return; }
   p.appendChild(xSteps()); p.appendChild(backHome());
@@ -871,7 +954,8 @@ function renderX1(p) {
   p.appendChild(el('span', { class: 'lbl', text: t('xDate') }));
   p.appendChild(el('div', { id: 'xArea' }));
   p.appendChild(el('div', { id: 'xTot' }));
-  p.appendChild(el('div', { class: 'btns' }, [el('button', { type: 'button', class: 'btn pri', id: 'xgo1', text: t('cont'), onclick: function () { if (x.date && x.time) { x.step = 2; vib(); render(); scrollTop(); } } })]));
+  if (xRain(pk)) p.appendChild(rainBox());
+  p.appendChild(el('div', { class: 'btns' }, [el('button', { type: 'button', class: 'btn pri', id: 'xgo1', text: t('cont'), onclick: function () { if (x.date && x.time && (!xRain(pk) || x.rain)) { x.step = 2; vib(); render(); scrollTop(); } } })]));
   renderXArea(); syncXGo();
 }
 function setXQty(n) {
@@ -907,6 +991,7 @@ function renderXArea() {
     a.appendChild(el('div', { class: 'sunline' }, [el('span', { text: '🕕' }), el('span', null, [el('b', { text: t('xStarts') }), el('br'), t('xMeter', { l: day.left, c: day.cap })])]));
     a.appendChild(el('div', { class: 'fine', text: t('xSlotNote', { c: day.cap }) }));
     if (day.st !== 'open' && day.left > 0) a.appendChild(el('div', { class: 'note warn', text: t('xFewer', { l: day.left }) }));
+    a.appendChild(hhBanner('dinner'));
   } else if (day && !pk.dinner && !pk.date && day.slots && day.slots.length === 1) {
     a.appendChild(el('div', { class: 'sunline' }, [el('span', { text: '🕛' }), el('span', null, [el('b', { text: t('xClassAt', { t: fmtT(day.slots[0].t) }) }), pk.cap > 0 ? el('br') : null, pk.cap > 0 ? t('xSeats', { l: day.left, c: day.cap }) : null])]));
     if (day.st !== 'open' && day.left > 0) a.appendChild(el('div', { class: 'note warn', text: t('xFewerG', { l: day.left }) }));
@@ -928,6 +1013,7 @@ function renderXTotals() {
 function renderX2(p) {
   var f = S.f, g = store('sbhGuest'); if (g && !f.name) { try { var j = JSON.parse(g); f.name = j.name || ''; f.phone = j.phone || ''; f.email = j.email || ''; f.nat = j.nat || f.nat || ''; } catch (e) { /* no-op */ } }
   p.appendChild(el('h2', { text: t('xT2') })); p.appendChild(el('p', { class: 'lead', text: t('xL2') }));
+  if (xRain(packOf(S.x.pk))) p.appendChild(menuField());
   p.appendChild(field('fName', t('fname'), 'text', f.name, { key: 'name', ac: 'name', max: 60, req: true }));
   p.appendChild(el('div', { class: 'row2' }, [field('fPhone', t('fphone'), 'tel', f.phone, { key: 'phone', ac: 'tel', im: 'tel', ph: '+62', hint: t('phoneH'), max: 24, req: true }), field('fEmail', t('femail'), 'email', f.email, { key: 'email', ac: 'email', im: 'email', hint: t('emailH'), max: 80, req: true })]));
   p.appendChild(natField(f.nat));
@@ -941,8 +1027,10 @@ function renderX2(p) {
   p.appendChild(el('div', { style: 'height:12px' }));
   p.appendChild(field('fAll', t('allergy'), 'text', f.allergy, { key: 'allergy', ph: t('allergyP'), max: 160 }));
   p.appendChild(field('fNote', t('special'), 'text', f.note, { key: 'note', area: true, ph: t('specialP'), max: 300 }));
+  p.appendChild(promoBox());
+  if (xRain(packOf(S.x.pk))) p.appendChild(gtkBlock('dinner'));
   p.appendChild(el('input', { type: 'text', id: 'hp', name: 'website', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true', style: 'position:absolute;left:-9999px;opacity:0;height:0' }));
-  p.appendChild(el('div', { class: 'btns' }, [el('button', { type: 'button', class: 'btn ghost', text: t('back'), onclick: function () { S.x.step = 1; render(); scrollTop(); } }), el('button', { type: 'button', class: 'btn pri', text: t('review'), onclick: function () { if (!validate()) { render(); var b = document.querySelector('.field.bad input'); if (b) b.focus(); vib([20, 40, 20]); return; } S.x.step = 3; vib(); render(); scrollTop(); } })]));
+  p.appendChild(el('div', { class: 'btns' }, [el('button', { type: 'button', class: 'btn ghost', text: t('back'), onclick: function () { S.x.step = 1; render(); scrollTop(); } }), el('button', { type: 'button', class: 'btn pri', text: t('review'), onclick: function () { if (!validate()) { render(); var b = document.querySelector('.field.bad input, .field.bad .seg button'); if (b) b.focus(); vib([20, 40, 20]); return; } S.x.step = 3; vib(); render(); scrollTop(); } })]));
 }
 function renderX3(p) {
   var x = S.x, pk = packOf(x.pk), f = S.f, q = xCalc(), c = xp();
@@ -950,11 +1038,13 @@ function renderX3(p) {
   var when = fmtDay(x.date, { weekday: 'long', day: 'numeric', month: 'long' }) + ' · ' + x.time;
   var s = el('div', { class: 'sum' }, [sumRow(t('xrExp'), pk.name), sumRow(t('rWhen'), when), sumRow(t('rGuests'), String(q.guests))]);
   if (q.wn) s.appendChild(sumRow(t('xrWine'), t('xrYes')));
+  if (x.menu) s.appendChild(sumRow(t('rMenu'), t('menu' + x.menu.charAt(0).toUpperCase())));
   s.appendChild(sumRow(t('rName'), f.name.trim())); s.appendChild(sumRow(t('rContact'), f.phone.trim() + ' · ' + f.email.trim())); s.appendChild(sumRow(t('fnat'), natLabelOf(f.nat)));
   if (f.occ) s.appendChild(sumRow(t('rOcc'), t('occ_' + f.occ)));
   if (f.allergy.trim() || f.note.trim()) s.appendChild(sumRow(t('rNote'), [f.allergy.trim(), f.note.trim()].filter(Boolean).join(' · ')));
   p.appendChild(s);
   p.appendChild(el('div', { id: 'xTot' })); renderXTotals();
+  if (xRain(pk)) p.appendChild(hhReminder('dinner'));
   p.appendChild(el('div', { class: 'note info', text: '💬 ' + t('xPay') }));
   var cb = el('input', { type: 'checkbox', id: 'xAgree' }); cb.checked = !!x.agree; cb.addEventListener('change', function () { x.agree = cb.checked; var e = $('subErr'); if (e) e.classList.add('hide'); });
   p.appendChild(el('label', { class: 'xagree' }, [cb, el('span', { text: t('xAgree') })]));
@@ -966,13 +1056,13 @@ function submitX() {
   if (S.busy) return; var x = S.x, f = S.f, b = $('subBtn'), er = $('subErr'), hp = $('hp') ? $('hp').value : '';
   if (!x.agree) { er.textContent = t('eAgree'); er.classList.remove('hide'); vib([20, 40, 20]); return; }
   S.busy = true; b.disabled = true; b.innerHTML = ''; b.appendChild(el('span', { class: 'spin' })); b.appendChild(document.createTextNode(t('sending'))); er.classList.add('hide');
-  var body = { pack: x.pk, qty: x.qty, wine: x.wine, date: x.date, time: x.time, name: f.name.trim(), phone: f.phone.trim(), email: f.email.trim(), nat: f.nat, occ: f.occ, note: f.note.trim(), allergy: f.allergy.trim(), lang: LANG, agree: true, hp: hp };
+  var body = { pack: x.pk, qty: x.qty, wine: x.wine, date: x.date, time: x.time, name: f.name.trim(), phone: f.phone.trim(), email: f.email.trim(), nat: f.nat, occ: f.occ, note: f.note.trim(), allergy: f.allergy.trim(), lang: LANG, agree: true, hp: hp, menu: x.menu, rain: !!x.rain, promo: !!f.promo };
   call('apiPubXpCreate', [body]).then(function (r) {
-    S.busy = false; S.bk = r; S.mode = 'ticket'; stopPoll();
+    S.busy = false; S.bk = r; S.mode = 'ticket'; draftClear(); stopPoll();
     store('sbhGuest', JSON.stringify({ name: body.name, phone: body.phone, email: body.email, nat: body.nat })); store('sbhLast', JSON.stringify({ c: r.code, t: r.token }));
     vib([30, 60, 30]); applyStatic(); render(); scrollTop(); startPoll();
   }).catch(function (e) {
-    S.busy = false; b.disabled = false; b.textContent = t('xReq'); er.textContent = errText(e); er.classList.remove('hide'); vib([20, 40, 20]);
+    S.busy = false; b.disabled = false; b.textContent = isNet(e) ? t('retry') : t('xReq'); er.textContent = errText(e); er.classList.remove('hide'); vib([20, 40, 20]);
     if (isTaken(e)) { x.daysKey = ''; x.time = ''; x.step = 1; render(); loadXDays(); var n = $('xArea'); if (n) n.insertBefore(el('div', { class: 'note warn', text: errText(e) }), n.firstChild); }
   });
 }
@@ -995,6 +1085,7 @@ function renderXpTicket(p) {
       el('div', { class: 'grid' }, [cell(t('date'), fmtDay(b.date, { weekday: 'short', day: 'numeric', month: 'short' })), cell(t('time'), b.time), cell(t('xGuestsK'), String(b.pax) + (x.wine ? ' 🍷' : '')), cell(paid ? t('xPaidTxt') : t('xTotal'), idr(x.total))]),
       el('div', { class: 'code' }, [el('small', { text: t('code') }), el('b', { text: b.code })])])]);
   p.appendChild(tk);
+  if (x.rain && (kind === 'P' || kind === 'C')) p.appendChild(el('div', { class: 'note info', text: '☔ ' + t('tkRain') }));
   var acts = el('div', { class: 'acts' }), wa = CFG.wa ? 'https://wa.me/' + CFG.wa + '?text=' + encodeURIComponent(t('xWa', { p: x.name, c: b.code })) : '';
   if (paid) { acts.appendChild(el('button', { type: 'button', text: '📅 ' + t('cal'), onclick: function () { downloadIcs(b); } })); acts.appendChild(el('a', { href: gcal(b), target: '_blank', rel: 'noopener', text: '🗓 ' + t('gcal') })); }
   acts.appendChild(el('a', { href: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((CFG.outlet || 'Santai Beach House') + ' ' + (CFG.address || 'Tanjung Benoa Bali')), target: '_blank', rel: 'noopener', text: '📍 ' + t('dir') }));
@@ -1007,8 +1098,7 @@ function renderXpTicket(p) {
 /* ---------- boot ---------- */
 function stars() { var s = $('stars'), h = ''; for (var i = 0; i < 46; i++) h += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;top:' + (Math.random() * 100).toFixed(1) + '%;animation-delay:' + (Math.random() * 4).toFixed(1) + 's;opacity:' + (Math.random() * .6 + .2).toFixed(2) + '"></i>'; s.innerHTML = h; }
 function qs() { var o = {}; try { (location.search || '').replace(/^\?/, '').split('&').forEach(function (p) { if (!p) return; var a = p.split('='); o[decodeURIComponent(a[0])] = decodeURIComponent((a[1] || '').replace(/\+/g, ' ')); }); } catch (e) { /* no-op */ } return o; }
-function init() {
-  stars();
+function init() { draftLoad(); stars();
   var q = qs(), bt = {}; for (var k in q) bt[k] = q[k]; for (var k2 in BOOT) if (BOOT[k2]) bt[k2] = BOOT[k2];
   var l = bt.lang || store('sbhLang') || ((navigator.language || 'en').toLowerCase().indexOf('id') === 0 ? 'id' : 'en'); LANG = l === 'id' ? 'id' : 'en';
   [].forEach.call(document.querySelectorAll('.lang button'), function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); }); });
