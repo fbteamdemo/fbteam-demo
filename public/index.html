@@ -304,8 +304,12 @@ h2{font:300 26px/1.15 var(--serif);letter-spacing:.08em;text-transform:uppercase
 .promob{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;font-size:13.5px;color:var(--ink2);cursor:pointer}
 .gtk-r.hl{background:#15140B;border-top:0;border-radius:3px;padding:9px 10px;margin:8px 0 2px}.gtk-r.hl b,.gtk-r.hl span{color:#FAF8EF}
 .day.blk{border-style:dashed}.day.blk span{color:var(--mut)}.slot.blk{border-style:dashed;text-decoration:none}
+.hero-img.hs{opacity:0;transition:opacity 1.8s ease;background-image:none;will-change:opacity}
+.hero-img.hs.show{opacity:1}
+.hero-img.hs.top{z-index:-1}
+@media(prefers-reduced-motion:reduce){.hero-img.hs{display:none}}
 </style></head><body>
-<div class="sky"></div><div class="hero-img" id="heroImg"></div><div class="stars" id="stars" aria-hidden="true"></div><div class="sun" aria-hidden="true"></div>
+<div class="sky"></div><div class="hero-img" id="heroImg"></div><div class="hero-img hs" id="hsA" aria-hidden="true"></div><div class="hero-img hs" id="hsB" aria-hidden="true"></div><div class="stars" id="stars" aria-hidden="true"></div><div class="sun" aria-hidden="true"></div>
 <div class="sea" aria-hidden="true">
  <svg class="w1" viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0 90 Q150 40 300 90 T600 90 T900 90 T1200 90 T1500 90 T1800 90 T2100 90 T2400 90 V200 H0Z" fill="#24324f"/></svg>
  <svg class="w2" viewBox="0 0 2400 200" preserveAspectRatio="none"><path d="M0 110 Q150 70 300 110 T600 110 T900 110 T1200 110 T1500 110 T1800 110 T2100 110 T2400 110 V200 H0Z" fill="#16213b"/></svg>
@@ -747,7 +751,7 @@ var XT = {
   xCouples: 'Couples', xCouplesSub: '{g} guests', xGuests: 'Guests', xMaxC: 'Up to {n} couples per booking. For more, please message us.', xMaxG: 'Up to {n} guests per booking. For more, please message us.',
   xWine: 'Add wine pairing', xWineSub: '+{p} per guest, incl. tax & service', xDate: 'Date', xFixed: 'Fixed date', xTime: 'Time', xStarts: 'Dinner starts at 6:00 PM', xMeter: 'Slots left this evening: {l} of {c}',
   xFewerG: 'Only {l} seat(s) left on this date. Please reduce the number of guests or choose another date.', xWaDay: 'WhatsApp', xWaTitle: 'New Year\'s Eve is a special night', xWaText: 'For {d}, please message us on WhatsApp and our team will arrange your table personally.', xWaBtn: 'Chat on WhatsApp', xWaMsg: 'Hello, I would like to book {p} on {d}.', xClassAt: 'Class starts at {t}', xSeats: 'Seats left: {l} of {c}',
-  xSlotNote: 'Only {c} dinner slots each evening, shared by the Candle Light, Romantic and Dream dinners.', xFewer: 'Only {l} slot(s) left on this date. Please reduce the number of couples or choose another date.',
+  xSlotNote: 'Only {c} dinner slots each evening, shared by the Candle Light, Romantic and Dream dinners.', xSlotNoteN: 'Only {c} tables on New Year\'s Eve, shared by the two New Year\'s Eve dinners (Romantic and Candle Light).', xVenue: 'Venue', xFewer: 'Only {l} slot(s) left on this date. Please reduce the number of couples or choose another date.',
   xSold: 'Sold out', xSoldMsg: 'This date is fully booked.', xOne: '1 left', xClosed: 'Closed', xPickDate: 'Choose a date', xLoadErr: 'We could not load dates. Please try again.',
   xSum: 'Your total', xSumExp: 'Experience', xSumWine: 'Wine pairing', xSumEb: 'Early bird saving', xSumTax: 'Tax & service {t}%', xSumTotal: 'Total to pay',
   xPay: 'Pay in full to confirm. Our team sends your secure payment link on WhatsApp. Free cancellation up to 24 hours before; within 24 hours the payment is non-refundable.', xAgree: 'I understand my booking is confirmed once payment is received, and that free cancellation is available up to 24 hours before my experience (non-refundable within 24 hours).',
@@ -765,7 +769,7 @@ var XT = {
   xCouples: 'Pasangan', xCouplesSub: '{g} tamu', xGuests: 'Tamu', xMaxC: 'Maksimal {n} pasang per booking. Untuk lebih banyak, hubungi kami.', xMaxG: 'Maksimal {n} tamu per booking. Untuk lebih banyak, hubungi kami.',
   xWine: 'Tambah wine pairing', xWineSub: '+{p} per tamu, termasuk pajak & service', xDate: 'Tanggal', xFixed: 'Tanggal tetap', xTime: 'Jam', xStarts: 'Makan malam mulai pukul 18:00', xMeter: 'Slot tersisa malam ini: {l} dari {c}',
   xFewerG: 'Hanya tersisa {l} kursi pada tanggal ini. Kurangi jumlah tamu atau pilih tanggal lain.', xWaDay: 'WhatsApp', xWaTitle: 'Malam Tahun Baru adalah malam istimewa', xWaText: 'Untuk tanggal {d}, silakan hubungi kami lewat WhatsApp dan tim kami akan mengatur meja Anda secara pribadi.', xWaBtn: 'Chat WhatsApp', xWaMsg: 'Halo, saya ingin memesan {p} pada {d}.', xClassAt: 'Kelas dimulai pukul {t}', xSeats: 'Kursi tersisa: {l} dari {c}',
-  xSlotNote: 'Hanya {c} slot dinner setiap malam, dibagi untuk Candle Light, Romantic dan Dream Dinner.', xFewer: 'Hanya tersisa {l} slot pada tanggal ini. Kurangi jumlah pasangan atau pilih tanggal lain.',
+  xSlotNote: 'Hanya {c} slot dinner setiap malam, dibagi untuk Candle Light, Romantic dan Dream Dinner.', xSlotNoteN: 'Hanya {c} meja pada malam Tahun Baru, dibagi untuk dua dinner Tahun Baru (Romantic dan Candle Light).', xVenue: 'Lokasi', xFewer: 'Hanya tersisa {l} slot pada tanggal ini. Kurangi jumlah pasangan atau pilih tanggal lain.',
   xSold: 'Habis', xSoldMsg: 'Tanggal ini sudah penuh.', xOne: 'Sisa 1', xClosed: 'Tutup', xPickDate: 'Pilih tanggal', xLoadErr: 'Tanggal tidak dapat dimuat. Coba lagi.',
   xSum: 'Total Anda', xSumExp: 'Pengalaman', xSumWine: 'Wine pairing', xSumEb: 'Hemat early bird', xSumTax: 'Pajak & service {t}%', xSumTotal: 'Total yang dibayar',
   xPay: 'Bayar penuh untuk konfirmasi. Tim kami mengirim tautan pembayaran yang aman lewat WhatsApp. Batal gratis sampai 24 jam sebelumnya; kurang dari 24 jam pembayaran tidak dapat dikembalikan.', xAgree: 'Saya memahami booking terkonfirmasi setelah pembayaran diterima, dan batal gratis berlaku sampai 24 jam sebelum acara (kurang dari 24 jam tidak ada pengembalian dana).',
@@ -845,7 +849,13 @@ var XC = {
   inc: [['Recipes and extensive appendix', 'Resep dan lampiran lengkap'], ["Sadara's apron", 'Apron Sadara'], ['Chef hat', 'Topi chef'], ['Lunch after class', 'Makan siang setelah kelas'], ['Cooking class certificate', 'Sertifikat kelas memasak'], ['Documentation during the class', 'Dokumentasi selama kelas']] },
  nye: { img: 'a_nye.jpg', pos: '50% 40%', tag: ['ARCHIPELAGO · 31 DEC 2026', 'NUSANTARA · 31 DES 2026'], desc: ['Inspired by Indonesia, celebrated by the sea. A sophisticated night where heritage meets contemporary elegance.', 'Terinspirasi Indonesia, dirayakan di tepi laut. Malam elegan tempat warisan budaya bertemu keanggunan modern.'],
   chips: [['6 PM – 1 AM', '18:00 – 01:00'], ['2,000 fireworks', '2.000 kembang api']], courses: [], tiles: 'nye',
-  inc: [['Cultural performances: graceful traditional dances, live music and cultural showcases', 'Pertunjukan budaya: tari tradisional, musik live dan pameran budaya'], ['Live Grill Nusantara: smoky, freshly grilled archipelago flavors', 'Live Grill Nusantara: cita rasa nusantara yang dipanggang segar'], ['Indonesian culinary journey: signature dishes from across the archipelago', 'Perjalanan kuliner Indonesia: hidangan khas dari seluruh nusantara'], ['Oceanfront countdown with 2,000 shots of fireworks at midnight', 'Hitung mundur di tepi laut dengan 2.000 kembang api tengah malam'], ['Cocktails party with signature tropical cocktails', 'Pesta koktail dengan koktail tropis khas']] }
+  inc: [['Cultural performances: graceful traditional dances, live music and cultural showcases', 'Pertunjukan budaya: tari tradisional, musik live dan pameran budaya'], ['Live Grill Nusantara: smoky, freshly grilled archipelago flavors', 'Live Grill Nusantara: cita rasa nusantara yang dipanggang segar'], ['Indonesian culinary journey: signature dishes from across the archipelago', 'Perjalanan kuliner Indonesia: hidangan khas dari seluruh nusantara'], ['Oceanfront countdown with 2,000 shots of fireworks at midnight', 'Hitung mundur di tepi laut dengan 2.000 kembang api tengah malam'], ['Cocktails party with signature tropical cocktails', 'Pesta koktail dengan koktail tropis khas']] },
+ rmdnye: { img: 'a_romantic.jpg', pos: '50% 70%', tag: ["NEW YEAR'S EVE · 31 DEC 2026", 'MALAM TAHUN BARU · 31 DES 2026'], desc: ["Welcome the New Year on the beach: a five-course evening, a toast of sparkling wine and the fireworks lighting up the sky right in front of your table.", 'Sambut Tahun Baru di pantai: malam lima hidangan, sulang sparkling wine dan kembang api yang menghiasi langit tepat di depan meja Anda.'],
+  chips: [['5-course menu', 'Menu 5 hidangan'], ['Beach table', 'Meja di pantai'], ['Fireworks at your table', 'Kembang api di depan meja']], courses: [['Amuse bouche', 'Amuse bouche'], ['Cold starter', 'Hidangan pembuka dingin'], ['Trou Normand', 'Trou Normand'], ['Main course', 'Hidangan utama'], ['Dessert', 'Dessert']], tiles: 'main+sorbet',
+  inc: [['A 5-course set menu, thoughtfully curated', 'Set menu 5 hidangan yang dikurasi dengan cermat'], ['Your private table on the beach (venue: Beach)', 'Meja privat Anda di pantai (lokasi: Beach)'], ['The New Year\'s Eve fireworks, watched right in front of your own table', 'Kembang api malam Tahun Baru, dinikmati tepat di depan meja Anda'], ['Two glasses of sparkling wine to toast to your love', 'Dua gelas sparkling wine untuk bersulang']] },
+ cdlnye: { img: 'a_candle.jpg', pos: '50% 60%', tag: ["NEW YEAR'S EVE · 31 DEC 2026", 'MALAM TAHUN BARU · 31 DES 2026'], desc: ["Ring in the New Year at an intimate candlelit table in our Beach Garden, with the fireworks lighting up the sky right in front of you.", 'Sambut Tahun Baru di meja intim bercahaya lilin di Beach Garden kami, dengan kembang api menghiasi langit tepat di depan Anda.'],
+  chips: [['4-course menu', 'Menu 4 hidangan'], ['Beach Garden table', 'Meja di Beach Garden'], ['Fireworks at your table', 'Kembang api di depan meja']], courses: [['Amuse bouche', 'Amuse bouche'], ['Cold starter', 'Hidangan pembuka dingin'], ['Main course', 'Hidangan utama'], ['Dessert', 'Dessert']], tiles: 'main',
+  inc: [['A 4-course set menu, thoughtfully curated', 'Set menu 4 hidangan yang dikurasi dengan cermat'], ['A romantic candlelit setup in the Beach Garden (venue: Beach Garden)', 'Dekorasi romantis bercahaya lilin di Beach Garden (lokasi: Beach Garden)'], ['The New Year\'s Eve fireworks, watched right in front of your own table', 'Kembang api malam Tahun Baru, dinikmati tepat di depan meja Anda'], ['Two glasses of mocktail welcome drinks', 'Dua gelas welcome mocktail']] },
 };
 var XTILES = {
  main: [['a_main_western.jpg', ['Main · Western', 'Utama · Western'], ['Barramundi fillet, Chicken picatta', 'Fillet barramundi, Chicken picatta']], ['a_main_asian.jpg', ['Main · Asian', 'Utama · Asia'], ['Beef rendang, Tandoori chicken paratha', 'Rendang sapi, Tandoori chicken paratha']], ['a_main_veg.jpg', ['Main · Vegetarian', 'Utama · Vegetarian'], ['Vegan curry, Aloo matar', 'Kari vegan, Aloo matar']], ['a_dessert.jpg', ['Dessert', 'Dessert'], ['Chocolate lava, Mango sticky rice, Fruit salad', 'Chocolate lava, Mango sticky rice, Fruit salad']]],
@@ -864,6 +874,58 @@ function go(mode) { S.mode = mode; stopPoll(); applyStatic(); setHero(mode === '
 function setHero(file) {
   var im = $('heroImg'); if (!im) return; if (setHero.def === undefined) setHero.def = im.style.backgroundImage || '';
   var u = file ? imgUrl(file) : ''; if (u) im.style.backgroundImage = 'url("' + u + '")'; else im.style.backgroundImage = setHero.def;
+  hsSync();
+}
+/* ----- slide latar beranda: ringan, foto 2-5 baru diunduh setelah halaman selesai, mati di mode hemat data / koneksi lambat / gerak dikurangi ----- */
+var HS = { files: ['hs1', 'hs2', 'hs3', 'hs4'], ready: {}, idx: 0, cur: null, timer: 0, loading: 0, off: null };
+function hsOff() {
+  if (HS.off !== null) return HS.off;
+  var o = false;
+  try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) o = true; } catch (e) { /* no-op */ }
+  try { var c = navigator.connection; if (c && (c.saveData || /(^|-)2g$/.test(String(c.effectiveType || '')))) o = true; } catch (e2) { /* no-op */ }
+  if (!imgUrl('hs1_d.jpg')) o = true;
+  HS.off = o; return o;
+}
+function hsSize() { return (window.innerWidth || 1200) <= 860 ? '_m.jpg' : '_d.jpg'; }
+function hsLoad(i) {
+  if (i >= HS.files.length || !HS.loading) return;
+  var im = new Image(), u = imgUrl(HS.files[i] + hsSize());
+  im.onload = function () { HS.ready[i + 1] = u; hsLoad(i + 1); };
+  im.onerror = function () { hsLoad(i + 1); };
+  im.src = u;
+}
+function hsLayers() { return [$('hsA'), $('hsB')]; }
+function hsClear() {
+  hsLayers().forEach(function (l) { if (l) { l.classList.remove('show'); l.classList.remove('top'); } });
+  HS.cur = null; HS.idx = 0;
+}
+function hsTick() {
+  if (document.hidden || S.mode !== 'home') return;
+  var n = (HS.idx + 1) % (HS.files.length + 1), L = hsLayers(), old = HS.cur;
+  if (n === 0) { if (old) { old.classList.remove('top'); old.classList.remove('show'); } HS.cur = null; HS.idx = 0; return; }
+  if (!HS.ready[n]) return;
+  var nl = old === L[0] ? L[1] : L[0]; if (!nl) return;
+  nl.style.backgroundImage = 'url("' + HS.ready[n] + '")';
+  if (old) old.classList.remove('top');
+  nl.classList.add('top'); nl.classList.add('show');
+  var o2 = old; if (o2) setTimeout(function () { if (HS.cur !== o2) o2.classList.remove('show'); }, 1900);
+  HS.cur = nl; HS.idx = n;
+}
+function hsStop() { if (HS.timer) { clearInterval(HS.timer); HS.timer = 0; } hsClear(); }
+function hsStart() {
+  if (HS.timer || hsOff()) return;
+  if (!HS.loading) { HS.loading = 1; hsLoad(0); }
+  HS.timer = setInterval(hsTick, 6500);
+}
+var hsBooted = false;
+function hsSync() {
+  if (!hsBooted || hsOff()) return;
+  if (S.mode === 'home' && !document.hidden) hsStart(); else hsStop();
+}
+function hsBoot() {
+  var go2 = function () { setTimeout(function () { hsBooted = true; hsSync(); }, 2500); };
+  if (document.readyState === 'complete') go2(); else window.addEventListener('load', go2);
+  document.addEventListener('visibilitychange', hsSync);
 }
 function backHome() { return el('button', { type: 'button', class: 'xback', text: '← ' + t('xBack'), onclick: function () { go('home'); } }); }
 /* ----- beranda: daftar pengalaman ----- */
@@ -905,7 +967,7 @@ function fmtT(tm) { var p = String(tm || '').split(':'), h = +p[0], m = p[1] || 
 function loadXDays() {
   var x = S.x, key = x.pk + '|' + x.qty; if (x.daysKey === key && x.days.length) return Promise.resolve();
   x.loading = true; x.err = false; renderXArea();
-  return call('apiPubXpDays', [x.pk, x.qty, CFG.today, 28]).then(function (r) {
+  return call('apiPubXpDays', [x.pk, x.qty, (packOf(x.pk) && packOf(x.pk).date && packOf(x.pk).date > CFG.today) ? packOf(x.pk).date : CFG.today, 28]).then(function (r) {
     if (S.x !== x) return; x.days = (r && r.days) || []; x.daysKey = key; x.loading = false;
     if (x.date && !x.days.some(function (d) { return d.d === x.date && (d.st === 'open' || d.st === 'wa'); }) && !packOf(x.pk).date) { x.date = ''; x.time = ''; }
     if (!x.date) { var f0 = x.days.filter(function (d) { return d.st === 'open'; })[0]; if (f0) x.date = f0.d; }
@@ -989,7 +1051,7 @@ function renderXArea() {
     a.appendChild(el('div', { class: 'sunline' }, [el('span', { text: '🌅' }), el('span', null, [el('b', { text: t('xJStart', { t: fmtT(day.slots && day.slots[0] ? day.slots[0].t : '05:30') }) }), el('br'), t('xJSub')])]));
   } else if (day && pk.dinner) {
     a.appendChild(el('div', { class: 'sunline' }, [el('span', { text: '🕕' }), el('span', null, [el('b', { text: t('xStarts') }), el('br'), t('xMeter', { l: day.left, c: day.cap })])]));
-    a.appendChild(el('div', { class: 'fine', text: t('xSlotNote', { c: day.cap }) }));
+    a.appendChild(el('div', { class: 'fine', text: t(pk.nyeSp ? 'xSlotNoteN' : 'xSlotNote', { c: day.cap }) }));
     if (day.st !== 'open' && day.left > 0) a.appendChild(el('div', { class: 'note warn', text: t('xFewer', { l: day.left }) }));
     a.appendChild(hhBanner('dinner'));
   } else if (day && !pk.dinner && !pk.date && day.slots && day.slots.length === 1) {
@@ -1082,7 +1144,7 @@ function renderXpTicket(p) {
   var tk = el('div', { class: 'ticket' }, [
     el('div', { class: 'tp' }, [el('small', { text: (CFG.outlet || 'Santai Beach House') }), el('h3', { text: x.name }), el('span', { class: 'badge ' + cls }, [el('i'), bt])]),
     el('div', { class: 'tb' }, [
-      el('div', { class: 'grid' }, [cell(t('date'), fmtDay(b.date, { weekday: 'short', day: 'numeric', month: 'short' })), cell(t('time'), b.time), cell(t('xGuestsK'), String(b.pax) + (x.wine ? ' 🍷' : '')), cell(paid ? t('xPaidTxt') : t('xTotal'), idr(x.total))]),
+      el('div', { class: 'grid' }, [cell(t('date'), fmtDay(b.date, { weekday: 'short', day: 'numeric', month: 'short' })), cell(t('time'), b.time), cell(t('xGuestsK'), String(b.pax) + (x.wine ? ' 🍷' : '')), cell(paid ? t('xPaidTxt') : t('xTotal'), idr(x.total))].concat(x.venue ? [cell(t('xVenue'), x.venue)] : [])),
       el('div', { class: 'code' }, [el('small', { text: t('code') }), el('b', { text: b.code })])])]);
   p.appendChild(tk);
   if (x.rain && (kind === 'P' || kind === 'C')) p.appendChild(el('div', { class: 'note info', text: '☔ ' + t('tkRain') }));
@@ -1098,7 +1160,7 @@ function renderXpTicket(p) {
 /* ---------- boot ---------- */
 function stars() { var s = $('stars'), h = ''; for (var i = 0; i < 46; i++) h += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;top:' + (Math.random() * 100).toFixed(1) + '%;animation-delay:' + (Math.random() * 4).toFixed(1) + 's;opacity:' + (Math.random() * .6 + .2).toFixed(2) + '"></i>'; s.innerHTML = h; }
 function qs() { var o = {}; try { (location.search || '').replace(/^\?/, '').split('&').forEach(function (p) { if (!p) return; var a = p.split('='); o[decodeURIComponent(a[0])] = decodeURIComponent((a[1] || '').replace(/\+/g, ' ')); }); } catch (e) { /* no-op */ } return o; }
-function init() { draftLoad(); stars();
+function init() { draftLoad(); stars(); hsBoot();
   var q = qs(), bt = {}; for (var k in q) bt[k] = q[k]; for (var k2 in BOOT) if (BOOT[k2]) bt[k2] = BOOT[k2];
   var l = bt.lang || store('sbhLang') || ((navigator.language || 'en').toLowerCase().indexOf('id') === 0 ? 'id' : 'en'); LANG = l === 'id' ? 'id' : 'en';
   [].forEach.call(document.querySelectorAll('.lang button'), function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); }); });
@@ -1106,10 +1168,12 @@ function init() { draftLoad(); stars();
   call('apiPubBookInit', [LANG]).then(function (c) {
     CFG = c; S.date = ''; S.mode = homeMode(); document.title = c.outlet + ' — ' + (LANG === 'id' ? 'Booking Online Resmi' : 'Official Online Booking'); $('brandName').textContent = c.outlet;
     if (c.hero) { var im = $('heroImg'); im.style.backgroundImage = 'url("' + c.hero.replace(/"/g, '') + '")'; im.classList.add('on'); }
-    applyStatic();
+    applyStatic(); hsSync();
     var g = store('sbhGuest'); if (g) { try { var j = JSON.parse(g); if (j.name && j.name.trim()) toast(t('welcome', { n: j.name.trim().split(' ')[0] })); } catch (e) { /* no-op */ } }
     var code = (bt.c || '').toUpperCase(), tok = bt.t || '';
     if (!code) { var last = store('sbhLast'); if (last && !bt.new) { /* quick link only */ } }
+    var dl = String(bt.pack || '');
+    if (!code && dl && packOf(dl)) { startX(dl); return; }
     if (code && tok) {
       call('apiPubBookGet', [code, tok]).then(function (r) { r.token = tok; S.bk = r; S.mode = 'ticket'; applyStatic(); render(); startPoll(); }).catch(function (e) { S.mode = homeMode(); applyStatic(); render(); toast(errText(e)); });
     } else render();

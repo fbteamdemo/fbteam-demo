@@ -2039,9 +2039,16 @@ table :is(td,th).text-right + :is(td,th):not(.text-right):not([class*="px-"]):no
       <div id="secCard" class="glass-card p-5 rounded-xl space-y-3 hidden">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-sm font-bold text-emerald-400"><i class="fa-solid fa-shield-halved"></i> &#xE000;Pusat Keamanan&#xE001;Security Center&#xE002;</h3>
-          <span class="flex flex-wrap gap-2"><button type="button" data-act="tfa-open" class="btn btn-slate btn-sm"><i class="fa-solid fa-mobile-screen"></i> &#xE000;2FA akun saya&#xE001;My 2FA&#xE002;</button><button type="button" id="secCap" data-act="cap-toggle" class="btn btn-slate btn-sm">-</button><button type="button" id="secEnf" data-act="tfa-enforce" class="btn btn-amber btn-sm">-</button></span>
+          <span class="flex flex-wrap gap-2"><button type="button" data-act="tfa-open" class="btn btn-slate btn-sm"><i class="fa-solid fa-mobile-screen"></i> &#xE000;2FA akun saya&#xE001;My 2FA&#xE002;</button><button type="button" data-act="sec-geo" class="btn btn-slate btn-sm"><i class="fa-solid fa-earth-asia"></i> &#xE000;Login: negara &amp; WhatsApp&#xE001;Login: country &amp; WhatsApp&#xE002;</button><button type="button" id="secCap" data-act="cap-toggle" class="btn btn-slate btn-sm">-</button><button type="button" id="secEnf" data-act="tfa-enforce" class="btn btn-amber btn-sm">-</button></span>
         </div>
         <div id="secBody" class="text-xs text-slate-400">&#xE000;Memuat…&#xE001;Loading…&#xE002;</div>
+        <div class="border-t border-slate-700 pt-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-[11px] font-bold text-slate-300"><i class="fa-solid fa-user-shield"></i> &#xE000;Aktivitas per akun&#xE001;Activity per account&#xE002;</div>
+            <span class="flex flex-wrap gap-2"><button type="button" data-act="sec-acc" data-days="7" class="btn btn-slate btn-sm">&#xE000;7 hari&#xE001;7 days&#xE002;</button><button type="button" data-act="sec-acc" data-days="30" class="btn btn-slate btn-sm">&#xE000;30 hari&#xE001;30 days&#xE002;</button></span>
+          </div>
+          <div id="secAcc" class="text-xs text-slate-400 mt-2">&#xE000;Tekan 7 hari atau 30 hari untuk melihat siapa login, dari mana, dan percobaan login gagal.&#xE001;Press 7 days or 30 days to see who logged in, from where, and the failed login attempts.&#xE002;</div>
+        </div>
       </div>
       <div class="glass-card rounded-xl overflow-hidden">
         <div class="p-3 bg-slate-800 border-b border-slate-700 flex flex-col md:flex-row md:items-center justify-between gap-2">
@@ -2167,6 +2174,7 @@ table :is(td,th).text-right + :is(td,th):not(.text-right):not([class*="px-"]):no
         <button type="button" data-act="login-back" class="text-[11px] text-amber-400 underline">&#xE000;&larr; Kembali&#xE001;Back&#xE002;</button>
       </div>
       <p id="loginErr" class="text-rose-400 font-semibold min-h-[1rem]"></p>
+      <a id="loginWa" target="_blank" rel="noopener" class="hidden btn btn-emerald w-full justify-center py-2"><i class="fa-brands fa-whatsapp"></i> &#xE000;Hubungi FBM lewat WhatsApp&#xE001;Contact the F&amp;B Manager on WhatsApp&#xE002;</a>
       <button type="submit" id="loginBtn" class="btn btn-amber w-full justify-center py-2.5"><i class="fa-solid fa-right-to-bracket"></i> Log In</button>
     </form>
     <div id="loginFoot"><div>F&amp;B Operation Team Suite &middot; &#xE000;Versi&#xE001;Version&#xE002; <b id="loginVer"></b></div><div>Copyright &copy; <span id="loginCopy"></span></div></div>
@@ -2784,12 +2792,20 @@ function authExpired() { if (!S.token) return; try { if (window.__offWipe) windo
   showLogin('\uE000Sesi berakhir. Silakan login ulang.\uE001Session expired. Please log in again.\uE002');
 }
 
+/** Tampilkan galat login; penanda {{WA|https://wa.me/...}} dari server diubah menjadi tombol WhatsApp (hanya alamat wa.me yang diterima). */
+function loginErrSet(m) {
+  m = String(m || ''); let u = '';
+  m = m.replace(/\s*\{\{WA\|(https:\/\/wa\.me\/\d{8,15}\?text=[A-Za-z0-9%._~!*'()-]*)\}\}/, (a, b) => { u = b; return ''; });
+  $('loginErr').textContent = m;
+  const w = $('loginWa'); if (!w) return;
+  if (u) { w.href = u; w.classList.remove('hidden'); } else { w.classList.add('hidden'); w.removeAttribute('href'); }
+}
 function showLogin(msg) {
   ['modalAlert', 'modalForm', 'modalView', 'modalConfirm'].forEach(closeModal);
   S.tkt = null; $('loginPwd').value = ''; $('login2fa').value = '';
   const rm = remGet(); if (rm.id && !$('loginId').value) $('loginId').value = rm.id; $('loginRemember').checked = !!rm.id; $('loginCaps').classList.add('hidden');
   if (rm.pw && rm.id) remDec(rm.pw).then(p => { if (p && !S.token && !$('loginPwd').value && $('loginId').value.trim() === rm.id) $('loginPwd').value = p; });      // password yang diingat terisi otomatis
-  loginStep(1); $('loginErr').textContent = msg || '';
+  loginStep(1); loginErrSet(msg || '');
   openModal('modalLogin');
 }
 
@@ -2800,7 +2816,7 @@ function loginStep(n) {
   if (n === 1 && !S.token) capLoad();
   $('loginStep1').classList.toggle('hidden', n === 2); $('loginStep2').classList.toggle('hidden', n !== 2);
   $('loginBtn').innerHTML = n === 2 ? '<i class="fa-solid fa-shield-halved"></i> \uE000Verifikasi\uE001Verify\uE002' : '<i class="fa-solid fa-right-to-bracket"></i> Log In';
-  $('loginErr').textContent = '';
+  loginErrSet('');
   setTimeout(() => (n === 2 ? $('login2fa') : $('loginId').value ? $('loginPwd') : $('loginId')).focus(), 50);
 }
 async function bootAfterAuth(pre) {
@@ -2858,7 +2874,7 @@ async function capLoad_(box) {
 }
 async function doLogin(e) {
   e.preventDefault();
-  const btn = $('loginBtn'); btn.disabled = true; $('loginErr').textContent = '';
+  const btn = $('loginBtn'); btn.disabled = true; loginErrSet('');
   try {
     let r, cred = null;
     if (S.tkt) {
@@ -2887,7 +2903,7 @@ async function doLogin(e) {
     if (!ok) return;
     toast(LC(['Login berhasil. Selamat datang, ', 0], ['Login successful. Welcome, ', 0], [S.user.name]), 'success');
     await afterLogin();
-  } catch (err) { loadHide(); $('loginErr').textContent = err.message; if (!S.tkt && !S.token) { CAP.p = null; capLoad(); } if (S.tkt && /habis|expired|Terlalu|Too many/i.test(err.message)) { const m = err.message; loginStep(1); $('loginErr').textContent = m; } } finally { btn.disabled = false; loadHide(); }
+  } catch (err) { loadHide(); loginErrSet(err.message); if (!S.tkt && !S.token) { CAP.p = null; capLoad(); } if (S.tkt && /habis|expired|Terlalu|Too many|terkunci|locked/i.test(err.message)) { const m = err.message; loginStep(1); loginErrSet(m); } } finally { btn.disabled = false; loadHide(); }
 }
 
 async function afterLogin() {
@@ -2904,7 +2920,7 @@ async function logout() { try { if (S.token) await api('apiLogout', S.token); } 
 }
 
 /** Interval auto-refresh (5/10/15 menit) dari server; tampil di footer sidebar dan dipakai penyegaran modul terbuka. */
-const APP_BUILD = '24Dec-0045', APP_BUILD_NO = 202612240045;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
+const APP_BUILD = '25Dec-1300', APP_BUILD_NO = 202612251300;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
 (function () { const v = document.getElementById('loginVer'); if (v) v.textContent = APP_BUILD; const c = document.getElementById('loginCopy'); if (c) { const y = new Date().getFullYear(); c.textContent = '2026' + (y > 2026 ? '\u2013' + y : '') + ' I Putu Ananta Putra Negara'; } })();   // layar login: versi + hak cipta
 /* Deteksi versi baru: lihat checkNewBuild() */   // penanda versi: dipakai untuk memastikan file terbaru sudah aktif (tampil di header, di samping nama resort)
 (function () {   // Login: ukur bagian layar yang BENAR-BENAR terlihat. Di Google Sites iframe aplikasi bisa lebih tinggi dari layar HP sehingga bagian bawah kartu (kotak akun Training) tersembunyi; IntersectionObserver (lintas-origin) memberi area yang terlihat, lalu kartu dipadatkan agar muat di sana. Di APK / jendela penuh hasilnya 0 sehingga tampilan tidak berubah. Murni pengukuran, tanpa touch handler.
@@ -4768,6 +4784,21 @@ $('formSubmit').addEventListener('click', e => {
   if (!FORM || !FORM.noEnter || e.detail > 0) return;
   const ae = document.activeElement; if (ae && ae !== e.currentTarget && ae.tagName === 'INPUT' && $('formFields').contains(ae)) e.preventDefault();
 }, true);
+/* Pengaman umum: kolom wajib / tidak valid yang TERSEMBUNYI tidak bisa diisi dan tidak bisa menampilkan pesan browser, sehingga tombol Simpan seolah mati.
+   Kolom seperti itu dilepas dari validasi lalu simpan dicoba ulang; kolom yang terlihat tetap diperiksa browser seperti biasa. */
+(function () {
+  const fm = $('formGeneric'); let hid = false, timer = 0;
+  fm.addEventListener('invalid', function (e) {
+    const t = e.target; if (!t || t.tagName === 'FORM') return;
+    const seen = !!(t.offsetWidth || t.offsetHeight || (t.getClientRects && t.getClientRects().length));
+    if (seen) return;
+    hid = true; try { t.required = false; t.setCustomValidity(''); } catch (x) { }
+    clearTimeout(timer); timer = setTimeout(function () {
+      if (!hid) return; hid = false;
+      if (fm.checkValidity()) { const b = $('formSubmit'); if (b && !b.disabled) { try { fm.requestSubmit(b); } catch (x) { b.click(); } } }
+    }, 0);
+  }, true);
+})();
 document.getElementById('formFields').addEventListener('change', e => { if (FORM && FORM.evAp) { evApSchedule(); evPayTot(); } if (FORM && FORM.onChange) FORM.onChange(e); });
 /* ---- Payment Detail pada BEO: beberapa baris pembayaran (Full Payment / 1st Deposit, 2nd Deposit, ...). Hanya pencatatan; status bayar & Invoice tidak berubah. ---- */
 let EVPAY = [];
@@ -9741,13 +9772,45 @@ function secHtml(x) {
   const pct = (a, b) => b ? Math.round(a * 100 / b) + '%' : '-';
   const tile = (l, v, sub, c) => '<div class="' + kth(c, l) + ' p-3"><div class="text-[10px] uppercase tracking-wide text-slate-400">' + l + '</div><div class="text-xl font-extrabold ' + (c || 'text-white') + '">' + v + '</div><div class="text-[10px] text-slate-500">' + sub + '</div></div>';
   const ok = (b, t) => '<li class="flex gap-2"><i class="fa-solid ' + (b ? 'fa-circle-check text-emerald-400' : 'fa-triangle-exclamation text-amber-400') + ' mt-0.5"></i><span>' + t + '</span></li>';
-  return '<div class="grid grid-cols-2 md:grid-cols-4 gap-3">' + tile('\uE0002FA aktif\uE0012FA on\uE002', x.tfaOn + ' / ' + x.users, pct(x.tfaOn, x.users) + ' \uE000akun\uE001accounts\uE002', x.tfaOn ? 'text-emerald-400' : 'text-amber-400') + tile('Admin & Manager 2FA', x.scopeTfaOn + ' / ' + x.scopeUsers, x.enforced ? '\uE000WAJIB\uE001mandatory\uE002' : '\uE000belum diwajibkan\uE001optional\uE002', x.scopeUsers && x.scopeTfaOn === x.scopeUsers ? 'text-emerald-400' : 'text-amber-400') + tile('\uE000Login gagal 7 hari\uE001Failed logins 7 days\uE002', x.week.loginFail, x.week.loginOk + ' \uE000login berhasil\uE001successful\uE002', x.week.loginFail > 20 ? 'text-rose-400' : 'text-white') + tile('\uE000Peringatan\uE001Alerts\uE002', x.week.alerts, '\uE000peringatan 7 hari terakhir\uE001alerts in the last 7 days\uE002', x.week.alerts ? 'text-amber-400' : 'text-emerald-400') + '</div><ul class="text-[11px] text-slate-300 space-y-1.5 mt-3">' + ok(true, '\uE000Password disimpan ter-hash (salt + pepper rahasia di Script Properties), bukan teks asli.\uE001Passwords are stored hashed (salted + secret pepper).\uE002') + ok(true, LC(['Kunci akun ', 0, ' menit setelah ', 1, ' kali gagal; peringatan email otomatis ke Super Admin. ', 2, ' failures with email alert.'], ['Lock account ', 0, ' minutes after ', 1, ' Lock after ', 2, ' failures with email alert.'], [x.lockMin, x.lockAfter, x.lockAfter])) + ok(true, LC(['Sesi habis setelah ', 0, ' menit tanpa aktivitas dan maksimum ', 1, ' jam sejak login. ', 2, ' min, max ', 3, ' h.'], ['Session expires after ', 0, ' minutes of inactivity and a maximum of ', 1, ' Session idle ', 2, ' min, max ', 3, ' h.'], [x.idleMin, x.maxHours, x.idleMin, x.maxHours])) + ok(true, '\uE000Semua tindakan penting tercatat di Audit Log; hak akses dicek di server, bukan di tampilan.\uE001Every action is audited; permissions enforced server-side.\uE002') + ok(x.pendingPwd === 0, x.pendingPwd ? x.pendingPwd + ' \uE000akun belum mengganti password awal.\uE001accounts still on their initial password.\uE002' : '\uE000Semua akun sudah mengganti password awal.\uE001All accounts changed their initial password.\uE002') + ok(x.scopeUsers > 0 && x.scopeTfaOn === x.scopeUsers, LC(['Admin & Manager memakai 2FA: ', 0, ' dari ', 1, '.'], ['2FA coverage for Admin & Manager: ', 0, ' of ', 1, '.'], [x.scopeTfaOn, x.scopeUsers])) + ok(!x.uploadsPublic, x.uploadsPublic ? '\uE000Foto/dokumen upload dapat dibuka siapa pun yang memegang link-nya (tidak bisa ditebak, tapi bukan privat penuh).\uE001Uploaded files are link-shared (unguessable, not fully private).\uE002' : '\uE000File upload privat.\uE001Uploads are private.\uE002') + ok(!x.demoPwd, x.demoPwd ? '\uE000MODE DEMO PASSWORD AKTIF — matikan!\uE001Demo passwords ON — turn off!\uE002' : '\uE000Password demo nonaktif.\uE001Demo passwords off.\uE002') + '</ul><div class="mt-3"><div class="text-[11px] font-bold text-slate-300 mb-1">' + LC(['Kejadian keamanan terbaru'], ['Recent security events'], []) + '</div><div class="overflow-x-auto"><table class="tbl text-[10px]"><thead><tr><th>' + LC(['Waktu'], ['Time'], []) + '</th><th>' + 'User' + '</th><th>' + LC(['Kejadian'], ['Incidents'], []) + '</th><th>' + LC(['Rincian'], ['Details'], []) + '</th></tr></thead><tbody>' + (x.events.length ? x.events.map(e => '<tr><td class="font-mono whitespace-nowrap">' + esc(String(e.at).replace('T', ' ').slice(0, 16)) + '</td><td class="font-mono">' + esc(e.user) + '</td><td><b class="' + (/FAIL|ALERT/.test(e.act) ? 'text-rose-300' : 'text-slate-200') + '">' + esc(e.act) + '</b></td><td>' + esc((e.ref ? e.ref + ' ' : '') + (e.det || '')) + '</td></tr>').join('') : '<tr><td colspan="4" class="text-slate-500">\uE000Belum ada kejadian.\uE001None yet.\uE002</td></tr>') + '</tbody></table></div></div>';
+  return '<div class="grid grid-cols-2 md:grid-cols-4 gap-3">' + tile('\uE0002FA aktif\uE0012FA on\uE002', x.tfaOn + ' / ' + x.users, pct(x.tfaOn, x.users) + ' \uE000akun\uE001accounts\uE002', x.tfaOn ? 'text-emerald-400' : 'text-amber-400') + tile('Admin & Manager 2FA', x.scopeTfaOn + ' / ' + x.scopeUsers, x.enforced ? '\uE000WAJIB\uE001mandatory\uE002' : '\uE000belum diwajibkan\uE001optional\uE002', x.scopeUsers && x.scopeTfaOn === x.scopeUsers ? 'text-emerald-400' : 'text-amber-400') + tile('\uE000Login gagal 7 hari\uE001Failed logins 7 days\uE002', x.week.loginFail, x.week.loginOk + ' \uE000login berhasil\uE001successful\uE002', x.week.loginFail > 20 ? 'text-rose-400' : 'text-white') + tile('\uE000Peringatan\uE001Alerts\uE002', x.week.alerts, '\uE000peringatan 7 hari terakhir\uE001alerts in the last 7 days\uE002', x.week.alerts ? 'text-amber-400' : 'text-emerald-400') + '</div><ul class="text-[11px] text-slate-300 space-y-1.5 mt-3">' + ok(true, '\uE000Password disimpan ter-hash (salt + pepper rahasia di Script Properties), bukan teks asli.\uE001Passwords are stored hashed (salted + secret pepper).\uE002') + ok(true, LC(['Kunci akun ', 0, ' menit setelah ', 1, ' kali gagal; peringatan email otomatis ke Super Admin. ', 2, ' failures with email alert.'], ['Lock account ', 0, ' minutes after ', 1, ' Lock after ', 2, ' failures with email alert.'], [x.lockMin, x.lockAfter, x.lockAfter])) + ok(true, LC(['Sesi habis setelah ', 0, ' menit tanpa aktivitas dan maksimum ', 1, ' jam sejak login. ', 2, ' min, max ', 3, ' h.'], ['Session expires after ', 0, ' minutes of inactivity and a maximum of ', 1, ' Session idle ', 2, ' min, max ', 3, ' h.'], [x.idleMin, x.maxHours, x.idleMin, x.maxHours])) + ok(true, '\uE000Semua tindakan penting tercatat di Audit Log; hak akses dicek di server, bukan di tampilan.\uE001Every action is audited; permissions enforced server-side.\uE002') + ok(x.pendingPwd === 0, x.pendingPwd ? x.pendingPwd + ' \uE000akun belum mengganti password awal.\uE001accounts still on their initial password.\uE002' : '\uE000Semua akun sudah mengganti password awal.\uE001All accounts changed their initial password.\uE002') + ok(x.scopeUsers > 0 && x.scopeTfaOn === x.scopeUsers, LC(['Admin & Manager memakai 2FA: ', 0, ' dari ', 1, '.'], ['2FA coverage for Admin & Manager: ', 0, ' of ', 1, '.'], [x.scopeTfaOn, x.scopeUsers])) + ok(!x.uploadsPublic, x.uploadsPublic ? '\uE000Foto/dokumen upload dapat dibuka siapa pun yang memegang link-nya (tidak bisa ditebak, tapi bukan privat penuh).\uE001Uploaded files are link-shared (unguessable, not fully private).\uE002' : '\uE000File upload privat.\uE001Uploads are private.\uE002') + ok(!x.demoPwd, x.demoPwd ? '\uE000MODE DEMO PASSWORD AKTIF — matikan!\uE001Demo passwords ON — turn off!\uE002' : '\uE000Password demo nonaktif.\uE001Demo passwords off.\uE002') + ok(!!(x.geo && x.geo.countries.length), x.geo && x.geo.countries.length ? LC(['Login staf dibatasi hanya dari negara: ', 0, '.'], ['Staff login limited to countries: ', 0, '.'], [x.geo.countries.join(', ')]) : '\uE000Pembatasan negara login: MATI (nyalakan lewat tombol "Login: negara & WhatsApp").\uE001Login country limit: OFF (turn it on with the "Login: country & WhatsApp" button).\uE002') + ok(!!(x.geo && x.geo.wa), x.geo && x.geo.wa ? '\uE000WhatsApp bantuan login terisi (muncul di pesan akun terkunci).\uE001Login-help WhatsApp is set (shown in the locked-account message).\uE002' : '\uE000WhatsApp bantuan login belum diisi, pesan terkunci hanya teks.\uE001Login-help WhatsApp is not set, so the lock message is text only.\uE002') + '</ul><div class="mt-3"><div class="text-[11px] font-bold text-slate-300 mb-1">' + LC(['Kejadian keamanan terbaru'], ['Recent security events'], []) + '</div><div class="overflow-x-auto"><table class="tbl text-[10px]"><thead><tr><th>' + LC(['Waktu'], ['Time'], []) + '</th><th>' + 'User' + '</th><th>' + LC(['Kejadian'], ['Incidents'], []) + '</th><th>' + LC(['Rincian'], ['Details'], []) + '</th></tr></thead><tbody>' + (x.events.length ? x.events.map(e => '<tr><td class="font-mono whitespace-nowrap">' + esc(String(e.at).replace('T', ' ').slice(0, 16)) + '</td><td class="font-mono">' + esc(e.user) + '</td><td><b class="' + (/FAIL|ALERT/.test(e.act) ? 'text-rose-300' : 'text-slate-200') + '">' + esc(e.act) + '</b></td><td>' + esc((e.ref ? e.ref + ' ' : '') + (e.det || '')) + '</td></tr>').join('') : '<tr><td colspan="4" class="text-slate-500">\uE000Belum ada kejadian.\uE001None yet.\uE002</td></tr>') + '</tbody></table></div></div>';
 }
 async function secLoad() {
   const box = $('secBody'); if (!box) return;
   if (!isAdmin() || !canEdit('settings.security')) { $('secCard').classList.add('hidden'); return; }
   $('secCard').classList.remove('hidden');
   try { const x = await call('apiSecurityStatus'); S.sec = x; box.innerHTML = secHtml(x); $('secCap').textContent = x.captcha ? '\uE000Matikan captcha login\uE001Turn off login CAPTCHA\uE002' : '\uE000Aktifkan captcha login\uE001Turn on login CAPTCHA\uE002'; $('secEnf').textContent = x.enforced ? '\uE000Matikan kewajiban 2FA\uE001Turn off mandatory 2FA\uE002' : '\uE000Wajibkan 2FA untuk Super Admin & Manager\uE001Require 2FA for Super Admin & Manager\uE002'; }
+  catch (e) { box.innerHTML = '<p class="text-rose-400 text-xs">' + esc(e.message) + '</p>'; }
+}
+
+function secAccHtml(x) {
+  const T = x.tot, tile = (l, v, sub, c) => '<div class="' + kth(c, l) + ' p-3"><div class="text-[10px] uppercase tracking-wide text-slate-400">' + l + '</div><div class="text-xl font-extrabold ' + (c || 'text-white') + '">' + v + '</div><div class="text-[10px] text-slate-500">' + sub + '</div></div>';
+  const at = v => esc(String(v || '').replace('T', ' ').slice(0, 16)) || '-';
+  const src = (ip, cc) => ip && ip !== '-' ? '<span class="font-mono">' + esc(ip) + '</span> ' + esc(cc !== '-' ? cc : '') : '<span class="text-slate-500">-</span>';
+  const dev = d => /^Otomatis:/.test(d) ? '<b class="text-rose-300">' + esc(d) + '</b>' : esc(d);
+  const th = a => '<thead><tr>' + a.map(h => '<th>' + h + '</th>').join('') + '</tr></thead>';
+  let h = '';
+  if (!x.ctxOk) h += '<div class="rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-200 p-2 mb-2">' + '\uE000IP, negara dan jaringan belum terbaca. Pasang fungsi Cloudflare terbaru (api.php.js) agar kolom sumber terisi. Fitur lain tetap berjalan.\uE001IP, country and network are not available yet. Install the latest Cloudflare function (api.php.js) to fill the source columns. Everything else keeps working.\uE002' + '</div>';
+  h += '<div class="grid grid-cols-2 md:grid-cols-5 gap-2">' +
+    tile('\uE000Login gagal\uE001Failed logins\uE002', T.fail, x.days + ' \uE000hari\uE001days\uE002', T.fail > 20 ? 'text-rose-400' : 'text-white') +
+    tile('\uE000Akun asli kena\uE001Real accounts hit\uE002', T.failKnown, T.failUnclassified ? T.failUnclassified + ' \uE000lama, belum terklasifikasi\uE001older, unclassified\uE002' : '\uE000ID terdaftar\uE001registered IDs\uE002', T.failKnown ? 'text-amber-400' : 'text-emerald-400') +
+    tile('\uE000Tebakan ID asing\uE001Unknown ID guesses\uE002', T.failUnknown, x.unknownTotal + ' \uE000ID berbeda\uE001distinct IDs\uE002', T.failUnknown ? 'text-slate-200' : 'text-emerald-400') +
+    tile('\uE000Login jam 00–05\uE001Logins 00–05h\uE002', T.odd, '\uE000login berhasil\uE001successful\uE002', T.odd ? 'text-amber-400' : 'text-emerald-400') +
+    tile('\uE000Login luar Indonesia\uE001Logins outside Indonesia\uE002', T.foreign, x.ctxOk ? '\uE000berdasarkan IP\uE001by IP\uE002' : '\uE000butuh IP\uE001needs IP\uE002', T.foreign ? 'text-rose-400' : 'text-emerald-400') + '</div>';
+  if (T.geo) h += '<div class="text-[11px] text-amber-300 mt-2"><i class="fa-solid fa-earth-asia"></i> ' + LC(['Diblokir pembatasan negara: ', 0, ' percobaan login.'], ['Blocked by the country limit: ', 0, ' login attempts.'], [T.geo]) + '</div>';
+  h += '<div class="overflow-x-auto mt-3"><table class="tbl text-[10px]">' + th(['User ID', '\uE000Nama\uE001Name\uE002', 'Role', '2FA', 'Login', '\uE000Gagal\uE001Failed\uE002', '\uE000Login terakhir\uE001Last login\uE002', '\uE000Dari\uE001From\uE002', '\uE000Perangkat\uE001Device\uE002', '\uE000Tanda\uE001Flags\uE002']) + '<tbody>' + x.accounts.map(a => {
+    const f = []; if (a.odd) f.push('<span class="text-amber-300">\uE000jam 00–05\uE00100–05h\uE002 ×' + a.odd + '</span>'); if (a.foreign) f.push('<span class="text-rose-300">\uE000luar negeri\uE001abroad\uE002 ' + esc(a.ccs.filter(c => c !== 'ID').join(',')) + '</span>'); if (a.newDev) f.push('<span class="text-amber-300">\uE000perangkat baru\uE001new device\uE002</span>'); if (a.fails >= 3) f.push('<span class="text-rose-300">\uE000gagal ≥3\uE001failed ≥3\uE002</span>');
+    return '<tr><td class="font-mono">' + esc(a.id) + '</td><td>' + esc(a.name) + '</td><td>' + esc(a.role) + '</td><td>' + (a.tfa ? '<i class="fa-solid fa-circle-check text-emerald-400"></i>' : '<span class="text-slate-500">-</span>') + '</td><td class="text-center">' + a.logins + '</td><td class="text-center ' + (a.fails ? 'text-amber-300 font-bold' : '') + '">' + a.fails + '</td><td class="font-mono whitespace-nowrap">' + (a.lastAt ? at(a.lastAt) : '<span class="text-slate-500">' + at(a.lastLogin) + '</span>') + '</td><td>' + src(a.lastIp, a.lastCc) + '</td><td>' + dev(a.lastDev) + '</td><td>' + (f.join(' · ') || '<span class="text-slate-600">-</span>') + '</td></tr>';
+  }).join('') + '</tbody></table></div>';
+  h += '<div class="text-[11px] font-bold text-slate-300 mt-3 mb-1">' + '\uE000ID yang dicoba tetapi TIDAK terdaftar (tebakan dari luar)\uE001IDs tried that are NOT registered (outside guessing)\uE002' + '</div><div class="overflow-x-auto"><table class="tbl text-[10px]">' + th(['ID', '\uE000Percobaan\uE001Attempts\uE002', '\uE000IP berbeda\uE001Distinct IPs\uE002', '\uE000Negara\uE001Countries\uE002', '\uE000Terakhir\uE001Last\uE002']) + '<tbody>' +
+    (x.unknown.length ? x.unknown.map(u => '<tr><td class="font-mono">' + esc(u.id) + '</td><td class="text-center">' + u.n + '</td><td class="text-center">' + (u.ips || '-') + '</td><td>' + esc(u.ccs.join(', ') || '-') + '</td><td class="font-mono whitespace-nowrap">' + at(u.last) + '</td></tr>').join('') : '<tr><td colspan="5" class="text-slate-500">\uE000Tidak ada.\uE001None.\uE002</td></tr>') + '</tbody></table></div>';
+  h += '<div class="text-[11px] font-bold text-slate-300 mt-3 mb-1">' + '\uE000Sumber percobaan login gagal (IP)\uE001Sources of failed login attempts (IP)\uE002' + '</div><div class="overflow-x-auto"><table class="tbl text-[10px]">' + th(['IP', '\uE000Jaringan\uE001Network\uE002', '\uE000Perangkat\uE001Device\uE002', '\uE000Gagal\uE001Failed\uE002', '\uE000ID dicoba\uE001IDs tried\uE002', '\uE000Kena akun asli\uE001Hit real accounts\uE002', '\uE000Terakhir\uE001Last\uE002']) + '<tbody>' +
+    (x.sources.length ? x.sources.map(q => '<tr><td>' + src(q.ip, q.cc) + '</td><td>' + esc(q.asn) + '</td><td>' + dev(q.dev) + '</td><td class="text-center font-bold">' + q.n + '</td><td class="text-center">' + q.ids + '</td><td class="text-center ' + (q.hit ? 'text-amber-300 font-bold' : '') + '">' + q.hit + '</td><td class="font-mono whitespace-nowrap">' + at(q.last) + '</td></tr>').join('') : '<tr><td colspan="7" class="text-slate-500">' + (x.ctxOk ? '\uE000Tidak ada.\uE001None.\uE002' : '\uE000Belum ada data IP.\uE001No IP data yet.\uE002') + '</td></tr>') + '</tbody></table></div>';
+  return h;
+}
+async function secAccLoad(days) {
+  const box = $('secAcc'); if (!box) return;
+  box.innerHTML = '\uE000Memuat…\uE001Loading…\uE002';
+  try { const x = await call('apiSecurityAccounts', days === 30 ? 30 : 7); box.innerHTML = secAccHtml(x); }
   catch (e) { box.innerHTML = '<p class="text-rose-400 text-xs">' + esc(e.message) + '</p>'; }
 }
 
@@ -9981,6 +10044,17 @@ const ACTIONS = {
     const on = !(S.sec && S.sec.enforced);
     if (!(await confirmBox(on ? '\uE000Wajibkan 2FA untuk semua Super Admin & Manager? Akun yang belum memasang akan diminta memasang saat login berikutnya.\uE001Require 2FA for all Super Admins & Managers?\uE002' : '\uE000Matikan kewajiban 2FA?\uE001Turn off mandatory 2FA?\uE002'))) return;
     await call('apiTfaEnforce', on); toast(on ? '\uE000Kewajiban 2FA aktif.\uE0012FA mandatory ON.\uE002' : '\uE000Kewajiban 2FA dimatikan.\uE0012FA mandatory OFF.\uE002', 'success'); secLoad();
+  },
+  'sec-acc': el => secAccLoad(Number(el.dataset.days) || 7),
+  'sec-geo': () => {
+    const g = (S.sec && S.sec.geo) || { countries: [], allow: [], wa: '', cc: '' };
+    openForm({ title: '\uE000Login: batas negara & WhatsApp bantuan\uE001Login: country limit & help WhatsApp\uE002', submitLabel: '\uE000Simpan\uE001Save\uE002', values: { countries: g.countries.join(','), allow: g.allow.join(','), wa: g.wa ? 'https://wa.me/' + g.wa : '' },
+      fields: [
+        { type: 'html', html: '<p class="sm:col-span-2 text-xs text-slate-300">' + LC(['Negara Anda terdeteksi saat ini: ', 0, '. Kosongkan kolom negara untuk MEMATIKAN pembatasan. Pembatasan hanya berlaku untuk login staf, bukan halaman booking tamu atau pembayaran.'], ['Your country is currently detected as: ', 0, '. Leave the country box empty to turn the limit OFF. The limit only applies to staff login, not to the guest booking page or payments.'], [g.cc || '-']) + '</p>' },
+        { name: 'countries', label: '\uE000Negara yang boleh login (kode 2 huruf, pisahkan koma)\uE001Countries allowed to log in (2-letter codes, comma-separated)\uE002', full: 1, placeholder: 'ID' },
+        { name: 'allow', label: '\uE000ID pengecualian (boleh login dari negara mana saja)\uE001Exempt IDs (may log in from any country)\uE002', full: 1, placeholder: 'ananta, gm' },
+        { name: 'wa', label: '\uE000Link atau nomor WhatsApp bantuan login\uE001Login-help WhatsApp link or number\uE002', full: 1, placeholder: 'https://wa.me/62812xxxxxxx' }],
+      onSubmit: async v => { const r = await call('apiSecurityLoginSave', { countries: v.countries, allow: v.allow, wa: v.wa }); S.sec = Object.assign(S.sec || {}, { geo: r }); toast(r.countries.length ? '\uE000Pembatasan negara login aktif.\uE001Login country limit ON.\uE002' : '\uE000Pembatasan negara login mati. Pengaturan tersimpan.\uE001Login country limit OFF. Settings saved.\uE002', 'success'); secLoad(); } });
   },
   'cap-refresh': () => { capLoad(); setTimeout(() => { const i = $('loginCap'); if (i && CAP.on) i.focus(); }, 120); },
   'cap-toggle': async () => {
@@ -12092,7 +12166,7 @@ async function sopPrintId(id) { const r = await call('apiSopGet', id); sopPrint(
 
 /* ---------- izin per tombol: tombol disembunyikan (Tidak ada) atau dikunci (View) sesuai matriks izin akun ---------- */
 const ACT_FEAT = {
-  'tfa-reset': 'settings.user', 'tfa-enforce': 'settings.security', 'cap-toggle': 'settings.security',
+  'tfa-reset': 'settings.user', 'tfa-enforce': 'settings.security', 'cap-toggle': 'settings.security', 'sec-acc': 'settings.security', 'sec-geo': 'settings.security',
   'rck-tpl': 'hrdForms.rck', 'rck-sum': 'hrdForms.rck',
   'ev-new': 'events.new', 'ev-walk': 'events.host', 'ev-edit': 'events.new', 'ev-del': 'events.new', 'ev-wa': 'events.wa', 'ev-ap-ok': 'events.approve', 'ev-ap-no': 'events.approve',
   'fb-new': 'feedback.new', 'fb-edit': 'feedback.new', 'fb-del': 'feedback.new',
@@ -21609,6 +21683,7 @@ function bmToggle() {
  const root = $('formFields'), q = n => root && root.querySelector('[data-f="' + n + '"]'), t = q('gType'); if (!t) return;
  const ih = t.value === 'IH', show = (n, on) => { const el = q(n); if (el) el.parentElement.classList.toggle('hidden', !on); };
  show('room', ih); show('hotel', !ih);
+ const rmq = q('room'); if (rmq) rmq.required = ih;   // kolom tersembunyi tidak boleh tetap "wajib": browser menolak kirim tanpa pesan apa pun
  const ab = $('bmApplyBox'); if (ab) ab.classList.toggle('hidden', !ih);
  const bx = $('bmIhBox'); if (bx && !ih) { bx.classList.add('hidden'); bx.innerHTML = ''; }
 }
@@ -21686,7 +21761,7 @@ function bmOpen() {
  if (!(await pr)) throw new Error(hl('\uE000Dibatalkan.\uE001Cancelled.\uE002'));
  res = await go(true);
  }
- if (!res || !res.ok) return;
+ if (!res || !res.ok) throw new Error(hl('\uE000Booking belum tersimpan. Coba lagi.\uE001The booking was not saved. Please try again.\uE002'));
  await bmSaved(res, base);
  } });
  FORM.bm = { date: date, room: '', res: null };
@@ -22332,7 +22407,7 @@ Object.assign(ACT_FEAT, { 'xp-reopen': 'events.host', 'xp-refunded': 'events.hos
 
 /* ---------- Pengaturan > Harga & Promo (izin settings.pricing) ---------- */
 const XPS = { cfg: null, meta: null, canEdit: false, today: '' };
-const XPS_NAMES = { candle: 'Candle Light Dinner by the Sea', romantic: 'Romantic Dinner by the Sea', dream: 'Dream Dinner by the Sea', cooking: 'Cooking Class', nye: "New Year's Eve Archipelago", journey: 'Santai Journey' };
+const XPS_NAMES = { candle: 'Candle Light Dinner by the Sea', romantic: 'Romantic Dinner by the Sea', dream: 'Dream Dinner by the Sea', cooking: 'Cooking Class', nye: "New Year's Eve Archipelago", journey: 'Santai Journey', rmdnye: "New Year's Eve Romantic Dinner by the Sea", cdlnye: "New Year's Eve Candle Light Dinner by the Sea" };
 function xpsCalc(c, k) {
   const p = c.packs[k], M = XPS.meta[k], tax = Number(c.tax) || 0, today = XPS.today || '';
   const live = !!(p.on && p.pct > 0 && p.until && today <= p.until), unit = live ? Math.round(p.normal * (1 - p.pct / 100) / 1000) * 1000 : p.normal;
@@ -22341,7 +22416,7 @@ function xpsCalc(c, k) {
 }
 function xpsRead() {
   const c = JSON.parse(JSON.stringify(XPS.cfg)), n = id => { const e = $(id); return e ? Number(e.value) : 0; }, t = id => { const e = $(id); return e ? String(e.value) : ''; }, b = id => { const e = $(id); return !!(e && e.checked); };
-  c.on = b('xps_on'); c.tax = n('xps_tax'); c.holdMin = n('xps_holdMin'); c.slots = n('xps_slots'); c.maxGuests = n('xps_maxGuests'); c.leadH = n('xps_leadH'); c.advDays = n('xps_advDays'); c.wine = n('xps_wine');
+  c.on = b('xps_on'); c.tax = n('xps_tax'); c.holdMin = n('xps_holdMin'); c.slots = n('xps_slots'); c.maxGuests = n('xps_maxGuests'); c.leadH = n('xps_leadH'); c.advDays = n('xps_advDays'); c.wine = n('xps_wine'); if ($('xps_nyeCap')) c.nyeCap = n('xps_nyeCap');
   Object.keys(c.packs).forEach(k => { const p = c.packs[k], f = s => 'xps_' + k + '_' + s; p.act = b(f('act')); p.normal = n(f('normal')); p.on = b(f('on')); p.pct = n(f('pct')); p.until = t(f('until')); p.times = t(f('times')); if ($(f('cap'))) p.cap = n(f('cap')); if ($(f('date'))) p.date = t(f('date')); });
   return c;
 }
@@ -22363,7 +22438,8 @@ function xpsRender() {
     num('xps_tax', c.tax, hl('Pajak & service (%)Tax & service (%)'), { max: 40 }) + num('xps_holdMin', c.holdMin, hl('Tahan slot (menit)Hold slot (min)'), { min: 15, max: 1440, step: 15 }) +
     num('xps_slots', c.slots, hl('Slot dinner per malam (gabungan)Dinner slots per night (shared)'), { min: 1, max: 10 }) + num('xps_maxGuests', c.maxGuests, hl('Maks tamu per bookingMax guests per booking'), { min: 2, max: 40 }) +
     num('xps_leadH', c.leadH, hl('Booking paling lambat (jam sebelum acara)Latest booking (hours before)'), { max: 720 }) + num('xps_advDays', c.advDays, hl('Dibuka berapa hari ke depanBooking window (days ahead)'), { min: 1, max: 730 }) +
-    num('xps_wine', c.wine, hl('Wine pairing ++ per tamu (IDR)Wine pairing ++ per guest (IDR)'), { max: 50000000, step: 1000 }) + '</div>';
+    num('xps_wine', c.wine, hl('Wine pairing ++ per tamu (IDR)Wine pairing ++ per guest (IDR)'), { max: 50000000, step: 1000 }) +
+    num('xps_nyeCap', c.nyeCap == null ? 6 : c.nyeCap, hl('Kuota gabungan Romantic NYE + Candle Light NYE (pasang; 0 = ikut slot malam itu)Shared quota for Romantic NYE + Candle Light NYE (couples; 0 = follow the night slots)'), { max: 50 }) + '</div>';
   Object.keys(c.packs).forEach(k => {
     const p = c.packs[k], M = XPS.meta[k], f = s => 'xps_' + k + '_' + s;
     h += '<div class="xp-pk"><div class="flex flex-wrap items-center justify-between gap-2 mb-2"><b class="text-amber-300">' + esc(XPS_NAMES[k] || k) + '</b>' + chk(f('act'), p.act, hl('DijualOn sale')) + '</div>' +
@@ -22373,7 +22449,7 @@ function xpsRender() {
       '<div class="flex items-end pb-2">' + chk(f('on'), p.on, hl('Early bird aktifEarly bird on')) + '</div>' +
       '<div><label class="lbl" for="' + f('times') + '">' + hl('Jam mulai (pisahkan koma)Start times (comma separated)') + '</label><input id="' + f('times') + '" class="inp" value="' + esc(p.times) + '"' + dis + '></div>' +
       (k === 'cooking' || k === 'nye' || k === 'journey' ? num(f('cap'), p.cap, k === 'journey' ? hl('Kuota pasangan per hari (0 = tanpa batas)Couples per day (0 = no limit)') : hl('Kuota tamu per sesi (0 = tanpa batas)Guests per session (0 = no limit)'), { max: 2000 }) : '') +
-      (k === 'nye' ? '<div><label class="lbl" for="' + f('date') + '">' + hl('Tanggal acaraEvent date') + '</label><input id="' + f('date') + '" class="inp" type="date" value="' + esc(p.date) + '"' + dis + '></div>' : '') + '</div>' +
+      (M.dated ? '<div><label class="lbl" for="' + f('date') + '">' + hl('Tanggal acaraEvent date') + '</label><input id="' + f('date') + '" class="inp" type="date" value="' + esc(p.date) + '"' + dis + '></div>' : '') + '</div>' +
       '<p class="text-[11px] text-slate-400 mt-2" id="' + f('pv') + '"></p></div>';
   });
   h += '<p class="text-[11px] text-slate-400 mt-2">' + hl('Diskon early bird dihitung dari TANGGAL PEMESANAN tamu (bukan tanggal acara): setelah tanggal "berlaku sampai", harga otomatis kembali normal. Harga terdiskon dibulatkan ke ribuan terdekat. Tamu hanya melihat harga setelah pajak & service. Cooking Class: aktifkan "Dijual" bila isi & jamnya sudah final.The early-bird discount follows the guest\'s BOOKING DATE (not the event date): after the "valid until" date the price returns to normal by itself. The discounted price is rounded to the nearest thousand. Guests see the price after tax & service. Cooking Class: switch "On sale" on once its content and times are final.') + '</p>';
