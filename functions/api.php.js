@@ -4,6 +4,7 @@
  *   PROXY_KEY = kunci dari setupHosting() di Apps Script (Logs)   [jenis: Secret]
  *   GAS_URL   = alamat Web app Apps Script (berakhiran /exec)
  * Kunci TIDAK pernah dikirim ke browser. Hanya fungsi berawalan "api" yang diteruskan.
+ * v2 (25 Des 2026): ikut meneruskan IP, negara, jaringan dan perangkat (field x) untuk Log Keamanan di aplikasi.
  */
 const MAX_BODY = 20000000;     // 20 MB (Cloudflare mengizinkan jauh lebih besar; Apps Script sendiri membatasi ~50 MB)
 const GAS_TIMEOUT_MS = 120000; // Apps Script dibatasi 6 menit; 2 menit cukup untuk laporan besar
@@ -40,13 +41,23 @@ export async function onRequest(context) {
   if (!/^api[A-Za-z0-9]+$/.test(fn)) return json({ ok: 0, e: 'FORBIDDEN_FN' }, 403);
   const a = Array.isArray(body.a) ? body.a : [];
 
+  // Konteks permintaan untuk log keamanan (Cloudflare mengisi header ini sendiri, tidak bisa dipalsukan browser).
+  // Hanya dipakai Apps Script untuk mencatat login / login gagal; tidak pernah dikirim balik ke browser.
+  const cf = req.cf || {};
+  const x = {
+    ip: String(req.headers.get('cf-connecting-ip') || '').slice(0, 45),
+    cc: String(cf.country || req.headers.get('cf-ipcountry') || '').slice(0, 2),
+    asn: String(cf.asOrganization || '').slice(0, 50),
+    ua: String(req.headers.get('user-agent') || '').slice(0, 220),
+  };
+
   const ctl = new AbortController();
   const tm = setTimeout(() => ctl.abort(), GAS_TIMEOUT_MS);
   try {
     const res = await fetch(GAS, {
       method: 'POST',
       headers: { 'content-type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ k: KEY, fn, a }),
+      body: JSON.stringify({ k: KEY, fn, a, x }),
       redirect: 'follow',          // Apps Script membalas 302 ke script.googleusercontent.com
       signal: ctl.signal,
     });
