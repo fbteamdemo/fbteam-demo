@@ -2932,7 +2932,7 @@ async function logout() { try { if (S.token) await api('apiLogout', S.token); } 
 }
 
 /** Interval auto-refresh (5/10/15 menit) dari server; tampil di footer sidebar dan dipakai penyegaran modul terbuka. */
-const APP_BUILD = '25Dec-2330', APP_BUILD_NO = 202612252330;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
+const APP_BUILD = '26Dec-0030', APP_BUILD_NO = 202612260030;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
 (function () { const v = document.getElementById('loginVer'); if (v) v.textContent = APP_BUILD; const c = document.getElementById('loginCopy'); if (c) { const y = new Date().getFullYear(); c.textContent = '2026' + (y > 2026 ? '\u2013' + y : '') + ' I Putu Ananta Putra Negara'; } })();   // layar login: versi + hak cipta
 /* Deteksi versi baru: lihat checkNewBuild() */   // penanda versi: dipakai untuk memastikan file terbaru sudah aktif (tampil di header, di samping nama resort)
 (function () {   // Login: ukur bagian layar yang BENAR-BENAR terlihat. Di Google Sites iframe aplikasi bisa lebih tinggi dari layar HP sehingga bagian bawah kartu (kotak akun Training) tersembunyi; IntersectionObserver (lintas-origin) memberi area yang terlihat, lalu kartu dipadatkan agar muat di sana. Di APK / jendela penuh hasilnya 0 sehingga tampilan tidak berubah. Murni pengukuran, tanpa touch handler.
@@ -22404,7 +22404,7 @@ ACTIONS['ob-wa'] = el => { const b = OB.list.find(x => x.code === el.dataset.cod
 function obRowHtml(b) {
   const pend = b.st === 'PENDING', act = b.st === 'PENDING' || b.st === 'CONFIRMED', d = String(b.date), mine = d === HD.today;
   return '<div class="ob-row ob-' + b.st.toLowerCase() + '"><div class="ob-main"><div class="ob-t"><b>' + esc(d.slice(5)) + '</b> ' + esc(b.time) + (mine ? ' <span class="ob-tag">' + hl('HARI INITODAY') + '</span>' : '') + '</div>' +
-    '<div class="ob-g"><b>' + esc(b.name) + '</b> · ' + b.pax + ' pax' + (b.xp ? ' · ' + esc(b.xp.name) + ' · ' + xpIdr(b.xp.total) + ' · ' + xpPayLbl(b.xp.pay) : '') + (b.occ ? ' · ' + esc(obOccLbl(b.occ)) : '') + '</div>' +
+    '<div class="ob-g"><b>' + esc(b.name) + '</b> · ' + b.pax + ' pax' + (b.xp && b.xp.xa ? ' (+' + b.xp.xa + ' ' + hl('\uE000dewasa tambahan\uE001additional adult\uE002') + ')' : '') + (Number(b.kids) ? ' · ' + hl('\uE000Anak\uE001Children\uE002') + ' ' + b.kids + (b.kidAges ? ' (' + esc(String(b.kidAges).split(',').map(x => x === '0' ? '<1' : x).join(', ')) + ' ' + hl('\uE000th\uE001yrs\uE002') + ')' : '') : '') + (b.xp ? ' · ' + esc(b.xp.name) + ' · ' + xpIdr(b.xp.total) + ' · ' + xpPayLbl(b.xp.pay) : '') + (b.occ ? ' · ' + esc(obOccLbl(b.occ)) : '') + '</div>' +
     '<div class="ob-s">' + esc(b.phone) + (b.nat ? ' · ' + esc(b.nat) : '') + (b.stay === 'IH' ? ' · ' + hl('KamarRoom') + ' ' + esc(b.room) : b.hotel ? ' · ' + esc(b.hotel) : '') + (b.src === 'STAFF' ? ' · ' + hl('\uE000Booking staf\uE001Staff booking\uE002') + (b.bookBy ? ' (' + esc(b.bookBy) + ')' : '') : '') + (b.allergy ? ' · ⚠ ' + esc(b.allergy) : '') + (b.note ? ' · ' + esc(b.note) : '') + '</div></div>' +
     '<div class="ob-act">' + (b.mail ? '<span class="ob-ml ' + (b.mail === 'OK' ? 'ok' : 'bad') + '">✉ ' + (b.mail === 'OK' ? hl('Email terkirimEmail sent') : hl('Email gagalEmail failed')) + '</span>' : '') + (obWaNum(b.phone) ? '<button type="button" class="btn btn-sm ob-wa" data-act="ob-wa" data-code="' + esc(b.code) + '">WA</button>' : '') + '<span class="ob-st">' + obStLbl(b.st) + '</span>' + xpRowBtns(b) + (act && OB.canDec ? (pend && !b.xp ? '<button type="button" class="btn btn-emerald btn-sm" data-act="ob-ok" data-code="' + esc(b.code) + '">✓</button>' : '') + '<button type="button" class="btn btn-rose btn-sm" data-act="ob-no" data-code="' + esc(b.code) + '">' + (pend ? '✕' : hl('BatalkanCancel')) + '</button>' : '') + '</div></div>';
 }
@@ -22568,7 +22568,7 @@ function xpsCalc(c, k) {
 }
 function xpsRead() {
   const c = JSON.parse(JSON.stringify(XPS.cfg)), n = id => { const e = $(id); return e ? Number(e.value) : 0; }, t = id => { const e = $(id); return e ? String(e.value) : ''; }, b = id => { const e = $(id); return !!(e && e.checked); };
-  c.on = b('xps_on'); c.tax = n('xps_tax'); c.holdMin = n('xps_holdMin'); c.slots = n('xps_slots'); c.maxGuests = n('xps_maxGuests'); c.leadH = n('xps_leadH'); c.advDays = n('xps_advDays'); c.wine = n('xps_wine'); if ($('xps_nyeCap')) c.nyeCap = n('xps_nyeCap');
+  c.on = b('xps_on'); c.tax = n('xps_tax'); c.holdMin = n('xps_holdMin'); c.slots = n('xps_slots'); c.maxGuests = n('xps_maxGuests'); c.leadH = n('xps_leadH'); c.advDays = n('xps_advDays'); c.wine = n('xps_wine'); if ($('xps_nyeCap')) c.nyeCap = n('xps_nyeCap'); if ($('xps_kidPct')) { c.kidPct = n('xps_kidPct'); c.kidFree = n('xps_kidFree'); }
   Object.keys(c.packs).forEach(k => { const p = c.packs[k], f = s => 'xps_' + k + '_' + s; p.act = b(f('act')); p.normal = n(f('normal')); p.on = b(f('on')); p.pct = n(f('pct')); p.until = t(f('until')); p.times = t(f('times')); if ($(f('cap'))) p.cap = n(f('cap')); if ($(f('date'))) p.date = t(f('date')); });
   return c;
 }
@@ -22591,7 +22591,8 @@ function xpsRender() {
     num('xps_slots', c.slots, hl('Slot dinner per malam (gabungan)Dinner slots per night (shared)'), { min: 1, max: 10 }) + num('xps_maxGuests', c.maxGuests, hl('Maks tamu per bookingMax guests per booking'), { min: 2, max: 40 }) +
     num('xps_leadH', c.leadH, hl('Booking paling lambat (jam sebelum acara)Latest booking (hours before)'), { max: 720 }) + num('xps_advDays', c.advDays, hl('Dibuka berapa hari ke depanBooking window (days ahead)'), { min: 1, max: 730 }) +
     num('xps_wine', c.wine, hl('Wine pairing ++ per tamu (IDR)Wine pairing ++ per guest (IDR)'), { max: 50000000, step: 1000 }) +
-    num('xps_nyeCap', c.nyeCap == null ? 6 : c.nyeCap, hl('Kuota gabungan Romantic NYE + Candle Light NYE (pasang; 0 = ikut slot malam itu)Shared quota for Romantic NYE + Candle Light NYE (couples; 0 = follow the night slots)'), { max: 50 }) + '</div>';
+    num('xps_nyeCap', c.nyeCap == null ? 6 : c.nyeCap, hl('Kuota gabungan Romantic NYE + Candle Light NYE (pasang; 0 = ikut slot malam itu)Shared quota for Romantic NYE + Candle Light NYE (couples; 0 = follow the night slots)'), { max: 50 }) +
+    num('xps_kidPct', c.kidPct == null ? 50 : c.kidPct, hl('\uE000Harga anak (% dari harga 1 dewasa; dewasa tambahan = 1 dewasa)\uE001Child price (% of one adult; additional adult = one adult)\uE002'), { max: 100, step: 5 }) + num('xps_kidFree', c.kidFree == null ? 3 : c.kidFree, hl('\uE000Anak gratis sampai umur (th; di atasnya bayar sampai 11)\uE001Children free up to age (yrs; older pay up to 11)\uE002'), { max: 11 }) + '</div>';
   Object.keys(c.packs).forEach(k => {
     const p = c.packs[k], M = XPS.meta[k], f = s => 'xps_' + k + '_' + s;
     h += '<div class="xp-pk"><div class="flex flex-wrap items-center justify-between gap-2 mb-2"><b class="text-amber-300">' + esc(XPS_NAMES[k] || k) + '</b>' + chk(f('act'), p.act, hl('DijualOn sale')) + '</div>' +

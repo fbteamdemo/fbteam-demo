@@ -783,6 +783,9 @@ var XT = {
   xFewerG: 'Only {l} seat(s) left on this date. Please reduce the number of guests or choose another date.', xWaDay: 'WhatsApp', xWaTitle: 'New Year\'s Eve is a special night', xWaText: 'For {d}, please message us on WhatsApp and our team will arrange your table personally.', xWaBtn: 'Chat on WhatsApp', xWaMsg: 'Hello, I would like to book {p} on {d}.', xClassAt: 'Class starts at {t}', xSeats: 'Seats left: {l} of {c}',
   xSlotNote: 'Only {c} dinner slots each evening, shared by the Candle Light, Romantic and Dream dinners.', xSlotNoteN: 'Only {c} tables on New Year\'s Eve, shared by the two New Year\'s Eve dinners (Romantic and Candle Light).', xVenue: 'Venue', xFewer: 'Only {l} slot(s) left on this date. Please reduce the number of couples or choose another date.',
   xSold: 'Sold out', xSoldMsg: 'This date is fully booked.', xOne: '1 left', xClosed: 'Closed', xPickDate: 'Choose a date', xLoadErr: 'We could not load dates. Please try again.',
+  xXaL: 'Additional adults', xXaFine: '{p} per adult (half of the couple price), incl. tax & service', xKL: 'Children (age 0–11, included in guests)',
+  xKFine: 'Free: {f} · ages {a}–11 pay {p} each ({pct}% of an adult), incl. tax & service', xKFine0: 'Children age 0–11 join free.', xFA: 'ages 0–{f}', xFU: 'under 1 year',
+  xSumXa: 'Additional adult', xSumKid: 'Children ({a}–11 yrs)', xSumKidFree: 'Children ({a})', xFree: 'Free', xXa1: '+{n} additional adult', xXaN: '+{n} additional adults',
   xSum: 'Your total', xSumExp: 'Experience', xSumWine: 'Wine pairing', xSumEb: 'Early bird saving', xSumTax: 'Tax & service {t}%', xSumTotal: 'Total to pay',
   xPay: 'Pay in full to confirm. Our team sends your secure payment link on WhatsApp. Free cancellation up to 24 hours before; within 24 hours the payment is non-refundable.', xAgree: 'I understand my booking is confirmed once payment is received, and that free cancellation is available up to 24 hours before my experience (non-refundable within 24 hours).',
   eAgree: 'Please tick the box to continue.', xReq: 'Hold my date', xT2: 'A little about you', xL2: 'So we can send your payment link.', xT3: 'Review and request', xL3: 'Check the details. Nothing is charged yet.',
@@ -801,6 +804,9 @@ var XT = {
   xFewerG: 'Hanya tersisa {l} kursi pada tanggal ini. Kurangi jumlah tamu atau pilih tanggal lain.', xWaDay: 'WhatsApp', xWaTitle: 'Malam Tahun Baru adalah malam istimewa', xWaText: 'Untuk tanggal {d}, silakan hubungi kami lewat WhatsApp dan tim kami akan mengatur meja Anda secara pribadi.', xWaBtn: 'Chat WhatsApp', xWaMsg: 'Halo, saya ingin memesan {p} pada {d}.', xClassAt: 'Kelas dimulai pukul {t}', xSeats: 'Kursi tersisa: {l} dari {c}',
   xSlotNote: 'Hanya {c} slot dinner setiap malam, dibagi untuk Candle Light, Romantic dan Dream Dinner.', xSlotNoteN: 'Hanya {c} meja pada malam Tahun Baru, dibagi untuk dua dinner Tahun Baru (Romantic dan Candle Light).', xVenue: 'Lokasi', xFewer: 'Hanya tersisa {l} slot pada tanggal ini. Kurangi jumlah pasangan atau pilih tanggal lain.',
   xSold: 'Habis', xSoldMsg: 'Tanggal ini sudah penuh.', xOne: 'Sisa 1', xClosed: 'Tutup', xPickDate: 'Pilih tanggal', xLoadErr: 'Tanggal tidak dapat dimuat. Coba lagi.',
+  xXaL: 'Dewasa tambahan', xXaFine: '{p} per dewasa (setengah harga pasangan), termasuk pajak & service', xKL: 'Anak-anak (umur 0–11 th, termasuk dalam jumlah tamu)',
+  xKFine: 'Gratis: {f} · umur {a}–11 th bayar {p} per anak ({pct}% dari harga dewasa), termasuk pajak & service', xKFine0: 'Anak umur 0–11 th gratis.', xFA: 'umur 0–{f} th', xFU: 'di bawah 1 th',
+  xSumXa: 'Dewasa tambahan', xSumKid: 'Anak ({a}–11 th)', xSumKidFree: 'Anak ({a})', xFree: 'Gratis', xXa1: '+{n} dewasa tambahan', xXaN: '+{n} dewasa tambahan',
   xSum: 'Total Anda', xSumExp: 'Pengalaman', xSumWine: 'Wine pairing', xSumEb: 'Hemat early bird', xSumTax: 'Pajak & service {t}%', xSumTotal: 'Total yang dibayar',
   xPay: 'Bayar penuh untuk konfirmasi. Tim kami mengirim tautan pembayaran yang aman lewat WhatsApp. Batal gratis sampai 24 jam sebelumnya; kurang dari 24 jam pembayaran tidak dapat dikembalikan.', xAgree: 'Saya memahami booking terkonfirmasi setelah pembayaran diterima, dan batal gratis berlaku sampai 24 jam sebelum acara (kurang dari 24 jam tidak ada pengembalian dana).',
   eAgree: 'Centang kotak untuk melanjutkan.', xReq: 'Tahan tanggal saya', xT2: 'Sedikit tentang Anda', xL2: 'Supaya kami dapat mengirim tautan pembayaran.', xT3: 'Periksa dan ajukan', xL3: 'Cek datanya. Belum ada yang ditagih.',
@@ -984,15 +990,70 @@ function renderHome(p) {
 /* ----- alur satu pengalaman ----- */
 function startX(k) {
   var pk = packOf(k); if (!pk) return;
-  S.f.stay = 'OS'; S.f.local = false; S.x = { pk: k, qty: 1, wine: false, date: pk.date || '', time: '', step: 1, days: [], daysKey: '', loading: false, err: false, agree: false, rain: false, menu: '' };
+  S.f.stay = 'OS'; S.f.local = false; S.x = { pk: k, qty: 1, xa: 0, kids: 0, kidAges: [], kidMenu: false, wine: false, date: pk.date || '', time: '', step: 1, days: [], daysKey: '', loading: false, err: false, agree: false, rain: false, menu: '' };
   go('xp'); loadXDays();
 }
-function xGuests() { var pk = packOf(S.x.pk); return pk.couple ? S.x.qty * 2 : S.x.qty; }
+function xGuests() { var pk = packOf(S.x.pk); return (pk.couple ? S.x.qty * 2 : S.x.qty) + (pk.couple ? S.x.xa : 0) + S.x.kids; }
+function xKP() { var c = xp() || {}; return c.kidPct == null ? 50 : c.kidPct; }
+function xKF() { var c = xp() || {}; return c.kidFree == null ? 3 : c.kidFree; }
+/* Harga 1 dewasa = setengah harga pasangan (paket pasangan) atau harga per tamu. Dewasa tambahan = 1 dewasa; anak umur > kidFree s/d 11 = kidPct% dari 1 dewasa; anak umur <= kidFree gratis. Server menghitung ulang dengan rumus yang sama. */
 function xCalc() {
-  var x = S.x, pk = packOf(x.pk), c = xp(), g = xGuests(), wn = pk.dinner && !pk.journey && x.wine ? g : 0, base = pk.unit * x.qty, wine = c.wine * wn, net = base + wine, tax = Math.round(net * c.tax / 100);
-  return { guests: g, wn: wn, base: base, wine: wine, net: net, tax: tax, total: net + tax, save: pk.eb ? Math.round((pk.normal - pk.unit) * x.qty * (1 + c.tax / 100)) : 0 };
+  var x = S.x, pk = packOf(x.pk), c = xp(), kp = xKP(), kf = xKF(), xa = pk.couple ? (x.xa || 0) : 0;
+  var ages = x.kidAges.slice(0, x.kids).filter(function (a) { return a !== '' && a != null; }).map(Number);
+  var adults = (pk.couple ? x.qty * 2 : x.qty) + xa, g = adults + x.kids, wn = pk.dinner && !pk.journey && x.wine ? adults : 0;
+  var a1 = pk.couple ? pk.unit / 2 : pk.unit, kidEach = Math.round(a1 * kp / 100), kidPay = ages.filter(function (a) { return a > kf; }).length;
+  var base = pk.unit * x.qty, xaAmt = Math.round(a1 * xa), kidAmt = kidEach * kidPay, wine = c.wine * wn, net = base + xaAmt + kidAmt + wine, tax = Math.round(net * c.tax / 100);
+  var nA1 = pk.couple ? pk.normal / 2 : pk.normal, nNet = pk.normal * x.qty + Math.round(nA1 * xa) + Math.round(nA1 * kp / 100) * kidPay;
+  return { guests: g, adults: adults, wn: wn, base: base, xa: xa, xaAmt: xaAmt, kidPay: kidPay, kidFreeN: ages.length - kidPay, kidEach: kidEach, kidAmt: kidAmt, wine: wine, net: net, tax: tax, total: net + tax, save: pk.eb ? Math.round((nNet - (base + xaAmt + kidAmt)) * (1 + c.tax / 100)) : 0 };
 }
-function xMaxQty() { var pk = packOf(S.x.pk), m = xp().maxGuests; if (!pk.couple && pk.cap > 0 && !pk.date) m = Math.min(m, pk.cap); var q = pk.couple ? Math.max(1, Math.floor(m / 2)) : m; if (pk.journey && pk.cap > 0) q = Math.min(q, pk.cap); return q; }
+function xMaxQty() { var pk = packOf(S.x.pk), m = xp().maxGuests - (pk.couple ? S.x.xa : 0) - S.x.kids; if (!pk.couple && pk.cap > 0 && !pk.date) m = Math.min(m, pk.cap); var q = pk.couple ? Math.max(1, Math.floor(m / 2)) : m; if (pk.journey && pk.cap > 0) q = Math.min(q, pk.cap); return Math.max(1, q); }
+function xKidsMax() { var x = S.x, pk = packOf(x.pk); return Math.max(0, xp().maxGuests - (pk.couple ? x.qty * 2 + x.xa : x.qty)); }
+function xXaMax() { var x = S.x; return Math.max(0, xp().maxGuests - x.qty * 2 - x.kids); }
+function xClamp() {
+  var x = S.x, pk = packOf(x.pk); if (!pk.couple) x.xa = 0; var km = xKidsMax(); if (x.kids > km) x.kids = km;
+  if (pk.couple) { var am = xXaMax(); if (x.xa > am) x.xa = am; }
+  x.kidAges = x.kidAges.slice(0, x.kids); while (x.kidAges.length < x.kids) x.kidAges.push(''); if (!x.kids) x.kidMenu = false;
+}
+function xKidsOk() { var x = S.x; for (var i = 0; i < x.kids; i++) if (x.kidAges[i] === '' || x.kidAges[i] == null) return false; return true; }
+function xFreeTxt(f) { return f === 0 ? t('xFU') : t('xFA', { f: f }); }
+function xGuestsTxt(q) { var x = S.x, ps = []; if (q.xa) ps.push(t(q.xa === 1 ? 'xXa1' : 'xXaN', { n: q.xa })); if (x.kids) ps.push(t('rKids') + ' ' + kidsText(x.kids, x.kidAges.slice(0, x.kids), x.kidMenu)); return ps.length ? ' (' + ps.join(' · ') + ')' : ''; }
+function xTicketTxt(b, x) { var ps = []; if (x.xa) ps.push(t(x.xa === 1 ? 'xXa1' : 'xXaN', { n: x.xa })); if (b.kids) ps.push(t('rKids') + ' ' + kidsText(b.kids, String(b.kidAges || '').split(',').filter(Boolean), b.kidMenu === 'Y')); return ps.length ? ' (' + ps.join(' · ') + ')' : ''; }
+function syncXMax() {
+  var x = S.x, pk = packOf(x.pk), e = $('xMaxT'); if (e) e.textContent = pk.couple ? t('xMaxC', { n: xMaxQty() }) : t('xMaxG', { n: xMaxQty() });
+  var b = document.querySelectorAll('.stepper button'); if (b.length > 1) { b[0].disabled = x.qty <= 1; b[1].disabled = x.qty >= xMaxQty(); }
+}
+function xMini(id, val, max, onSet) {
+  var minus = el('button', { type: 'button', 'aria-label': '-', id: id + 'M', text: '−', onclick: function () { onSet(val - 1); } }), plus = el('button', { type: 'button', 'aria-label': '+', id: id + 'P', text: '+', onclick: function () { onSet(val + 1); } });
+  minus.disabled = val <= 0; plus.disabled = val >= max;
+  return el('div', { class: 'kst' }, [minus, el('b', { id: id + 'N', text: String(val) }), plus]);
+}
+function xAfter() { renderXExtra(); syncXMax(); renderXTotals(); }
+function setXXa(n) { var x = S.x; n = Math.max(0, Math.min(xXaMax(), n)); if (n === x.xa) return; x.xa = n; vib(8); xAfter(); }
+function setXKids(n) { var x = S.x; n = Math.max(0, Math.min(xKidsMax(), n)); if (n === x.kids) return; x.kids = n; xClamp(); vib(8); xAfter(); }
+function renderXExtra() { xExtraFill($('xExtra')); }
+function xExtraFill(box) {
+  if (!box || !S.x) return; var x = S.x, pk = packOf(x.pk), kp = xKP(), kf = xKF(); xClamp(); box.innerHTML = '';
+  if (pk.couple) {
+    var w = el('div', { class: 'kbox' }); w.appendChild(el('div', { class: 'kr' }, [el('span', { class: 'kl', text: t('xXaL') }), xMini('xa', x.xa, xXaMax(), setXXa)]));
+    w.appendChild(el('div', { class: 'fine', text: t('xXaFine', { p: idr(gross(pk.unit / 2)) }) })); box.appendChild(w);
+  }
+  var k = el('div', { class: 'kbox' }), a1 = pk.couple ? pk.unit / 2 : pk.unit, free = kp <= 0 || kf >= 11;
+  k.appendChild(el('div', { class: 'kr' }, [el('span', { class: 'kl', text: t('xKL') }), xMini('xk', x.kids, xKidsMax(), setXKids)]));
+  k.appendChild(el('div', { class: 'fine', text: free ? t('xKFine0') : t('xKFine', { f: xFreeTxt(kf), a: kf + 1, p: idr(gross(Math.round(a1 * kp / 100))), pct: kp }) }));
+  if (x.kids) {
+    var g = el('div', { class: 'kages' });
+    for (var i = 0; i < x.kids; i++) (function (i) {
+      var sel = el('select', { id: 'xkAge' + i, 'aria-label': t('kidN', { n: i + 1 }) }); sel.appendChild(el('option', { value: '', text: t('kidAgeQ') })); sel.appendChild(el('option', { value: '0', text: t('kidU1') }));
+      for (var a = 1; a <= 11; a++) sel.appendChild(el('option', { value: String(a), text: t('kidYr', { n: a }) }));
+      sel.value = x.kidAges[i] == null ? '' : String(x.kidAges[i]); sel.onchange = function () { x.kidAges[i] = sel.value; renderXTotals(); var e2 = $('xkErr'); if (e2) e2.textContent = ''; };
+      g.appendChild(el('label', null, [t('kidN', { n: i + 1 }), sel]));
+    })(i);
+    k.appendChild(g);
+    var cb = el('input', { type: 'checkbox', id: 'xkMenu' }); cb.checked = !!x.kidMenu; cb.onchange = function () { x.kidMenu = cb.checked; };
+    k.appendChild(el('label', { class: 'kmenu' }, [cb, t('kidMenuL')])); k.appendChild(el('div', { class: 'kerr', id: 'xkErr', 'aria-live': 'polite' }));
+  }
+  box.appendChild(k);
+}
 function fmtT(tm) { var p = String(tm || '').split(':'), h = +p[0], m = p[1] || '00'; if (LANG === 'id') return ('0' + h).slice(-2) + '.' + m; return (h % 12 || 12) + ':' + m + ' ' + (h < 12 ? 'AM' : 'PM'); }
 function loadXDays() {
   var x = S.x, key = x.pk + '|' + x.qty; if (x.daysKey === key && x.days.length) return Promise.resolve();
@@ -1038,7 +1099,8 @@ function renderX1(p) {
   var st = el('div', { class: 'stepper' }), minus = el('button', { type: 'button', 'aria-label': '-', text: '−', onclick: function () { setXQty(x.qty - 1); } }), plus = el('button', { type: 'button', 'aria-label': '+', text: '+', onclick: function () { setXQty(x.qty + 1); } });
   minus.disabled = x.qty <= 1; plus.disabled = x.qty >= xMaxQty();
   st.appendChild(minus); st.appendChild(el('div', { class: 'n', id: 'xqN' }, [String(x.qty), el('small', { text: pk.couple ? t('xCouplesSub', { g: xGuests() }) : (x.qty === 1 ? t('guest1') : t('guestN')) })])); st.appendChild(plus); p.appendChild(st);
-  if (!pk.journey) p.appendChild(el('div', { class: 'fine', text: pk.couple ? t('xMaxC', { n: xMaxQty() }) : t('xMaxG', { n: xMaxQty() }) }));
+  if (!pk.journey) p.appendChild(el('div', { class: 'fine', id: 'xMaxT', text: pk.couple ? t('xMaxC', { n: xMaxQty() }) : t('xMaxG', { n: xMaxQty() }) }));
+  p.appendChild(el('div', { id: 'xExtra' })); renderXExtra();
   if (pk.dinner && !pk.journey) {
     var wb = el('button', { type: 'button', class: 'xwine' + (x.wine ? ' on' : ''), 'aria-pressed': x.wine ? 'true' : 'false', onclick: function () { x.wine = !x.wine; vib(8); renderXTotals(); this.classList.toggle('on', x.wine); this.setAttribute('aria-pressed', x.wine ? 'true' : 'false'); } }, [el('span', { class: 'xchk', text: '✓' }), el('span', null, [el('b', { text: '🍷 ' + t('xWine') }), el('small', { text: t('xWineSub', { p: idr(gross(c.wine)) }) })])]);
     p.appendChild(el('div', { style: 'margin-top:14px' }, [wb]));
@@ -1047,14 +1109,14 @@ function renderX1(p) {
   p.appendChild(el('div', { id: 'xArea' }));
   p.appendChild(el('div', { id: 'xTot' }));
   if (xRain(pk)) p.appendChild(rainBox());
-  p.appendChild(el('div', { class: 'btns' }, [el('button', { type: 'button', class: 'btn pri', id: 'xgo1', text: t('cont'), onclick: function () { if (x.date && x.time && (!xRain(pk) || x.rain)) { x.step = 2; vib(); render(); scrollTop(); } } })]));
+  p.appendChild(el('div', { class: 'btns' }, [el('button', { type: 'button', class: 'btn pri', id: 'xgo1', text: t('cont'), onclick: function () { if (!xKidsOk()) { var ke = $('xkErr'); if (ke) ke.textContent = t('kidNeed'); return; } if (x.date && x.time && (!xRain(pk) || x.rain)) { x.step = 2; vib(); render(); scrollTop(); } } })]));
   renderXArea(); syncXGo();
 }
 function setXQty(n) {
-  var x = S.x; n = Math.max(1, Math.min(xMaxQty(), n)); if (n === x.qty) return; x.qty = n; vib(8); x.time = '';
+  var x = S.x; n = Math.max(1, Math.min(xMaxQty(), n)); if (n === x.qty) return; x.qty = n; xClamp(); vib(8); x.time = '';
   var e = $('xqN'), pk = packOf(x.pk); if (e) { e.firstChild.nodeValue = String(n); e.lastChild.textContent = pk.couple ? t('xCouplesSub', { g: xGuests() }) : (n === 1 ? t('guest1') : t('guestN')); }
   var b = document.querySelectorAll('.stepper button'); if (b.length > 1) { b[0].disabled = n <= 1; b[1].disabled = n >= xMaxQty(); }
-  x.daysKey = ''; loadXDays();
+  x.daysKey = ''; loadXDays(); renderXExtra(); syncXMax(); renderXTotals();
 }
 function renderXArea() {
   var a = $('xArea'); if (!a) return; var x = S.x, pk = packOf(x.pk); a.innerHTML = '';
@@ -1096,6 +1158,9 @@ function renderXArea() {
 function renderXTotals() {
   var h = $('xTot'); if (!h || !S.x) return; h.innerHTML = ''; var x = S.x, pk = packOf(x.pk), q = xCalc(), c = xp();
   var rows = [[t('xSumExp') + (x.qty > 1 ? ' × ' + x.qty : ''), idr(q.base)]];
+  if (q.xa) rows.push([t('xSumXa') + ' × ' + q.xa, idr(q.xaAmt)]);
+  if (q.kidPay) rows.push([t('xSumKid', { a: xKF() + 1 }) + ' × ' + q.kidPay, idr(q.kidAmt)]);
+  if (q.kidFreeN) rows.push([t('xSumKidFree', { a: xKF() >= 11 ? '0–11' : xFreeTxt(xKF()) }) + ' × ' + q.kidFreeN, t('xFree')]);
   if (q.wn) rows.push([t('xSumWine') + ' × ' + q.wn, idr(q.wine)]);
   rows.push([t('xSumTax', { t: c.tax }), idr(q.tax)]);
   var s = el('div', { class: 'sum xsum' }); rows.forEach(function (r) { s.appendChild(sumRow(r[0], r[1])); }); s.appendChild(el('div', { class: 'xtotal' }, [el('span', { text: t('xSumTotal') }), el('b', { text: idr(q.total) })]));
@@ -1128,7 +1193,7 @@ function renderX3(p) {
   var x = S.x, pk = packOf(x.pk), f = S.f, q = xCalc(), c = xp();
   p.appendChild(el('h2', { text: t('xT3') })); p.appendChild(el('p', { class: 'lead', text: t('xL3') }));
   var when = fmtDay(x.date, { weekday: 'long', day: 'numeric', month: 'long' }) + ' · ' + x.time;
-  var s = el('div', { class: 'sum' }, [sumRow(t('xrExp'), pk.name), sumRow(t('rWhen'), when), sumRow(t('rGuests'), String(q.guests))]);
+  var s = el('div', { class: 'sum' }, [sumRow(t('xrExp'), pk.name), sumRow(t('rWhen'), when), sumRow(t('rGuests'), String(q.guests) + xGuestsTxt(q))]);
   if (q.wn) s.appendChild(sumRow(t('xrWine'), t('xrYes')));
   if (x.menu) s.appendChild(sumRow(t('rMenu'), t('menu' + x.menu.charAt(0).toUpperCase())));
   s.appendChild(sumRow(t('rName'), f.name.trim())); s.appendChild(sumRow(t('rContact'), f.phone.trim() + ' · ' + f.email.trim())); s.appendChild(sumRow(t('fnat'), natLabelOf(f.nat)));
@@ -1148,7 +1213,7 @@ function submitX() {
   if (S.busy) return; var x = S.x, f = S.f, b = $('subBtn'), er = $('subErr'), hp = $('hp') ? $('hp').value : '';
   if (!x.agree) { er.textContent = t('eAgree'); er.classList.remove('hide'); vib([20, 40, 20]); return; }
   S.busy = true; b.disabled = true; b.innerHTML = ''; b.appendChild(el('span', { class: 'spin' })); b.appendChild(document.createTextNode(t('sending'))); er.classList.add('hide');
-  var body = { pack: x.pk, qty: x.qty, wine: x.wine, date: x.date, time: x.time, name: f.name.trim(), phone: f.phone.trim(), email: f.email.trim(), nat: f.nat, occ: f.occ, note: f.note.trim(), allergy: f.allergy.trim(), lang: LANG, agree: true, hp: hp, menu: x.menu, rain: !!x.rain, promo: !!f.promo };
+  var body = { pack: x.pk, qty: x.qty, xa: x.xa || 0, kids: x.kids, kidAges: x.kidAges.slice(0, x.kids).join(','), kidMenu: !!x.kidMenu, wine: x.wine, date: x.date, time: x.time, name: f.name.trim(), phone: f.phone.trim(), email: f.email.trim(), nat: f.nat, occ: f.occ, note: f.note.trim(), allergy: f.allergy.trim(), lang: LANG, agree: true, hp: hp, menu: x.menu, rain: !!x.rain, promo: !!f.promo };
   call('apiPubXpCreate', [body]).then(function (r) {
     S.busy = false; S.bk = r; S.mode = 'ticket'; draftClear(); stopPoll();
     store('sbhGuest', JSON.stringify({ name: body.name, phone: body.phone, email: body.email, nat: body.nat })); store('sbhLast', JSON.stringify({ c: r.code, t: r.token }));
@@ -1174,7 +1239,7 @@ function renderXpTicket(p) {
   var tk = el('div', { class: 'ticket' }, [
     el('div', { class: 'tp' }, [el('small', { text: (CFG.outlet || 'Santai Beach House') }), el('h3', { text: x.name }), el('span', { class: 'badge ' + cls }, [el('i'), bt])]),
     el('div', { class: 'tb' }, [
-      el('div', { class: 'grid' }, [cell(t('date'), fmtDay(b.date, { weekday: 'short', day: 'numeric', month: 'short' })), cell(t('time'), b.time), cell(t('xGuestsK'), String(b.pax) + (x.wine ? ' 🍷' : '')), cell(paid ? t('xPaidTxt') : t('xTotal'), idr(x.total))].concat(x.venue ? [cell(t('xVenue'), x.venue)] : [])),
+      el('div', { class: 'grid' }, [cell(t('date'), fmtDay(b.date, { weekday: 'short', day: 'numeric', month: 'short' })), cell(t('time'), b.time), cell(t('xGuestsK'), String(b.pax) + xTicketTxt(b, x) + (x.wine ? ' 🍷' : '')), cell(paid ? t('xPaidTxt') : t('xTotal'), idr(x.total))].concat(x.venue ? [cell(t('xVenue'), x.venue)] : [])),
       el('div', { class: 'code' }, [el('small', { text: t('code') }), el('b', { text: b.code })])])]);
   p.appendChild(tk);
   if (x.rain && (kind === 'P' || kind === 'C')) p.appendChild(el('div', { class: 'note info', text: '☔ ' + t('tkRain') }));
