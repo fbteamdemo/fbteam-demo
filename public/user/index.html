@@ -533,6 +533,16 @@
   .btn:not(:disabled):active,button[data-act]:not(:disabled):active{filter:brightness(1.15);transform:scale(.97)}
   .btn:disabled,button:disabled{cursor:not-allowed}
   .glass-card{background:rgba(30,41,59,.85);border:1px solid rgba(51,65,85,.7)}
+  /* lipat / buka kartu (semua halaman): hanya tampilan di layar; cetak tidak ikut terlipat */
+  .cz-btn{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-right:7px;border-radius:6px;border:1px solid rgba(100,116,139,.55);background:rgba(15,23,42,.6);color:#94a3b8;font-size:10px;cursor:pointer;vertical-align:middle;flex:none;padding:0}
+  .cz-btn:hover{color:#fbbf24;border-color:#fbbf24}
+  .cz-btn i{transition:transform .15s}
+  .cz-col .cz-btn i{transform:rotate(-90deg)}
+  @media screen{.cz-col>.cz-hd~*{display:none!important}}
+  .cz-bar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;font-size:11px}
+  .cz-bar button{border:1px solid rgba(100,116,139,.55);background:rgba(15,23,42,.6);color:#cbd5e1;border-radius:8px;padding:3px 10px;cursor:pointer}
+  .cz-bar button:hover{color:#fbbf24;border-color:#fbbf24}
+  @media print{.cz-btn,.cz-bar{display:none!important}}
   .kpi-link{cursor:pointer;transition:box-shadow .15s}.kpi-link:hover{box-shadow:0 0 0 1px rgba(34,211,238,.45)}.kpi-link.kpi-on{box-shadow:0 0 0 1px #22d3ee;border-color:#22d3ee}
   /* ===== Kartu ringkasan seragam (gaya In-House Guest): judul bold di tengah berwarna, angka besar, sub-teks, border & latar sesuai warna judul ===== */
   .kt{--kr:148,163,184;background:rgba(var(--kr),.10)!important;border:1px solid rgba(var(--kr),.45)!important;border-radius:12px;text-align:center;min-width:0}
@@ -964,6 +974,8 @@ table :is(td,th).text-right + :is(td,th):not(.text-right):not([class*="px-"]):no
 .hm-row.hm-card{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l1 tn" "l2 st";align-items:start;gap:6px 10px}
 .hm-card .hm-s{grid-area:st;justify-self:end;align-self:start;white-space:nowrap}.hm-card .hm-tn{grid-area:tn;font-size:26px;font-weight:900;line-height:1;color:#93c5fd;text-align:right;max-width:170px;word-break:break-word}.hm-card .hm-tn.none{font-size:18px;color:#64748b}
 .hm-card .hm-l1{grid-area:l1;display:flex;gap:8px;align-items:baseline;min-width:0}.hm-card .hm-l1 b{flex:1 1 auto;min-width:0;font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hm-row.hm-card.hi{grid-template-areas:"l1 tn" "inf inf" "l2 st"}
+.hm-inf{grid-area:inf;min-width:0;display:flex;flex-direction:column;gap:3px}.hm-inf .s1{color:#94a3b8;font-size:11px;line-height:1.3}.hm-inf .s2,.hd-info .s2{display:flex;flex-wrap:wrap;gap:3px}.hm-inf .s3{color:#cbd5e1;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hm-inf .s3 b,.hd-info .s3 b{color:#fbbf24;font-weight:600}.hm-inf .hd-flag,.hd-info .hd-flag{font-size:10px;padding:0 5px;line-height:1.5}.hm-inf i,.hd-info i{flex:none;color:inherit;font-weight:inherit;font-size:inherit}.hm-inf .s3 b{flex:none;font-size:11px;color:#fbbf24;word-break:normal}.hd-info{margin-top:3px}.hd-info .s3{color:#cbd5e1;font-size:12px;white-space:pre-wrap;word-break:break-word;margin-top:3px}
 .hm-card .hm-l2{grid-area:l2;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.hm-wr{color:#f87171;font-weight:800;font-size:13px}
 @media (min-width:1000px){.hm-wide .hm-svg{max-height:calc(100vh - 110px)}}
 @media (max-width:999px){.hm-ban{position:sticky;top:0;z-index:20}}
@@ -2052,7 +2064,7 @@ table :is(td,th).text-right + :is(td,th):not(.text-right):not([class*="px-"]):no
       </div>
       <div class="glass-card rounded-xl overflow-hidden">
         <div class="p-3 bg-slate-800 border-b border-slate-700 flex flex-col md:flex-row md:items-center justify-between gap-2">
-          <div class="text-xs font-bold text-slate-300">&#xE000;Akun Sistem &amp; Hak Akses Modul&#xE001;System Accounts &amp; Module Access Rights&#xE002; <span id="userCount" class="font-normal text-slate-400 ml-1"></span></div>
+          <div data-czh class="text-xs font-bold text-slate-300">&#xE000;Akun Sistem &amp; Hak Akses Modul&#xE001;System Accounts &amp; Module Access Rights&#xE002; <span id="userCount" class="font-normal text-slate-400 ml-1"></span></div>
           <div class="flex flex-wrap items-center gap-2">
             <div class="relative"><i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i><input id="userQ" data-input="user-q" type="search" class="inp !pl-8 !py-1.5 text-xs w-60" placeholder="&#xE000;Cari user ID / nama / email / role…&#xE001;Search user ID / name / email / role…&#xE002;" autocomplete="off"></div>
             <button type="button" data-act="user-hide-all" class="btn btn-slate btn-sm" title="&#xE000;Ringkas semua user (sembunyikan daftar modul)&#xE001;Collapse all users (hide module lists)&#xE002;"><i class="fa-solid fa-eye-slash"></i> &#xE000;Sembunyikan Semua&#xE001;Hide All&#xE002;</button>
@@ -2089,7 +2101,7 @@ table :is(td,th).text-right + :is(td,th):not(.text-right):not([class*="px-"]):no
           <button data-act="demo-info" class="btn btn-slate"><i class="fa-solid fa-arrows-rotate"></i> &#xE000;Cek status&#xE001;Check status&#xE002;</button>
         </div>
       </div>
-      <div class="glass-card p-5 rounded-xl border border-rose-900/50 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div data-nocz class="glass-card p-5 rounded-xl border border-rose-900/50 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div><h4 class="font-bold text-rose-400 text-xs uppercase">&#xE000;Reset Data Operasional&#xE001;Reset Operational Data&#xE002;</h4><p class="text-slate-400 text-[11px] mt-0.5">&#xE000;Mengosongkan data transaksi lalu mengisi ulang data contoh / kosong. Backup otomatis dibuat ke Google Drive lebih dulu. Akun &amp; pengaturan tidak berubah.&#xE001;Clears transaction data and refills it with sample / empty data. An automatic backup is made to Google Drive first. Accounts &amp; settings are unchanged.&#xE002;</p></div>
         <button data-act="reset-data" class="btn btn-rose"><i class="fa-solid fa-rotate-right"></i> Reset Data…</button>
       </div>
@@ -2920,7 +2932,7 @@ async function logout() { try { if (S.token) await api('apiLogout', S.token); } 
 }
 
 /** Interval auto-refresh (5/10/15 menit) dari server; tampil di footer sidebar dan dipakai penyegaran modul terbuka. */
-const APP_BUILD = '25Dec-1300', APP_BUILD_NO = 202612251300;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
+const APP_BUILD = '25Dec-2330', APP_BUILD_NO = 202612252330;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
 (function () { const v = document.getElementById('loginVer'); if (v) v.textContent = APP_BUILD; const c = document.getElementById('loginCopy'); if (c) { const y = new Date().getFullYear(); c.textContent = '2026' + (y > 2026 ? '\u2013' + y : '') + ' I Putu Ananta Putra Negara'; } })();   // layar login: versi + hak cipta
 /* Deteksi versi baru: lihat checkNewBuild() */   // penanda versi: dipakai untuk memastikan file terbaru sudah aktif (tampil di header, di samping nama resort)
 (function () {   // Login: ukur bagian layar yang BENAR-BENAR terlihat. Di Google Sites iframe aplikasi bisa lebih tinggi dari layar HP sehingga bagian bawah kartu (kotak akun Training) tersembunyi; IntersectionObserver (lintas-origin) memberi area yang terlihat, lalu kartu dipadatkan agar muat di sana. Di APK / jendela penuh hasilnya 0 sehingga tampilan tidak berubah. Murni pengukuran, tanpa touch handler.
@@ -3003,11 +3015,13 @@ async function switchTab(tab) {
   if (typeof invBarUpdate === 'function') invBarUpdate();                                    // bilah warning Inventory Check: tampil hanya di Daily Checklist
   document.querySelectorAll('.tab-content').forEach(t => t.classList.add('hidden'));
   $('tab-' + tab).classList.remove('hidden');
+  try { czScan(tab); } catch (e) { /* tampilan saja */ }
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active-nav'));
   $('nav-' + tab).classList.add('active-nav');
   document.body.classList.remove('nav-open'); if (typeof syncBurger === 'function') syncBurger();
   const sw = ++SWR_SEQ; SWR_ON = AUTO_SKIP.includes(tab) ? 0 : sw; SWR_HIT = false;
   try { await LOADERS[tab](); autoRefreshAt = Date.now(); } catch (e) { toast(e.message, 'error'); }
+  czScanLater(tab);
   const hit = SWR_HIT && SWR_ON === sw; if (SWR_ON === sw) SWR_ON = 0;
   if (hit && S.tab === tab) swrRevalidate(tab, 0);
 }
@@ -16394,6 +16408,12 @@ const PR_KIND = (() => { const o = {};
   ['revy', 'room', 'mealcap', 'mo', 'cap', 'capt', 'occ', 'fbrev', 'yoym', 'yoyt', 'yoyg', 'yoys', 'fcst', 'pltrend', 'rvtr', 'rvyr', 'rvmo', 'recog'].forEach(k => { o[k] = 'y'; });     // grafik setahun: tampil sekali
   return o; })();
 const prBase = id => String(id == null ? '' : id).replace(/__m\d+$/, '');
+/** Label bulan kecil pada kartu slide per-bulan (periode 2-3 bulan): Okt / Oct mengikuti mode bahasa. Kosong bila slide bukan versi per-bulan. */
+function prMonTag(x) {
+  const m = /__m(\d+)$/.exec(String(x && x.id || '')); if (!m) return '';
+  const i = Number(m[1]); if (!(i >= 0 && i < 12)) return '';
+  return ' <span class="badge b-amber" style="margin-left:6px">' + LC([MONTH_ID[i].slice(0, 3)], [MONTH_LONG[i].slice(0, 3)], []) + '</span>';
+}
 const prIncOn = (inc, id) => inc[id] !== false && inc[prBase(id)] !== false;
 function prSplitList(s) { if (!s || s.mo0 == null || s.mo == null || s.mo0 < 0 || s.mo0 >= s.mo || s.mo - s.mo0 + 1 > PR_SPLIT_MAX) return null; const a = []; for (let i = s.mo0; i <= s.mo; i++) a.push(i); return a; }
 /** Muat data TIAP bulan pada periode 2–3 bulan (dipakai ulang < 5 menit). Gagal satu bulan tidak menggagalkan yang lain. */
@@ -16450,8 +16470,10 @@ function prSrcChips(s) {
 }
 /* label slide untuk panel pengaturan (ID tetap; EN lewat peta) */
 const PR_LBL_EN = { 'Agenda Presentasi': 'Presentation Agenda', 'Scorecard Eksekutif (RAG)': 'Executive Scorecard (RAG)', 'Statistik FB Revenue per Bulan': 'F&B Revenue Statistics by Month', 'Revenue Year-to-Year per Bulan': 'Year-to-Year Revenue by Month', 'Revenue Year-to-Year Total': 'Year-to-Year Revenue Total', 'Revenue Bulan Ini per Outlet': "This Month's Revenue by Outlet", 'Revenue Setahun & Quarter': 'Full-Year Revenue & Quarter', 'Kontribusi Outlet & Rata-rata Cek': 'Outlet Contribution & Average Check', 'P&L: Ringkasan & Waterfall': 'P&L: Summary & Waterfall', 'P&L: Tren Bulanan': 'P&L: Monthly Trend', 'Kontrol Biaya vs Standar': 'Cost Control vs Standard', 'Biaya Departemen Terbesar': 'Largest Department Costs', 'Outlook Budget Tahun Depan': 'Next-Year Budget Outlook', 'Happy Hour — Beban Kerja': 'Happy Hour — Workload', 'Happy Hour — Dampak Pendapatan': 'Happy Hour — Revenue Impact', 'Food Cost & Harga Bahan': 'Food Cost & Ingredient Prices', 'Pengalaman Tamu': 'Guest Experience', 'Guest Comment Card — Profil Tamu': 'Guest Comment Card — Guest Profile', 'Tren Rating & Review Google': 'Google Rating & Review Trend', 'Review Google: Bulan yang Sama Digabung': 'Google Reviews: Same Months Combined', 'Staff Recognition Google Review (Setahun)': 'Staff Recognition in Google Reviews (Full Year)', 'Word of Mouth — Apa Kata Tamu': 'Word of Mouth — What Guests Say', 'Santai vs Kompetitor (Review Online)': 'Santai vs Competitors (Online Reviews)', 'Operasional: Linen, Inventory, Checklist': 'Operations: Linen, Inventory, Checklist', 'Item Tidak Tersedia (Not Available)': 'Unavailable Items', 'Pencapaian & Risiko': 'Achievements & Risks', 'Outlook, Keputusan & Rencana Aksi': 'Outlook, Decisions & Action Plan', 'Penutup': 'Closing' };
-Object.assign(PR_LBL_EN, { 'Event Outlook 3 Bulan ke Depan': 'Event Outlook — Next 3 Months', 'Event Outlook per Bulan': 'Event Outlook by Month', 'Event Overview Bulan Ini': 'Event Overview — This Month' });
-const prLbl = l => PR_LBL_EN[l] ? '' + esc(l) + '' + esc(PR_LBL_EN[l]) + '' : esc(l);
+Object.assign(PR_LBL_EN, { 'Capture Santai per Bulan (kolom pilihan)': 'Santai Capture per Month (selected columns)', 'Event Outlook 3 Bulan ke Depan': 'Event Outlook — Next 3 Months', 'Event Outlook per Bulan': 'Event Outlook by Month', 'Event Overview Bulan Ini': 'Event Overview — This Month' });
+/** Label slide yang aslinya berbahasa Inggris: padanan Indonesia (mode ID tidak boleh menampilkan Inggris; mode ID+EN menampilkan keduanya). */
+const PR_LBL_ID = { 'Cover & Health Score': 'Cover & Skor Kesehatan', 'Revenue Year-on-Year Growth': 'Pertumbuhan Revenue Year-on-Year', 'Seasonal Pattern (Month Index)': 'Pola Musiman (Indeks Bulan)', 'Revenue Forecast: Revenue vs Budget': 'Proyeksi Revenue: Revenue vs Budget', 'Room Revenue & Sales Coefficient': 'Room Revenue & Koefisien Penjualan', 'Revenue × Capture Ratio × Cover per Outlet & Meal Period': 'Revenue × Capture Ratio × Cover per Outlet & Waktu Makan', 'Guest Inhouse vs Cover Santai & Capture Ratio': 'Tamu Inhouse vs Cover Santai & Capture Ratio', 'Occupancy, Breakfast Include & Room Only': 'Okupansi, Breakfast Include & Room Only', 'Nationality: Inhouse, F&B Inhouse & Outsider': 'Kebangsaan: Inhouse, F&B Inhouse & Outsider', 'Market List: Recipe Cost Impact — Food': 'Market List: Dampak Biaya Resep — Food', 'Market List: Recipe Cost Impact — Beverage': 'Market List: Dampak Biaya Resep — Beverage', 'Happy Hour — Action Plan': 'Happy Hour — Rencana Aksi', 'Food Menu Engineering': 'Menu Engineering Food', 'Beverage Menu Engineering': 'Menu Engineering Beverage', 'Guest Comment Card': 'Kartu Komentar Tamu', 'Winner Achievement': 'Pencapaian Pemenang', 'Upselling Product': 'Produk Upselling', 'People & Training': 'Tim & Pelatihan' };
+const prLbl = l => PR_LBL_EN[l] ? '\uE000' + esc(l) + '\uE001' + esc(PR_LBL_EN[l]) + '\uE002' : PR_LBL_ID[l] ? '\uE000' + esc(PR_LBL_ID[l]) + '\uE001' + esc(l) + '\uE002' : esc(l);
 const prHlbl = l => ({ 'Sehat': 'Healthy', 'Waspada': 'Watch', 'Perlu Intervensi': 'Needs Action' })[l] ? '' + l + '' + ({ 'Sehat': 'Healthy', 'Waspada': 'Watch', 'Perlu Intervensi': 'Needs Action' })[l] + '' : l;
 function prNotesHtml(s) {
   const n = s.notes, ed = prEd(), dis = ed ? '' : ' disabled';
@@ -16483,7 +16505,7 @@ function renderPres() {
   const qb = (k, t) => '<button data-act="pr-rng" data-r="' + k + '" class="btn btn-sm btn-slate">' + t + '</button>', lb = t => '<span class="text-[11px] text-slate-400 font-semibold">' + t + '</span>';
   const ctl = '<div class="flex flex-wrap items-center gap-2 bg-slate-900/60 border border-slate-800 rounded-lg p-2"><span class="text-[10px] uppercase font-bold text-slate-500 px-1">' + LC(['Periode'], ['Period'], []) + '</span>' + lb('\uE000Dari\uE001From\uE002') + '<select data-change="pr-from" class="inp !w-auto !py-1 text-xs">' + mopt(c.m0) + '</select>' + lb('\uE000Sampai\uE001To\uE002') + '<select data-change="pr-to" class="inp !w-auto !py-1 text-xs">' + mopt(s.mo) + '</select><select data-change="pr-year" class="inp !w-auto !py-1 text-xs" title="TahunYear">' + years.map(v => '<option value="' + v + '"' + (v === s.year ? ' selected' : '') + '>' + v + '</option>').join('') + '</select><span class="mx-1 text-slate-700">' + '|' + '</span>' + qb('q1', 'Q1') + qb('q2', 'Q2') + qb('q3', 'Q3') + qb('q4', 'Q4') + qb('ytd', 'YTD') + qb('all', '\uE000Setahun\uE001Full year\uE002') + (c.range ? '' : '<span class="mx-1 text-slate-700">|</span>' + md('month', '\uE000P&amp;L Bulanan\uE001Monthly P&amp;L\uE002') + md('ytd', 'P&amp;L YTD')) + '</div>';
   const list = all.map((x, i) => { const on = x.ok && prIncOn(s.inc, x.id);
-    return '<div class="flex items-center gap-3 p-2 rounded-lg border ' + (x.ok ? (on ? 'border-amber-500/40 bg-amber-500/5' : 'border-slate-700 bg-slate-900/40') : 'border-slate-800 bg-slate-900/30 opacity-60') + '"><i class="fa-solid ' + x.icon + ' w-5 text-center ' + (x.ok ? 'text-amber-400' : 'text-slate-600') + '"></i><div class="min-w-0 flex-1"><div class="text-xs font-bold ' + (x.ok ? 'text-white' : 'text-slate-400') + '">' + (i + 1) + '. ' + prLbl(x.label) + (x.mon ? ' <span class="badge b-amber" style="margin-left:6px">' + esc(x.mon) + '</span>' : '') + '</div><div class="text-[10px] text-slate-500 truncate">' + (x.ok ? (on ? '\uE000Tampil di presentasi\uE001Shown in presentation\uE002' : '\uE000Disembunyikan\uE001Hidden\uE002') : esc(x.why)) + repGmTag(prBase(x.id)) + '</div></div>' +
+    return '<div class="flex items-center gap-3 p-2 rounded-lg border ' + (x.ok ? (on ? 'border-amber-500/40 bg-amber-500/5' : 'border-slate-700 bg-slate-900/40') : 'border-slate-800 bg-slate-900/30 opacity-60') + '"><i class="fa-solid ' + x.icon + ' w-5 text-center ' + (x.ok ? 'text-amber-400' : 'text-slate-600') + '"></i><div class="min-w-0 flex-1"><div class="text-xs font-bold ' + (x.ok ? 'text-white' : 'text-slate-400') + '">' + (i + 1) + '. ' + prLbl(x.label) + prMonTag(x) + '</div><div class="text-[10px] text-slate-500 truncate">' + (x.ok ? (on ? '\uE000Tampil di presentasi\uE001Shown in presentation\uE002' : '\uE000Disembunyikan\uE001Hidden\uE002') : esc(x.why)) + repGmTag(prBase(x.id)) + '</div></div>' +
       (repEd() && x.id !== 'cover' && x.id !== 'end' ? '<span class="flex flex-col"><button data-act="pr-mv" data-id="' + x.id + '" data-d="-1" class="btn btn-sm btn-slate !py-0 !px-1.5" title="' + LC(['Naik'], ['Move up'], []) + '"' + (i <= 1 ? ' disabled' : '') + '><i class="fa-solid fa-chevron-up"></i></button><button data-act="pr-mv" data-id="' + x.id + '" data-d="1" class="btn btn-sm btn-slate !py-0 !px-1.5" title="' + LC(['Turun'], ['Move down'], []) + '"' + (i >= all.length - 2 ? ' disabled' : '') + '><i class="fa-solid fa-chevron-down"></i></button></span>' : '') +
       (x.ok ? '<button data-act="pr-pv" data-id="' + x.id + '" class="btn btn-sm btn-slate" title="' + LC(['Preview slide ini'], ['Preview this slide'], []) + '"><i class="fa-solid fa-display"></i></button>' : '') +
       (x.ok ? '<button data-act="pr-inc" data-id="' + x.id + '" class="btn btn-sm ' + (on ? 'btn-emerald' : 'btn-slate') + '" title="\uE000Tampilkan / sembunyikan\uE001Show / hide\uE002"><i class="fa-solid ' + (on ? 'fa-eye' : 'fa-eye-slash') + '"></i></button>' : '') + '</div>'; }).join('');
@@ -16591,7 +16613,7 @@ function prStoryCard(all, c) {
     '<span class="text-slate-700">|</span>' + lb(LC(['Slide pembatas bab'], ['Chapter slides'], [])) + tg('div', '1', LC(['Ya'], ['On'], []), o.div) + tg('div', '0', LC(['Tidak'], ['Off'], []), !o.div) +
     '<span class="text-slate-700">|</span>' + lb(LC(['Lampiran'], ['Appendix'], [])) + tg('app', '1', LC(['Ikut'], ['Include'], []), o.app) + tg('app', '0', LC(['Tidak'], ['Off'], []), !o.app) + '</div>';
   const row = (x, i) => { const on = x.ok && prIncOn(s.inc, x.id);
-    return '<div class="flex items-center gap-3 p-2 rounded-lg border ' + (x.ok ? (on ? 'border-amber-500/40 bg-amber-500/5' : 'border-slate-700 bg-slate-900/40') : 'border-slate-800 bg-slate-900/30 opacity-60') + '"><i class="fa-solid ' + x.icon + ' w-5 text-center ' + (x.ok ? 'text-amber-400' : 'text-slate-600') + '"></i><div class="min-w-0 flex-1"><div class="text-xs font-bold ' + (x.ok ? 'text-white' : 'text-slate-400') + '">' + prLbl(x.label) + '</div><div class="text-[10px] text-slate-500 truncate">' + (x.ok ? (on ? LC(['Tampil di presentasi'], ['Shown in presentation'], []) : LC(['Disembunyikan'], ['Hidden'], [])) : esc(x.why)) + '</div></div>' +
+    return '<div class="flex items-center gap-3 p-2 rounded-lg border ' + (x.ok ? (on ? 'border-amber-500/40 bg-amber-500/5' : 'border-slate-700 bg-slate-900/40') : 'border-slate-800 bg-slate-900/30 opacity-60') + '"><i class="fa-solid ' + x.icon + ' w-5 text-center ' + (x.ok ? 'text-amber-400' : 'text-slate-600') + '"></i><div class="min-w-0 flex-1"><div class="text-xs font-bold ' + (x.ok ? 'text-white' : 'text-slate-400') + '">' + prLbl(x.label) + prMonTag(x) + '</div><div class="text-[10px] text-slate-500 truncate">' + (x.ok ? (on ? LC(['Tampil di presentasi'], ['Shown in presentation'], []) : LC(['Disembunyikan'], ['Hidden'], [])) : esc(x.why)) + '</div></div>' +
       (x.ok ? '<button data-act="pr-pv" data-id="' + x.id + '" class="btn btn-sm btn-slate" title="' + LC(['Preview slide ini'], ['Preview this slide'], []) + '"><i class="fa-solid fa-display"></i></button>' : '') +
       (x.ok ? '<button data-act="pr-inc" data-id="' + x.id + '" class="btn btn-sm ' + (on ? 'btn-emerald' : 'btn-slate') + '" title="' + LC(['Tampilkan / sembunyikan'], ['Show / hide'], []) + '"><i class="fa-solid ' + (on ? 'fa-eye' : 'fa-eye-slash') + '"></i></button>' : '') + '</div>'; };
   const blk = (ch, ids) => { const xs = ids.flatMap(i => P.grp.get(i) || []); if (!xs.length) return ''; const nOn = xs.filter(x => x.ok && prIncOn(s.inc, x.id)).length;
@@ -21537,6 +21559,58 @@ const HD = { date: '', items: [], stamp: '', canEdit: false, f: 'all', q: '', ti
 const HD_LATE_MIN = 30;
 /* Hostess Desk: tampilan English saja (default). Semua teks statis "Indonesia / English" di modul ini disaring lewat hl(); pesan (toast / error) lewat hm(). Tombol "EN" di bilah atas untuk kembali ke dua bahasa. */
 Object.defineProperty(window, 'HD_EN', { configurable: true, get: () => LANG === 'en' });   /* Hostess Desk mengikuti saklar bahasa global */
+/* =====================================================================
+ *  Lipat / buka kartu di SEMUA halaman (Settings dll.)
+ *  Kartu .glass-card langsung di dalam .tab-content yang kepalanya (h3 / h4 / [data-czh]) ada di elemen pertama mendapat tombol panah.
+ *  Terlipat = semua isi di bawah kepala disembunyikan (CSS saja, data & rumus tidak disentuh). Pilihan disimpan per perangkat + akun (localStorage, aman bila gagal).
+ *  Gagal-aman: bila kepala hilang saat halaman digambar ulang, tidak ada yang tersembunyi.
+ * ===================================================================== */
+const CZ_KEY = 'fbs_cz_v1', CZ_SKIP = ['hostdesk', 'inhouse'];
+let CZ_MEM = null;
+function czAll() { if (CZ_MEM) return CZ_MEM; try { const o = JSON.parse(localStorage.getItem(CZ_KEY) || '{}'); CZ_MEM = o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { CZ_MEM = {}; } return CZ_MEM; }
+function czPut() { try { localStorage.setItem(CZ_KEY, JSON.stringify(CZ_MEM || {})); } catch (e) { /* tanpa penyimpanan: pilihan berlaku sampai halaman ditutup */ } }
+const czUid = () => (S.user && (S.user.id || S.user.name)) || '';
+function czScan(tab) {
+  if (!tab || CZ_SKIP.indexOf(tab) >= 0) return;
+  const root = $('tab-' + tab); if (!root) return;
+  const st = czAll(), uid = czUid(), cards = root.querySelectorAll(':scope > .glass-card');
+  let n = 0;
+  cards.forEach((card, idx) => {
+    if (card.hasAttribute('data-nocz')) return;
+    const kids = card.children; if (kids.length < 2) return;
+    const hd = kids[0], h = hd.matches('[data-czh],h3,h4') ? hd : hd.querySelector('[data-czh],h3,h4');
+    if (!h) return;
+    n++;
+    const key = uid + '|' + tab + ':' + (card.id || 'i' + idx);
+    card.dataset.czk = key; hd.classList.add('cz-hd');
+    let b = null; for (let i = 0; i < h.children.length; i++) if (h.children[i].classList.contains('cz-btn')) { b = h.children[i]; break; }
+    if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'cz-btn'; b.innerHTML = '<i class="fa-solid fa-chevron-down"></i>'; h.insertBefore(b, h.firstChild); }
+    const col = !!st[key];
+    card.classList.toggle('cz-col', col);
+    b.setAttribute('aria-expanded', col ? 'false' : 'true');
+    b.title = hm(col ? '\uE000Buka bagian ini\uE001Expand this section\uE002' : '\uE000Lipat bagian ini\uE001Collapse this section\uE002');
+  });
+  let bar = null; for (let i = 0; i < root.children.length; i++) if (root.children[i].classList.contains('cz-bar')) { bar = root.children[i]; break; }
+  if (n < 3) { if (bar) bar.remove(); return; }
+  if (!bar) {
+    bar = document.createElement('div'); bar.className = 'cz-bar';
+    const f = root.children[0]; if (f && !f.classList.contains('glass-card')) f.after(bar); else root.insertBefore(bar, root.firstChild);
+  }
+  if (bar.dataset.k !== LANG) {
+    bar.dataset.k = LANG;
+    bar.innerHTML = '<button type="button" data-cz-all="1"><i class="fa-solid fa-angles-up"></i> ' + hl('\uE000Lipat semua\uE001Collapse all\uE002') + '</button><button type="button" data-cz-all="0"><i class="fa-solid fa-angles-down"></i> ' + hl('\uE000Buka semua\uE001Expand all\uE002') + '</button>';
+  }
+}
+function czScanLater(tab) { try { czScan(tab); } catch (e) { /* tampilan saja */ } setTimeout(() => { if (S.tab === tab) { try { czScan(tab); } catch (e) { /* tampilan saja */ } } }, 1200); }
+document.addEventListener('click', ev => {
+  const t = ev.target.closest && ev.target.closest('.cz-btn,.cz-bar button'); if (!t) return;
+  ev.preventDefault(); ev.stopPropagation();
+  const root = t.closest('.tab-content'); if (!root) return;
+  const st = czAll(), setCard = (card, col) => { const k = card.dataset.czk; if (!k) return; card.classList.toggle('cz-col', col); if (col) st[k] = 1; else delete st[k]; const bb = card.querySelector('.cz-btn'); if (bb) { bb.setAttribute('aria-expanded', col ? 'false' : 'true'); bb.title = hm(col ? '\uE000Buka bagian ini\uE001Expand this section\uE002' : '\uE000Lipat bagian ini\uE001Collapse this section\uE002'); } };
+  if (t.classList.contains('cz-btn')) { const card = t.closest('.glass-card'); if (card) setCard(card, !card.classList.contains('cz-col')); }
+  else { const col = t.dataset.czAll === '1'; root.querySelectorAll(':scope > .glass-card[data-czk]').forEach(c => setCard(c, col)); }
+  czPut();
+}, true);
 function hl(s) { s = String(s); if (s.indexOf('<small> / ') >= 0 && LANG !== 'both') s = s.replace(/([^A-Za-z0-9\u00C0-\u00FF<>]*)([^<>]*)<small> \/ ([^<]*)<\/small>/g, (m, p, a, b) => p + (LANG === 'en' ? b : a)); return LH(s); }
 function hm(m) { return LR(String(m == null ? '' : m)); }
 function htoast(m, t) { return toast(hm(m), t); }
@@ -21825,11 +21899,12 @@ function hdVisible(noF) {
   });
 }
 function hdCounts(items) {
-  const c = { all: (items || HD.items).length, wait: 0, here: 0, late: 0, unpaid: 0, done: 0, ns: 0, pax: 0, paxIn: 0, paxWait: 0, bal: 0, seated: 0, wkIH: 0, wkOS: 0, paxIH: 0, paxOS: 0, obp: 0, xpw: 0 };
+  const c = { all: (items || HD.items).length, wait: 0, here: 0, late: 0, unpaid: 0, done: 0, ns: 0, pax: 0, paxIn: 0, paxWait: 0, bal: 0, seated: 0, wkIH: 0, wkOS: 0, paxIH: 0, paxOS: 0, obp: 0, xpw: 0, kids: 0, baby: 0, kmenu: 0 };
   (items || HD.items).forEach(it => {
     const st = it.h.st; c.pax += it.pax; if (it.ob && !it.ob.xp && it.ob.st === 'PENDING') c.obp++; if (it.ob && it.ob.xp && it.ob.xp.pay === 'WAIT') c.xpw++; if (it.gType === 'IH') c.paxIH += it.pax; else if (it.gType === 'OS') c.paxOS += it.pax; if (it.walkin) { if (it.gType === 'IH') c.wkIH++; else c.wkOS++; }
     if (!st) { c.wait++; c.paxWait += it.pax; } else if (st === 'NoShow') c.ns++; else { c.paxIn += hdArrPax(it); if (st === 'Done') c.done++; else c.here++; if (st === 'Seated') c.seated++; }
     if (hdLateMin(it) > 0) c.late++;
+    if (st !== 'NoShow') { c.kids += hdKidsN(it); c.baby += Number(it.baby) || 0; if (it.kidMenu === 'Y') c.kmenu += Number(it.kids) || 0; }
     if (st !== 'NoShow' && (it.pay.bal > 0 || it.pay.unknown)) { c.unpaid++; c.bal += it.pay.bal; }
   });
   return c;
@@ -21844,14 +21919,88 @@ function hdPayBadge(it) {
   if (s === 'ok') return hl('<span class="hd-pay ok">\uE000LUNAS\uE001PAID\uE002') + (p.total ? ' · ' + idr(p.total) : '') + hdPayM(it) + '</span>';
   return hl('<span class="hd-pay unk">\uE000Nilai BEO belum diisi\uE001BEO value not set\uE002</span>');
 }
+/* ---------- Info tamu di kartu Hostess Desk (daftar & detail): ikut data masing-masing tamu ---------- */
+const hdRk = r => String(r == null ? '' : r).replace(/#E$/i, '').replace(/\s+/g, '').toUpperCase();
+/** Baris In-House untuk kamar tamu ini; hanya ada bila data In-House dimuat di Hostess Desk (untuk flag kursi & status comment card). */
+function hdIhRow(it) {
+  try {
+    if (it.gType !== 'IH' || !it.room || !ihHubOn() || !IH.guests || !IH.guests.length) return null;
+    const k = hdRk(it.room), g = IH.guests.find(x => hdRk(x.room) === k); if (!g) return null;
+    return { g: g, s: (IH.seats || []).find(x => !x.walk && x.room === g.room && x.svc === IH.svc) || null, walk: false };
+  } catch (e) { return null; }
+}
+/* Anak (umur 0–11 th): jumlah, umur, menu anak, kursi bayi (< 4 th). Tamu Inhouse tanpa isian anak memakai jumlah anak dari In-House. */
+const hdKidsN = it => Number(it.kids) || (it.gType === 'IH' && it.ih ? Number(it.ih.child) || 0 : 0);
+function hdKidAges(a) { return String(a || '').split(',').filter(Boolean).map(x => x === '0' ? '<1' : x); }
+function hdKidBadges(it) {
+  const n = hdKidsN(it); if (!n) return '';
+  const ag = hdKidAges(it.kidAges), own = Number(it.kids) > 0;
+  let o = ihBadge('<i class="fa-solid fa-child"></i> ' + hl('\uE000Anak\uE001Children\uE002') + ' ' + n + (own && ag.length ? ' (' + esc(ag.join(', ')) + ' ' + hl('\uE000th\uE001yrs\uE002') + ')' : ''), '#172554', '#2563eb', '#bfdbfe');
+  if (own && it.kidMenu === 'Y') o += ihBadge('<i class="fa-solid fa-utensils"></i> ' + hl('\uE000Menu anak\uE001Kids menu\uE002'), '#042f2e', '#14b8a6', '#99f6e4');
+  if (Number(it.baby) > 0) o += ihBadge('<i class="fa-solid fa-baby"></i> ' + hl('\uE000Kursi bayi\uE001Baby chair\uE002') + (it.baby > 1 ? ' ×' + it.baby : ''), '#422006', '#f59e0b', '#fde68a');
+  return o;
+}
+const hdCut = (t, n) => { t = String(t || '').replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n - 1) + '…' : t; };
+/** full=false: kartu daftar (ringkas, satu baris catatan). full=true: kartu detail (teks penuh). Tanpa data -> string kosong. */
+function hdInfo(it, full) {
+  const sub = [], bd = []; let note = '';
+  const NT = (lab, t) => '<b>' + lab + '</b> ' + esc(t);
+  if (it.gType === 'IH') {
+    const g = it.ih, r = hdIhRow(it);
+    if (it.room) sub.push(esc(it.room));
+    if (g) {
+      const nat = g.nat || it.gNat; if (nat) sub.push(esc(nat));
+      const a = ihDateShort(String(g.arrival || '').slice(0, 10)), d = ihDateShort(String(g.departure || '').slice(0, 10));
+      if (a && d) sub.push(a + ' → ' + d + (g.nights ? ' (' + g.nights + 'N)' : ''));
+      if (g.arr !== undefined) bd.push(g.bf ? ihBadge(esc(g.arr || 'BB'), '#052e1b', '#16a34a', '#86efac') : ihBadge('Room only', '#1e293b', '#64748b', '#cbd5e1'));
+      const fl = (String(g.fl || '') + ',' + String(r && r.s ? r.s.fl || '' : '')).split(',').filter((x, i, ar) => x && ar.indexOf(x) === i);
+      if (g.vip && fl.indexOf('V') < 0) fl.push('V');
+      fl.forEach(k => { if (IH_FL[k]) bd.push(ihBadge(full ? k + ' · ' + esc(ihl(IH_FL[k])) : k, IH_FL[k][2], IH_FL[k][3], IH_FL[k][4])); });
+      if (r) {
+        let cs = null; try { cs = ihCcSt(r); } catch (e) { cs = null; }
+        if (cs === 's') bd.push(ihBadge('<i class="fa-solid fa-circle-check"></i> ' + hl('\uE000Comment card diisi\uE001Comment card filled\uE002'), '#052e1b', '#16a34a', '#86efac'));
+        else if (cs === 'g') bd.push(ihBadge('<i class="fa-solid fa-file-circle-check"></i> ' + hl('\uE000Form comment card diberikan\uE001Comment card form given\uE002'), '#042f2e', '#14b8a6', '#99f6e4'));
+        else if (full && cs === 'n') bd.push(ihBadge('<i class="fa-solid fa-pen-to-square"></i> ' + hl('\uE000Belum diberi form comment card\uE001Comment card form not given\uE002'), '#422006', '#f59e0b', '#fde68a'));
+      }
+      bd.push(hdKidBadges(it));
+      const rq = String(g.request || '').trim(), rm = String(g.remark || '').trim(), sr = r && r.s && r.s.rmk ? String(r.s.rmk).trim() : '';
+      if (full) { const L = []; if (rq) L.push(NT(hm('\uE000Request:\uE001Request:\uE002'), rq)); if (rm) L.push(NT(hm('\uE000Remark:\uE001Remark:\uE002'), rm)); if (sr) L.push(NT(hm('\uE000Catatan layanan:\uE001Service note:\uE002'), sr)); note = L.join('<br>'); }
+      else { const t = rq || rm || sr; if (t) note = NT(hm(rq ? '\uE000Request:\uE001Request:\uE002' : '\uE000Catatan:\uE001Note:\uE002'), hdCut(t, 140)); }
+    } else sub.push(hl('\uE000kamar belum ada di In-House\uE001room not in In-House yet\uE002'));
+  } else {
+    if (it.gType === 'OS') sub.push(hl('\uE000Outsider\uE001Outsider\uE002')); else if (it.walkin) sub.push(hl('\uE000Walk-in\uE001Walk-in\uE002'));
+    if (it.agent) sub.push(esc(it.agent));
+    if (it.evType && !(it.walkin && it.evType === 'EVN')) { const en = evTypeName(it.evType); if (en) sub.push(esc(en)); }
+    if (it.staff) sub.push(hl('\uE000Handling: \uE001Handling: \uE002') + esc(it.staff));
+    if (it.gStay) sub.push(esc(it.gStay)); if (it.gNat) sub.push(esc(it.gNat));
+    if (full) { if (it.phone) sub.push(esc(it.phone)); if (it.gEmail) sub.push(esc(it.gEmail)); }
+    const dt = String(it.dietary || '').trim(), mn = String(it.menu || '').trim();
+    bd.push(hdKidBadges(it));
+    if (!full && dt) bd.push(ihBadge('<i class="fa-solid fa-triangle-exclamation"></i> ' + esc(hdCut(dt, 30)), '#4c0519', '#be123c', '#fecdd3'));
+    if (mn) bd.push(ihBadge(esc(hdCut(mn, full ? 80 : 30)), '#1e293b', '#64748b', '#cbd5e1'));
+    const hn = it.h && it.h.note ? String(it.h.note).trim() : '';
+    if (!full && hn) note = NT(hm('\uE000Catatan:\uE001Note:\uE002'), hdCut(hn, 140));
+  }
+  return { sub: sub, bd: bd.join(''), note: note };
+}
+/** Blok info kartu daftar (peta): sub-baris, lencana, satu baris catatan. */
+function hdInfoRow(it) {
+  const i = hdInfo(it, false); if (!i.sub.length && !i.bd && !i.note) return '';
+  return '<span class="hm-inf">' + (i.sub.length ? '<span class="s1">' + i.sub.join(' · ') + '</span>' : '') + (i.bd ? '<span class="s2">' + i.bd + '</span>' : '') + (i.note ? '<span class="s3">' + i.note + '</span>' : '') + '</span>';
+}
+/** Blok info kartu detail: lencana + teks penuh. */
+function hdInfoFull(it) {
+  const i = hdInfo(it, true); if (!i.bd && !i.note) return '';
+  return '<div class="hd-info">' + (i.bd ? '<div class="s2">' + i.bd + '</div>' : '') + (i.note ? '<div class="s3">' + i.note + '</div>' : '') + '</div>';
+}
 /** Baris info tamu di kartu Host Desk: tamu Inhouse mengikuti data In-House Guest (nama kamar, kebangsaan, VIP, permintaan); Outsider: hotel menginap / kontak. */
 function hdGuestLine(it) {
-  if (!it.gType) return '';
+  if (!it.gType) return hdInfoFull(it);
   const p = [];
-  if (it.gType === 'IH') { const g = it.ih; if (g) { if (g.guest && g.guest.toLowerCase() !== String(it.guest || '').toLowerCase()) p.push(esc(g.guest)); if (g.nat || it.gNat) p.push(esc(g.nat || it.gNat)); if (g.vip) p.push('VIP ' + esc(g.vip)); if (g.request) p.push(esc(g.request.slice(0, 90))); } else p.push(hl('\uE000kamar belum ada di In-House\uE001room not in In-House yet\uE002')); }
+  if (it.gType === 'IH') { const g = it.ih; if (g) { if (g.guest && g.guest.toLowerCase() !== String(it.guest || '').toLowerCase()) p.push(esc(g.guest)); if (g.nat || it.gNat) p.push(esc(g.nat || it.gNat)); if (g.vip) p.push('VIP ' + esc(g.vip)); } else p.push(hl('\uE000kamar belum ada di In-House\uE001room not in In-House yet\uE002')); }
   else { if (it.gStay) p.push(esc(it.gStay)); if (it.gNat) p.push(esc(it.gNat)); if (it.phone) p.push(esc(it.phone)); if (it.gEmail) p.push(esc(it.gEmail)); }
   if (it.ob && it.gType === 'IH') { if (it.phone) p.push(esc(it.phone)); if (it.gEmail) p.push(esc(it.gEmail)); }
-  return p.length ? '<div class="hd-sub">' + p.join(' · ') + '</div>' : '';
+  return (p.length ? '<div class="hd-sub">' + p.join(' · ') + '</div>' : '') + hdInfoFull(it);
 }
 const hdWtrDl = () => '<datalist id="hdWtrDl">' + (S.staffNames || []).map(x => '<option value="' + esc(x) + '">').join('') + '</datalist>';
 function hdParentName(id) { const p = HD.items.find(x => x.id === id); return p ? String(p.guest || p.name || id) : id; }
@@ -21913,7 +22062,7 @@ function hdRender(force) {
   hdLaneUi();
   obpBadge(c.obp);
   $('hdRo').innerHTML = hdWtrDl() + (HD.canEdit ? '' : hl('<div class="hd-ro"><i class="fa-solid fa-eye"></i> \uE000Mode lihat saja — akun ini tidak punya izin Edit Hostess Desk.\uE001View only — this account has no Hostess Desk edit permission.\uE002</div>'));
-  $('hdTiles').innerHTML = [[hl('\uE000Reservasi\uE001Bookings\uE002'), cs.all], ['Pax booking', cs.pax], [hl('\uE000Pax hadir\uE001In\uE002'), cs.paxIn], [hl('\uE000Belum datang\uE001Waiting\uE002'), cs.wait + ' · ' + cs.paxWait + ' pax'], [hl('\uE000Terlambat\uE001Late\uE002'), cs.late], [hl('\uE000Sisa tagihan\uE001Balance due\uE002'), cs.bal ? idr(cs.bal) : hl('\uE000Lunas\uE001Paid\uE002')]].concat(cs.paxIH + cs.paxOS > 0 ? [[hl('\uE000Pax Inhouse · Outsider\uE001Inhouse · Outsider pax\uE002'), cs.paxIH + ' · ' + cs.paxOS]] : []).concat(cs.wkIH + cs.wkOS > 0 ? [[hl('\uE000Walk-in (IH · OS)\uE001Walk-in (IH · OS)\uE002'), (cs.wkIH + cs.wkOS) + ' (' + cs.wkIH + ' · ' + cs.wkOS + ')']] : []).map(t => '<div class="hd-tile"><b>' + esc(t[1]) + '</b><span>' + esc(t[0]) + '</span></div>').join('');
+  $('hdTiles').innerHTML = [[hl('\uE000Reservasi\uE001Bookings\uE002'), cs.all], ['Pax booking', cs.pax], [hl('\uE000Pax hadir\uE001In\uE002'), cs.paxIn], [hl('\uE000Belum datang\uE001Waiting\uE002'), cs.wait + ' · ' + cs.paxWait + ' pax'], [hl('\uE000Terlambat\uE001Late\uE002'), cs.late], [hl('\uE000Sisa tagihan\uE001Balance due\uE002'), cs.bal ? idr(cs.bal) : hl('\uE000Lunas\uE001Paid\uE002')]].concat(cs.paxIH + cs.paxOS > 0 ? [[hl('\uE000Pax Inhouse · Outsider\uE001Inhouse · Outsider pax\uE002'), cs.paxIH + ' · ' + cs.paxOS]] : []).concat(cs.wkIH + cs.wkOS > 0 ? [[hl('\uE000Walk-in (IH · OS)\uE001Walk-in (IH · OS)\uE002'), (cs.wkIH + cs.wkOS) + ' (' + cs.wkIH + ' · ' + cs.wkOS + ')']] : []).concat(cs.kids > 0 ? [[hl('\uE000Anak · kursi bayi · menu anak\uE001Children · baby chair · kids menu\uE002'), cs.kids + ' · ' + cs.baby + ' · ' + cs.kmenu]] : []).map(t => '<div class="hd-tile"><b>' + esc(t[1]) + '</b><span>' + esc(t[0]) + '</span></div>').join('');
   $('hdChips').innerHTML = [['all', hl('\uE000Semua\uE001All\uE002'), cs.all], ['wait', hl('\uE000Belum datang\uE001Waiting\uE002'), cs.wait], ['here', hl('\uE000Di dalam\uE001Inside\uE002'), cs.here], ['late', hl('\uE000Terlambat\uE001Late\uE002'), cs.late], ['unpaid', hl('\uE000Belum lunas\uE001Unpaid\uE002'), cs.unpaid], ['done', hl('\uE000Selesai\uE001Done\uE002'), cs.done], ['ns', 'No-show', cs.ns]].concat(cs.xpw ? [['xpw', hl('\uE000Menunggu bayar\uE001Awaiting payment\uE002'), cs.xpw]] : []).concat(cs.obp ? [['obp', hl('Online menungguOnline pending'), cs.obp]] : [])
     .map(x => '<button class="hd-chip' + (HD.f === x[0] ? ' on' : '') + '" data-hd="f" data-v="' + x[0] + '">' + x[1] + ' (' + x[2] + ')</button>').join('');
   const vis = hdVisible(); let html = '', band = '';
@@ -22114,7 +22263,7 @@ async function hdCardEdit(id) {
   const SRC = W || evL, staffLocked = !W && !!String(it.staff || '').trim(), payTxt = it.payStatus === 'Paid' ? xM('Lunas', 'Paid') : it.payStatus === 'Partial' ? xM('Sebagian', 'Partial') : xM('Belum bayar', 'Unpaid');
   const gTypeTxt = IH ? 'Inhouse' + (it.room ? ' · ' + it.room : '') : OS ? 'Outsider' : '';
   openForm({ noEnter: 1, cancelLabel: hl('BatalCancel'), title: hl('Ubah kartu tamuEdit guest card'), submitLabel: hl('Simpan perubahanSave changes'), btn: 'btn-emerald', wide: true,
-    values: { guest: it.guest || '', evType: it.evType || 'EVN', parent: it.pe || '', phone: it.phone || '', email: it.gEmail || '', stay: it.gStay || '', nat: it.gNat || '', pax: it.pax, time: it.time || '', price: showPrice ? p.total : '', dietary: it.dietary || '', staff: it.staff || '', waiter: it.h.waiter || '', source: srcCur, agentId: agO.cur || '', createdBy: it.createdBy || '', gType: it.gType === 'IH' ? 'IH' : 'OS', room: it.room || '', payStatusTxt: payTxt, gTypeTxt: gTypeTxt, note: it.h.note || '', payMeth: curM, payRef: curN },
+    values: { guest: it.guest || '', evType: it.evType || 'EVN', parent: it.pe || '', phone: it.phone || '', email: it.gEmail || '', stay: it.gStay || '', nat: it.gNat || '', pax: it.pax, time: it.time || '', price: showPrice ? p.total : '', dietary: it.dietary || '', kids: it.kids || 0, kidAges: it.kidAges || '', kidMenu: it.kidMenu || '', staff: it.staff || '', waiter: it.h.waiter || '', source: srcCur, agentId: agO.cur || '', createdBy: it.createdBy || '', gType: it.gType === 'IH' ? 'IH' : 'OS', room: it.room || '', payStatusTxt: payTxt, gTypeTxt: gTypeTxt, note: it.h.note || '', payMeth: curM, payRef: curN },
     fields: [
       { type: 'html', name: 'ceInfo', html: '<div class="hd-ro" style="background:#1e293b;border-color:#334155;color:#e2e8f0">' + (W ? 'WALK-IN · ' : '') + esc(it.name || '') + (IH ? ' · INHOUSE ' + esc(it.room) : OS ? ' · OUTSIDER' : '') + ' · ' + esc(it.h.st ? hst(it.h.st) : hm('\uE000Belum datang\uE001Not arrived\uE002')) + '</div>' },
       { name: 'guest', label: hl('\uE000Nama tamu\uE001Guest name\uE002'), req: true },
@@ -22128,6 +22277,9 @@ async function hdCardEdit(id) {
       { name: 'pax', label: hl('\uE000Jumlah pax\uE001Pax\uE002'), type: 'number', min: 1, max: 9999, step: 1, req: true },
       ...(showPrice ? [{ name: 'price', label: hl('\uE000Valuation / harga (IDR)\uE001Valuation / price (IDR)\uE002'), type: 'number', min: 0, step: 1 }] : []),
       { name: 'dietary', label: hl('\uE000Alergi\uE001Allergy\uE002') },
+      { name: 'kids', label: hl('\uE000Jumlah anak (umur 0–11 th, termasuk dalam pax)\uE001Children (age 0–11, included in pax)\uE002'), type: 'number', min: 0, max: 30, step: 1 },
+      { name: 'kidAges', label: hl('\uE000Umur anak (pisahkan koma; 0 = di bawah 1 th)\uE001Children ages (comma separated; 0 = under 1 yr)\uE002'), placeholder: hl('\uE000mis. 3, 7\uE001e.g. 3, 7\uE002') },
+      { name: 'kidMenu', label: hl('\uE000Menu anak\uE001Kids menu\uE002'), type: 'select', options: [{ v: '', l: '—' }, { v: 'Y', l: hl('\uE000Ya, perlu menu anak\uE001Yes, kids menu needed\uE002') }] },
       { name: 'payStatusTxt', label: hl('\uE000Status pembayaran (ubah lewat tombol Terima pembayaran)\uE001Payment status (change with the Receive button)\uE002'), readonly: true },
       ...(showPay ? [{ name: 'payMeth', label: hl('\uE000Jenis pembayaran\uE001Payment type\uE002'), type: 'select', options: [{ v: '', l: '—' }].concat(INVC_METHODS_C) }, { name: 'payRef', label: hl('\uE000Referensi (Room Charge: nomor kamar / folio)\uE001Reference (Room Charge: room number / folio)\uE002'), max: 60 }] : []),
       ...(SRC ? [{ name: 'source', label: hl('\uE000Sumber booking\uE001Booking source\uE002'), type: 'select', change: 'ev-source', options: [{ v: 'Direct', l: 'Direct' }, { v: 'Agent', l: 'Agent' }, { v: 'Staff', l: 'Staff' }] }, { name: 'agentId', label: 'Agent', type: 'select', options: agO.opts }] : []),
@@ -22139,7 +22291,7 @@ async function hdCardEdit(id) {
     onSubmit: async f => {
       const pax = Math.round(Number(f.pax)); if (!(pax >= 1)) throw new Error(hl('Jumlah pax wajib diisi.Pax is required.'));
       if (!String(f.guest || '').trim()) throw new Error(hl('Nama tamu wajib diisi.Guest name is required.'));
-      const body = { id: id, guest: f.guest, pax: pax, time: f.time, dietary: f.dietary, note: f.note };
+      const body = { id: id, guest: f.guest, pax: pax, time: f.time, dietary: f.dietary, note: f.note, kids: Math.max(0, Math.round(Number(f.kids) || 0)), kidAges: f.kidAges || '', kidMenu: f.kidMenu || '' };
       if (W || OS || evL) body.nat = f.nat;
       if (W ? (f.gType !== 'IH') : OS) body.stay = f.stay;
       if (W ? CT : (OS || evL)) body.email = f.email;
@@ -22713,9 +22865,10 @@ function hdMapSvg(ar, occ, o) {
 function hdGuestRow(it, lt) {
   const st = it.h.st, tl = hdTblList(it.h.tbl), out = tl.filter(l => !lt[hdKey(l)]), late = hdLateMin(it) > 0, warn = hdCapNote(it, lt);
   const wm = hdIsQueue(it) ? hdWaitMin(it) : null, nm = esc(it.guest || it.name);
-  return '<button type="button" class="hm-row hm-card' + (HD.sel === it.id ? ' on' : '') + (late ? ' late' : '') + (hdIsQueue(it) ? ' q' : '') + '" data-hd="pick" data-id="' + esc(it.id) + '">' +
+  let info = ''; try { info = hdInfoRow(it); } catch (e) { info = ''; }
+  return '<button type="button" class="hm-row hm-card' + (info ? ' hi' : '') + (HD.sel === it.id ? ' on' : '') + (late ? ' late' : '') + (hdIsQueue(it) ? ' q' : '') + '" data-hd="pick" data-id="' + esc(it.id) + '">' +
     '<span class="hm-tn' + (tl.length ? '' : ' none') + '">' + (tl.length ? esc(tl.join(', ')) : '—') + '</span>' +
-    '<span class="hm-l1"><span class="hm-t">' + esc(it.time || '--:--') + '</span><b title="' + nm + '">' + nm + '</b></span>' +
+    '<span class="hm-l1"><span class="hm-t">' + esc(it.time || '--:--') + '</span><b title="' + nm + '">' + nm + '</b></span>' + info +
     '<span class="hm-l2"><span class="hm-p">' + it.pax + ' pax</span>' + (warn ? '<span class="hm-wr">⚠ ' + warn + hkursi() + '</span>' : '') + (wm != null ? '<span class="hm-w">⏱ ' + wm + hl(' \uE000mnt\uE001min\uE002</span>') : '') + (out.length ? '<em>(' + esc(out.join(', ')) + hl(' \uE000di luar denah\uE001not on map\uE002)</em>') : '') + '</span>' +
     '<span class="hm-s s-' + (st || 'None') + '">' + HD_ST[st][HD_EN ? 1 : 0] + '</span></button>';
 }
@@ -22870,6 +23023,9 @@ async function wkForm(c) {
     { name: 'pax', label: hl('Jumlah paxPax'), type: 'number', min: 1, max: 9999, step: 1, req: true },
     { name: 'price', label: hl('Valuation / harga (IDR, boleh kosong)Valuation / price (IDR, optional)'), type: 'number', min: 0, step: 1, hint: c.lane ? hl('\uE000Walk-in event: nilai ini dihitung ke Best Achievement of the Month staf yang menangani.\uE001Event walk-in: this value counts towards the Best Achievement of the Month of the handling staff.\uE002') : '' },
     { name: 'dietary', label: hl('AlergiAllergy'), placeholder: hl('mis. kacang, seafoode.g. nuts, seafood') },
+    { name: 'kids', label: hl('\uE000Jumlah anak (umur 0–11 th, termasuk dalam pax)\uE001Children (age 0–11, included in pax)\uE002'), type: 'number', min: 0, max: 30, step: 1 },
+    { name: 'kidAges', label: hl('\uE000Umur anak (pisahkan koma; 0 = di bawah 1 th)\uE001Children ages (comma separated; 0 = under 1 yr)\uE002'), placeholder: hl('\uE000mis. 3, 7\uE001e.g. 3, 7\uE002') },
+    { name: 'kidMenu', label: hl('\uE000Menu anak\uE001Kids menu\uE002'), type: 'select', options: [{ v: '', l: '—' }, { v: 'Y', l: hl('\uE000Ya, perlu menu anak\uE001Yes, kids menu needed\uE002') }] },
     { name: 'payStatus', label: hl('Status pembayaranPayment status'), type: 'select', change: 'wk-pay', options: [{ v: 'Unpaid', l: hl('Belum bayarUnpaid') }, { v: 'Paid', l: hl('LunasPaid') }] },
     { name: 'payMeth', label: hl('Jenis pembayaranPayment type'), type: 'select', change: 'wk-paym', options: INVC_METHODS_C },
     { name: 'payRef', label: hl('Referensi (Room Charge: nomor kamar / folio)Reference (Room Charge: room number / folio)'), max: 60 },
@@ -22895,7 +23051,7 @@ async function wkForm(c) {
       if (!String(f.staff || '').trim()) throw new Error(hl('Handling Staff / Booking By wajib diisi.Handling Staff / Booking By is required.'));
       const date = c.askDate ? f.date : c.date;
       const LI = IH && !c.lane;   /* Inhouse biasa; di kolom event / beach / private tamu Inhouse diperlakukan sama dengan Outsider */
-      const base = { guest: f.guest, gType: f.gType, room: IH ? f.room : '', stay: IH ? '' : f.stay, email: LI ? '' : f.email, phone: LI ? '' : f.phone, nat: f.nat, pax: pax, price: LI ? 0 : (Number(f.price) || 0), dietary: f.dietary, source: LI ? 'Direct' : f.source, agentId: !LI && f.source === 'Agent' ? f.agentId : '', staff: f.staff, waiter: f.waiter, date: date, time: f.time, note: f.note, tbl: q ? '' : f.tbl, arrived: q ? true : f.status !== '0' };
+      const base = { guest: f.guest, gType: f.gType, room: IH ? f.room : '', stay: IH ? '' : f.stay, email: LI ? '' : f.email, phone: LI ? '' : f.phone, nat: f.nat, pax: pax, price: LI ? 0 : (Number(f.price) || 0), dietary: f.dietary, kids: Math.max(0, Math.round(Number(f.kids) || 0)), kidAges: f.kidAges || '', kidMenu: f.kidMenu || '', source: LI ? 'Direct' : f.source, agentId: !LI && f.source === 'Agent' ? f.agentId : '', staff: f.staff, waiter: f.waiter, date: date, time: f.time, note: f.note, tbl: q ? '' : f.tbl, arrived: q ? true : f.status !== '0' };
       if (!LI && f.payStatus === 'Paid') { if (f.payMeth === 'Room Charge' && IH && !String(f.payRef || '').trim() && String(f.room || '').trim()) f.payRef = (HD_EN ? 'Room ' : 'Kamar ') + String(f.room).trim();   /* Inhouse: referensi = nomor kamar bila belum diisi */
         if (f.payMeth === 'Room Charge' && !String(f.payRef || '').trim()) throw new Error(hl('\uE000Room Charge: isi nomor kamar / folio.\uE001Room Charge: enter the room number / folio.\uE002')); base.payStatus = 'Paid'; base.payMeth = f.payMeth; base.payRef = String(f.payRef || '').trim(); }
       if (c.lane) { base.lane = c.lane; base.evType = f.evType || 'EVN'; if (f.parent) base.parent = f.parent; }
@@ -23485,7 +23641,9 @@ function ihRows(all) {
 }
 const ihSt = r => r.s ? r.s.st || '' : '';
 /** Setelah Selesai, meja / waiter hanya bisa diubah Captain, Supervisor, Manager, FBM / Super Admin (server juga menolak). */
-const ihCanFix = () => !S.user || ['Staff', 'Viewer'].indexOf(S.user.role) < 0;
+/** Hostess = akun non-Viewer dengan Jabatan memuat Hostess / Hostes (sama dengan server); bebas mengubah meja / waiter setelah tamu Selesai. */
+const ihIsHost = () => !!(S.user && S.user.role !== 'Viewer' && /\bhostess?\b/i.test(String(S.user.position || '')));
+const ihCanFix = () => !S.user || ['Staff', 'Viewer'].indexOf(S.user.role) < 0 || ihIsHost();
 const ihCanFixC = () => IH.canFixC !== undefined ? IH.canFixC : !S.user || ["Manager", "Super Admin"].indexOf(S.user.role) >= 0;   // boleh mengubah data setelah layanan ditutup (izin matriks; server yang memutuskan)
 const ihClosedNow = () => IH.cl && IH.cl[IH.svc] !== undefined ? !!IH.cl[IH.svc] : !!IH.closed;   // sudah lewat jam tutup layanan yang dipilih
 const ihCloseAt = () => (IH.ca && IH.ca[IH.svc]) || IH.closeAt || '11:00';
@@ -23887,7 +24045,7 @@ function ihFormUndo(key) {
 }
 /** Export data tamu Outsider (Excel / CSV) untuk email / WA blast. Hanya Captain ke atas (server juga menolak). */
 function ihOutExportForm() {
-  if (!ihCanFix()) { toast(hm('\uE000Export data outsider hanya untuk Captain, Supervisor, Manager, dan FBM.\uE001Outsider export is only for Captain, Supervisor, Manager and FBM.\uE002'), 'error'); return; }
+  if (!ihCanFix()) { toast(hm('\uE000Export data outsider hanya untuk Hostess, Captain, Supervisor, Manager, dan FBM.\uE001Outsider export is only for Hostess, Captain, Supervisor, Manager and FBM.\uE002'), 'error'); return; }
   const sel = (name, label, opts, hint) => ({ name: name, label: label, type: 'select', options: opts.map(o => ({ v: o[0], l: o[1] })), hint: hint });
   openForm({ title: hl('\uE000Export data tamu Outsider\uE001Export Outsider guest data\uE002'), cancelLabel: hl('\uE000Batal\uE001Cancel\uE002'), submitLabel: hl('\uE000Export\uE001Export\uE002'), values: { from: IH.from || IH.date, to: IH.to || IH.date, scope: 'contact', grp: 'unique', fmt: 'xlsx' },
     fields: [{ name: 'from', label: hl('\uE000Dari tanggal\uE001From\uE002'), type: 'date', req: true }, { name: 'to', label: hl('\uE000Sampai tanggal\uE001To\uE002'), type: 'date', req: true },

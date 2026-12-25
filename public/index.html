@@ -58,6 +58,7 @@ h1 em{font-style:italic;color:var(--gold2);font-weight:500}
 h2{font:600 28px/1.1 var(--serif);margin:0 0 4px}
 .lead{margin:0 0 14px;color:var(--mut);font-size:14px}
 .lbl{display:block;font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin:16px 0 8px}
+.kbox{margin:12px 0 2px;padding:12px 14px;border:1.5px solid var(--line);border-radius:16px;background:#fff}.kbox .kr{display:flex;align-items:center;justify-content:space-between;gap:10px}.kbox .kl{font:600 14px var(--sans);color:var(--ink)}.kst{display:flex;align-items:center;gap:6px}.kst button{width:38px;height:38px;border-radius:11px;border:0;background:var(--paper2);color:var(--ink);font:600 22px var(--sans);cursor:pointer}.kst button:disabled{opacity:.3}.kst b{min-width:24px;text-align:center;font:700 17px var(--sans)}.kages{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.kages label{display:block;font:600 12px var(--sans);color:var(--ink2,#6b5f4a)}.kages select{width:100%;margin-top:3px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 10px;font:16px var(--sans);color:var(--ink);min-height:46px;appearance:auto}.kmenu{display:flex;align-items:center;gap:8px;margin-top:10px;font:600 14px var(--sans);color:var(--ink)}.kmenu input{width:20px;height:20px}.kerr{color:#c2410c;font:600 13px var(--sans);margin-top:8px}
 .stepper{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:6px}
 .stepper button{width:52px;height:52px;border-radius:14px;border:0;background:var(--paper2);color:var(--ink);font:600 28px var(--sans);cursor:pointer;transition:.15s}
 .stepper button:active{transform:scale(.92)}.stepper button:disabled{opacity:.3}
@@ -344,6 +345,7 @@ var TXT = {
   t2: 'A little about you', l2: 'So we can confirm your table.', fname: 'Full name', fnat: 'Nationality', natPick: 'Select your country…', natOther: 'Other', eNat: 'Please select your nationality.', fphone: 'WhatsApp number', phoneH: 'With country code, e.g. +62 812 3456 7890', femail: 'Email', emailH: 'Your confirmation is sent here', stay: 'Where are you staying?', stayIH: 'At {h}', stayOS: 'Another hotel or villa', stayLoc: 'Not staying (local)', room: 'Room number', hotelF: 'Hotel or villa (optional)',
   occ: 'Is it a special occasion?', occ_birthday: 'Birthday', occ_anniversary: 'Anniversary', occ_proposal: 'Proposal', occ_honeymoon: 'Honeymoon', occ_romantic: 'Romantic', occ_family: 'Family', occ_business: 'Business', occ_other: 'Other', occMsg: 'Lovely! Our team will add a little surprise.',
   allergy: 'Allergies or dietary needs', allergyP: 'Optional', special: 'Anything else we should know?', specialP: 'e.g. beachfront table, high chair, quiet corner', eName: 'Please enter your name.', ePhone: 'Please enter a valid number.', eEmail: 'Please enter a valid email.', eRoom: 'Please enter your room number.',
+  kidsL: 'Including children (age 0–11)', kidN: 'Child {n}', kidAgeQ: 'Age…', kidU1: 'Under 1 year', kidYr: '{n} years', kidMenuL: 'Kids menu please', kidNeed: 'Please choose the age of every child.', rKids: 'Children', kMenuShort: 'kids menu', kAgeFmt: '{a} yrs', kU1: 'under 1',
   t3: 'Review and confirm', l3: 'Check the details, then tap confirm.', rWhen: 'When', rGuests: 'Guests', rName: 'Name', rContact: 'Contact', rOcc: 'Occasion', rNote: 'Notes', policyA: 'Your table is confirmed instantly.', policyP: 'Our team confirms your request shortly. You will see it here and by email.', policyC: 'Free cancellation until {h} hours before.', consent: 'By confirming you agree that we may contact you about this booking.', confirm: 'Confirm reservation', sending: 'Securing your table…', edit: 'Edit',
   rTitleC: 'You are all set!', rTitleP: 'Request received', rLeadC: 'Your table is reserved. We cannot wait to welcome you.', rLeadP: 'We are confirming your table. This page updates by itself, and we will email you too.', rLeadD: 'Sorry, we could not confirm this booking.', rLeadX: 'This reservation is cancelled.',
   bC: 'Confirmed', bP: 'Awaiting confirmation', bD: 'Not available', bX: 'Cancelled', code: 'Booking code', cal: 'Add to calendar', gcal: 'Google Calendar', dir: 'Directions', wa: 'WhatsApp us', cancel: 'Cancel booking', again: 'Book another time', share: 'Share',
@@ -357,13 +359,14 @@ var TXT = {
   t2: 'Sedikit tentang Anda', l2: 'Supaya kami dapat mengonfirmasi meja Anda.', fname: 'Nama lengkap', fnat: 'Kewarganegaraan', natPick: 'Pilih negara Anda…', natOther: 'Lainnya', eNat: 'Pilih kewarganegaraan Anda.', fphone: 'Nomor WhatsApp', phoneH: 'Dengan kode negara, mis. +62 812 3456 7890', femail: 'Email', emailH: 'Konfirmasi dikirim ke sini', stay: 'Anda menginap di mana?', stayIH: 'Di {h}', stayOS: 'Hotel atau vila lain', stayLoc: 'Tidak menginap (lokal)', room: 'Nomor kamar', hotelF: 'Hotel atau vila (opsional)',
   occ: 'Ada momen spesial?', occ_birthday: 'Ulang tahun', occ_anniversary: 'Anniversary', occ_proposal: 'Melamar', occ_honeymoon: 'Bulan madu', occ_romantic: 'Romantis', occ_family: 'Keluarga', occ_business: 'Bisnis', occ_other: 'Lainnya', occMsg: 'Indah! Tim kami akan menyiapkan kejutan kecil.',
   allergy: 'Alergi atau pantangan makanan', allergyP: 'Opsional', special: 'Ada permintaan lain?', specialP: 'mis. meja tepi pantai, kursi bayi, sudut tenang', eName: 'Isi nama Anda.', ePhone: 'Isi nomor yang valid.', eEmail: 'Isi email yang valid.', eRoom: 'Isi nomor kamar Anda.',
+  kidsL: 'Termasuk anak-anak (umur 0–11 th)', kidN: 'Anak {n}', kidAgeQ: 'Umur…', kidU1: 'Di bawah 1 th', kidYr: '{n} th', kidMenuL: 'Perlu menu anak', kidNeed: 'Pilih umur setiap anak.', rKids: 'Anak', kMenuShort: 'menu anak', kAgeFmt: '{a} th', kU1: 'di bawah 1',
   t3: 'Periksa dan konfirmasi', l3: 'Cek datanya, lalu ketuk konfirmasi.', rWhen: 'Waktu', rGuests: 'Tamu', rName: 'Nama', rContact: 'Kontak', rOcc: 'Momen', rNote: 'Catatan', policyA: 'Meja Anda langsung dikonfirmasi.', policyP: 'Tim kami segera mengonfirmasi permintaan Anda. Terlihat di halaman ini dan lewat email.', policyC: 'Batal gratis sampai {h} jam sebelumnya.', consent: 'Dengan konfirmasi, Anda setuju kami menghubungi Anda terkait booking ini.', confirm: 'Konfirmasi reservasi', sending: 'Mengamankan meja Anda…', edit: 'Ubah',
   rTitleC: 'Semua beres!', rTitleP: 'Permintaan diterima', rLeadC: 'Meja Anda sudah dipesan. Kami tak sabar menyambut Anda.', rLeadP: 'Kami sedang mengonfirmasi meja Anda. Halaman ini berubah otomatis, dan kami juga kirim email.', rLeadD: 'Maaf, booking ini belum dapat kami konfirmasi.', rLeadX: 'Reservasi ini sudah dibatalkan.',
   bC: 'Terkonfirmasi', bP: 'Menunggu konfirmasi', bD: 'Tidak tersedia', bX: 'Dibatalkan', code: 'Kode booking', cal: 'Tambah ke kalender', gcal: 'Google Kalender', dir: 'Petunjuk arah', wa: 'WhatsApp kami', cancel: 'Batalkan booking', again: 'Pilih jam lain', share: 'Bagikan',
   cTitle: 'Batalkan booking ini?', cText: 'Meja Anda akan dibuka untuk tamu lain.', cYes: 'Ya, batalkan', cNo: 'Tetap simpan', cDone: 'Booking dibatalkan.', cLate: 'Pembatalan online sudah ditutup. Silakan hubungi kami.', declReason: 'Catatan dari tim kami', confirmedNow: 'Kabar baik — meja Anda dikonfirmasi!',
   paused: 'Reservasi online sedang dijeda', pausedL: 'Silakan hubungi kami, dengan senang hati kami bantu memesan meja.', netErr: 'Koneksi bermasalah. Isian Anda aman. Periksa internet Anda lalu tekan Coba lagi.', taken: 'Jam itu baru saja terisi. Pilih jam lain.', welcome: 'Selamat datang kembali, {n}', foot: 'Santai Beach House · {h}', mine: 'Booking Anda', notFound: 'Booking ini tidak ditemukan.' }
 };
-var LANG = 'en', CFG = null, S = { pax: 2, date: '', time: '', step: 1, days: [], daysFor: 0, slots: null, slotsKey: '', loading: false, f: { nat: '', name: '', phone: '', email: '', stay: 'OS', room: '', hotel: '', occ: '', allergy: '', note: '', promo: false }, err: {}, bk: null, mode: 'book', poll: null, busy: false };
+var LANG = 'en', CFG = null, S = { pax: 2, kids: 0, kidAges: [], kidMenu: false, date: '', time: '', step: 1, days: [], daysFor: 0, slots: null, slotsKey: '', loading: false, f: { nat: '', name: '', phone: '', email: '', stay: 'OS', room: '', hotel: '', occ: '', allergy: '', note: '', promo: false }, err: {}, bk: null, mode: 'book', poll: null, busy: false };
 var $ = function (id) { return document.getElementById(id); };
 function t(k, v) { var s = (TXT[LANG] && TXT[LANG][k]) || TXT.en[k] || k; if (v) for (var x in v) s = s.split('{' + x + '}').join(v[x]); return s; }
 function el(tag, a, kids) {
@@ -396,8 +399,8 @@ function errText(e) {
 
 /* ---------- isian tidak hilang saat sinyal putus / halaman dimuat ulang (sessionStorage; dihapus setelah booking berhasil) ---------- */
 var DRAFT_KEY = 'sbhDraft';
-function draftSave() { try { var f = {}; for (var k in S.f) if (k !== 'promo' && typeof S.f[k] !== 'object') f[k] = S.f[k]; sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ t: Date.now(), f: f, pax: S.pax })); } catch (e) { /* no-op */ } }
-function draftLoad() { try { var d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || 'null'); if (!d || !d.f || Date.now() - d.t > 3 * 3600 * 1000) return; for (var k in d.f) if (k in S.f && k !== 'promo') S.f[k] = d.f[k]; if (d.pax >= 1) S.pax = d.pax; } catch (e) { /* no-op */ } }
+function draftSave() { try { var f = {}; for (var k in S.f) if (k !== 'promo' && typeof S.f[k] !== 'object') f[k] = S.f[k]; sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ t: Date.now(), f: f, pax: S.pax, k: { n: S.kids, a: S.kidAges, m: S.kidMenu } })); } catch (e) { /* no-op */ } }
+function draftLoad() { try { var d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || 'null'); if (!d || !d.f || Date.now() - d.t > 3 * 3600 * 1000) return; for (var k in d.f) if (k in S.f && k !== 'promo') S.f[k] = d.f[k]; if (d.pax >= 1) S.pax = d.pax; if (d.k && d.k.n >= 0) { S.kids = d.k.n | 0; S.kidAges = (d.k.a || []).slice(0, 29); S.kidMenu = !!d.k.m; kidsClamp(); } } catch (e) { /* no-op */ } }
 function draftClear() { try { sessionStorage.removeItem(DRAFT_KEY); } catch (e) { /* no-op */ } }
 (function () { var tm = 0; function later() { clearTimeout(tm); tm = setTimeout(draftSave, 500); } document.addEventListener('input', later); document.addEventListener('change', later); })();
 function isNet(e) { var m = String((e && e.message) || e || ''); return !m || (/NET|Failed to fetch|NetworkError|Load failed|timeout/i.test(m) && !/\uE000|SLOT_TAKEN/.test(m)); }
@@ -482,23 +485,50 @@ function renderStep1(p) {
   var n = el('div', { class: 'n', id: 'paxN' }, [String(S.pax), el('small', { text: S.pax === 1 ? t('guest1') : t('guestN') })]);
   st.appendChild(minus); st.appendChild(n); st.appendChild(plus); p.appendChild(st);
   p.appendChild(el('div', { id: 'bigBox' }));
+  p.appendChild(el('div', { id: 'kidBox' }));
   p.appendChild(el('span', { class: 'lbl', text: t('date') }));
   p.appendChild(el('div', { class: 'days', id: 'days' }));
   p.appendChild(el('div', { id: 'sunBox' }));
   p.appendChild(el('span', { class: 'lbl', text: t('time') }));
   p.appendChild(el('div', { id: 'slotArea' }));
-  var go = el('button', { type: 'button', class: 'btn pri', id: 'go1', text: t('cont'), onclick: function () { if (S.time) { S.step = 2; vib(); render(); scrollTop(); } } });
+  var go = el('button', { type: 'button', class: 'btn pri', id: 'go1', text: t('cont'), onclick: function () { if (!kidsOk()) { var e2 = $('kErr'); if (e2) e2.textContent = t('kidNeed'); return; } if (S.time) { S.step = 2; vib(); render(); scrollTop(); } } });
   p.appendChild(el('div', { class: 'btns' }, [go]));
-  renderBig(); renderDays(); renderSun(); renderSlotsArea(); syncGo();
+  renderBig(); renderKids(); renderDays(); renderSun(); renderSlotsArea(); syncGo();
   loadDays().then(function () {
     if (!S.date) { var f0 = S.days.filter(function (x) { return x.st === 'open'; })[0]; S.date = f0 ? f0.d : CFG.today; renderSun(); perks(); }
     renderDays(); syncGo(); return loadSlots();
   });
 }
 function scrollTop() { var p = $('panel'); try { var y = p.getBoundingClientRect().top + window.pageYOffset - 70; if (window.innerWidth < 900) window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } catch (e) { /* no-op */ } }
+/* Anak (umur 0–11 th): termasuk dalam jumlah tamu; sedikitnya satu dewasa; umur tiap anak wajib dipilih */
+function kidsMax() { return Math.max(0, S.pax - 1); }
+function kidsOk() { if (!S.kids) return true; if (S.kidAges.length !== S.kids) return false; for (var i = 0; i < S.kids; i++) if (S.kidAges[i] === '' || S.kidAges[i] == null) return false; return true; }
+function kidsClamp() { var m = kidsMax(); if (S.kids > m) S.kids = m; S.kidAges = S.kidAges.slice(0, S.kids); while (S.kidAges.length < S.kids) S.kidAges.push(''); if (!S.kids) S.kidMenu = false; }
+function setKids(n) { n = Math.max(0, Math.min(kidsMax(), n)); if (n === S.kids) return; S.kids = n; kidsClamp(); vib(8); renderKids(); syncGo(); }
+function kidAgeLabel(a) { return a === '0' || a === 0 ? t('kU1') : t('kAgeFmt', { a: String(a) }); }
+function kidsText(k, ages, menu) { var a = (ages || []).map(function (x) { return x === '?' || x === '' ? '?' : kidAgeLabel(String(x)); }); return k + (a.length ? ' (' + a.join(', ') + ')' : '') + (menu ? ' · ' + t('kMenuShort') : ''); }
+function renderKids() {
+  var box = $('kidBox'); if (!box) return; kidsClamp(); box.innerHTML = ''; var wrap = el('div', { class: 'kbox' });
+  var minus = el('button', { type: 'button', 'aria-label': '-', id: 'kMinus', text: '−', onclick: function () { setKids(S.kids - 1); } }), plus = el('button', { type: 'button', 'aria-label': '+', id: 'kPlus', text: '+', onclick: function () { setKids(S.kids + 1); } });
+  minus.disabled = S.kids <= 0; plus.disabled = S.kids >= kidsMax();
+  wrap.appendChild(el('div', { class: 'kr' }, [el('span', { class: 'kl', text: t('kidsL') }), el('div', { class: 'kst' }, [minus, el('b', { id: 'kN', text: String(S.kids) }), plus])]));
+  if (S.kids) {
+    var g = el('div', { class: 'kages' });
+    for (var i = 0; i < S.kids; i++) (function (i) {
+      var sel = el('select', { id: 'kAge' + i, 'aria-label': t('kidN', { n: i + 1 }) }); sel.appendChild(el('option', { value: '', text: t('kidAgeQ') })); sel.appendChild(el('option', { value: '0', text: t('kidU1') }));
+      for (var a = 1; a <= 11; a++) sel.appendChild(el('option', { value: String(a), text: t('kidYr', { n: a }) }));
+      sel.value = S.kidAges[i] == null ? '' : String(S.kidAges[i]); sel.onchange = function () { S.kidAges[i] = sel.value; syncGo(); var e2 = $('kErr'); if (e2) e2.textContent = ''; };
+      g.appendChild(el('label', null, [t('kidN', { n: i + 1 }), sel]));
+    })(i);
+    wrap.appendChild(g);
+    var cb = el('input', { type: 'checkbox', id: 'kMenu' }); cb.checked = !!S.kidMenu; cb.onchange = function () { S.kidMenu = cb.checked; };
+    wrap.appendChild(el('label', { class: 'kmenu' }, [cb, t('kidMenuL')])); wrap.appendChild(el('div', { class: 'kerr', id: 'kErr', 'aria-live': 'polite' }));
+  }
+  box.appendChild(wrap);
+}
 function syncGo() { var g = $('go1'); if (g) g.disabled = !(S.time && S.date && S.pax <= CFG.maxPax); }
 function setPax(n) {
-  n = Math.max(1, Math.min(30, n)); if (n === S.pax) return; S.pax = n; vib(8);
+  n = Math.max(1, Math.min(30, n)); if (n === S.pax) return; S.pax = n; vib(8); kidsClamp(); renderKids();
   var el_ = $('paxN'); if (el_) { el_.firstChild.nodeValue = String(n); el_.lastChild.textContent = n === 1 ? t('guest1') : t('guestN'); }
   var m = document.querySelector('.stepper button'); if (m) m.disabled = n <= 1;
   S.time = ''; S.slots = null; S.slotsKey = ''; S.daysFor = 0; renderBig(); renderSlotsArea(); syncGo();
@@ -647,7 +677,7 @@ function sumRow(k, v) { return el('div', null, [el('span', { text: k }), el('b',
 function renderStep3(p) {
   var f = S.f; p.appendChild(el('h2', { text: t('t3') })); p.appendChild(el('p', { class: 'lead', text: t('l3') }));
   var when = fmtDay(S.date, { weekday: 'long', day: 'numeric', month: 'long' }) + ' · ' + S.time;
-  var s = el('div', { class: 'sum' }, [sumRow(t('rWhen'), when), sumRow(t('rGuests'), String(S.pax)), sumRow(t('rName'), f.name.trim()), sumRow(t('rContact'), f.phone.trim() + ' · ' + f.email.trim()), sumRow(t('fnat'), natLabelOf(f.nat))]);
+  var s = el('div', { class: 'sum' }, [sumRow(t('rWhen'), when), sumRow(t('rGuests'), String(S.pax) + (S.kids ? ' · ' + t('rKids') + ' ' + kidsText(S.kids, S.kidAges, S.kidMenu) : '')), sumRow(t('rName'), f.name.trim()), sumRow(t('rContact'), f.phone.trim() + ' · ' + f.email.trim()), sumRow(t('fnat'), natLabelOf(f.nat))]);
   if (f.occ) s.appendChild(sumRow(t('rOcc'), t('occ_' + f.occ)));
   if (f.allergy.trim() || f.note.trim()) s.appendChild(sumRow(t('rNote'), [f.allergy.trim(), f.note.trim()].filter(Boolean).join(' · ')));
   p.appendChild(s);
@@ -662,7 +692,7 @@ function renderStep3(p) {
 function submit() {
   if (S.busy) return; var f = S.f, b = $('subBtn'), er = $('subErr'), hp = $('hp') ? $('hp').value : '';
   S.busy = true; b.disabled = true; b.innerHTML = ''; b.appendChild(el('span', { class: 'spin' })); b.appendChild(document.createTextNode(t('sending'))); er.classList.add('hide');
-  var body = { name: f.name.trim(), phone: f.phone.trim(), email: f.email.trim(), nat: f.nat, pax: S.pax, date: S.date, time: S.time, occ: f.occ, note: f.note.trim(), allergy: f.allergy.trim(), stay: f.stay, room: f.stay === 'IH' ? f.room.trim() : '', hotel: f.stay === 'OS' && !f.local ? f.hotel.trim() : '', lang: LANG, hp: hp, promo: !!f.promo };
+  var body = { name: f.name.trim(), phone: f.phone.trim(), email: f.email.trim(), nat: f.nat, pax: S.pax, kids: S.kids, kidAges: S.kidAges.join(','), kidMenu: !!S.kidMenu, date: S.date, time: S.time, occ: f.occ, note: f.note.trim(), allergy: f.allergy.trim(), stay: f.stay, room: f.stay === 'IH' ? f.room.trim() : '', hotel: f.stay === 'OS' && !f.local ? f.hotel.trim() : '', lang: LANG, hp: hp, promo: !!f.promo };
   call('apiPubBookCreate', [body]).then(function (r) {
     S.busy = false; S.bk = r; S.mode = 'ticket'; draftClear(); store('sbhGuest', JSON.stringify({ name: body.name, phone: body.phone, email: body.email, nat: body.nat })); store('sbhLast', JSON.stringify({ c: r.code, t: r.token }));
     vib([30, 60, 30]); render(); scrollTop(); if (r.status === 'CONFIRMED') confetti(); startPoll();
@@ -684,7 +714,7 @@ function renderTicket(p) {
     el('div', { class: 'tp' }, [el('small', { text: (CFG.outlet || 'Santai Beach House') }), el('h3', { text: b.name }), el('span', { class: 'badge ' + cls }, [el('i'), bt])]),
     el('div', { class: 'tb' }, [
       el('div', { class: 'grid' }, [el('div', null, [el('small', { text: t('date') }), el('b', { text: fmtDay(b.date, { weekday: 'short', day: 'numeric', month: 'short' }) })]), el('div', null, [el('small', { text: t('time') }), el('b', { text: b.time })]),
-        el('div', null, [el('small', { text: t('guests') }), el('b', { text: String(b.pax) })]), el('div', null, [el('small', { text: t('rOcc') }), el('b', { text: b.occ ? t('occ_' + b.occ) : '—' })])]),
+        el('div', null, [el('small', { text: t('guests') }), el('b', { text: String(b.pax) + (b.kids ? ' · ' + t('rKids') + ' ' + kidsText(b.kids, String(b.kidAges || '').split(',').filter(Boolean), b.kidMenu === 'Y') : '') })]), el('div', null, [el('small', { text: t('rOcc') }), el('b', { text: b.occ ? t('occ_' + b.occ) : '—' })])]),
       el('div', { class: 'code' }, [el('small', { text: t('code') }), el('b', { text: b.code })])])]);
   p.appendChild(tk);
   var acts = el('div', { class: 'acts' });
