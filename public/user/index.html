@@ -1159,6 +1159,8 @@ table :is(td,th).text-right + :is(td,th):not(.text-right):not([class*="px-"]):no
         <div id="dChkSum" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3"></div>
         <div id="dChkBody" class="space-y-2"></div>
       </div>
+      <div id="dMoon" class="glass-card rounded-xl p-5 hidden mb-6"></div>
+      <div id="dRef" class="glass-card rounded-xl p-5 hidden mb-6"></div>
       <div class="grid grid-cols-1 gap-6">
         <div id="dEvBox" class="glass-card rounded-xl p-5">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -2932,7 +2934,7 @@ async function logout() { try { if (S.token) await api('apiLogout', S.token); } 
 }
 
 /** Interval auto-refresh (5/10/15 menit) dari server; tampil di footer sidebar dan dipakai penyegaran modul terbuka. */
-const APP_BUILD = '26Dec-0030', APP_BUILD_NO = 202612260030;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
+const APP_BUILD = '26Dec-1500', APP_BUILD_NO = 202612261500;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
 (function () { const v = document.getElementById('loginVer'); if (v) v.textContent = APP_BUILD; const c = document.getElementById('loginCopy'); if (c) { const y = new Date().getFullYear(); c.textContent = '2026' + (y > 2026 ? '\u2013' + y : '') + ' I Putu Ananta Putra Negara'; } })();   // layar login: versi + hak cipta
 /* Deteksi versi baru: lihat checkNewBuild() */   // penanda versi: dipakai untuk memastikan file terbaru sudah aktif (tampil di header, di samping nama resort)
 (function () {   // Login: ukur bagian layar yang BENAR-BENAR terlihat. Di Google Sites iframe aplikasi bisa lebih tinggi dari layar HP sehingga bagian bawah kartu (kotak akun Training) tersembunyi; IntersectionObserver (lintas-origin) memberi area yang terlihat, lalu kartu dipadatkan agar muat di sana. Di APK / jendela penuh hasilnya 0 sehingga tampilan tidak berubah. Murni pengukuran, tanpa touch handler.
@@ -3946,6 +3948,7 @@ function renderDashboard(d) {
     const n = x[1] || [], txt = n.length ? n.slice(0, 4).join(', ') + (n.length > 4 ? ' +' + (n.length - 4) : '') : '-';
     return '<div class="break-words leading-snug" title="' + esc(n.join(', ')) + '"><span class="text-slate-400">' + x[0] + ':</span> <span class="text-white font-semibold">' + esc(txt) + '</span></div>'; }).join('') : '';
   renderDashChk(d.chkDaily);
+  try { moonLoad(false); } catch (e) { /* senyap */ }
   dashMoneyEl('dLinen', L ? (d.hideMoney || L.monthCost == null ? null : idr(L.monthCost)) : '-');
   $('dLinenSub').textContent = L ? 'Regular + Spotting' : '';
   $('dInv').textContent = I ? I.reorder : '-';
@@ -6178,7 +6181,7 @@ function renderDashAch(a, hideMoney) {
   let h = '<div class="flex items-center gap-3 bg-amber-400/10 border border-amber-400/40 rounded-xl px-4 py-3"><i class="fa-solid fa-trophy text-amber-300 text-3xl"></i>' + av(a.name, 56, 3) + '<div class="min-w-0"><div class="text-[10px] uppercase font-bold text-amber-400">Winner ' + esc(monthLabel(a.ym)) + ' ' + wnSrcTag(a.src) + '</div>' +
     '<div class="text-xl font-extrabold text-white break-words">' + esc(a.name) + '</div>' + (money(a.rev) || a.cnt ? '<div class="text-xs text-slate-300">' + (money(a.rev) ? '<b class="text-emerald-300">' + money(a.rev) + '</b>' : '') + (a.cnt ? (money(a.rev) ? ' · ' : '') + a.cnt + ddL(' event', a.cnt > 1 ? ' events' : ' event') : '') + '</div>' : '') + '</div></div>';
   if ((a.rank || []).length) h += '<div class="mt-3 space-y-2">' + a.rank.map((r, i) => { const m = M[i] || M[2]; return '<div class="border-l-4 ' + m[2] + ' pl-2.5 py-0.5"><div class="flex items-center gap-1.5 flex-wrap"><span class="text-lg leading-none">' + m[0] + '</span>' + av(r.name, 26, 2) + '<span class="font-bold text-white text-[12px] min-w-0 break-words">' + esc(r.name) + '</span><span class="ml-auto font-mono text-[12px] ' + m[1] + '">' + money(r.rev) + '</span></div>' +
-    (hideMoney ? '' : '<div class="text-[10px] text-slate-400 ml-7">Event ' + nf(r.ev) + (r.evN ? ' (' + r.evN + ')' : '') + ' · Wine ' + nf(r.w) + ' · Spirit ' + nf(r.s) + ' · Shisha ' + nf(r.h) + '</div>') + '</div>'; }).join('') + '</div>';
+    (hideMoney ? '' : '<div class="text-[10px] text-slate-400 ml-7">Event ' + nf(r.ev) + (r.evN ? ' (' + r.evN + ')' : '') + ' · Wine ' + nf(r.w) + ' · Spirit ' + nf(r.s) + ' · Shisha ' + nf(r.h) + (r.ob > 0 ? ' · ' + ddL('Kode ', 'Code ') + nf(r.ob) : '') + '</div>') + '</div>'; }).join('') + '</div>';
   $('dAchBody').innerHTML = h;
   phNeed(pnames, () => renderDashAch(a, hideMoney));
 }
@@ -8945,7 +8948,7 @@ function wnAutoHtml() {
   h += '<div class="rounded-xl border border-cyan-500/30 bg-slate-900/60 p-3 space-y-2"><div class="text-xs font-bold text-cyan-300"><i class="fa-solid fa-trophy"></i> Best Achievement of the Month</div>' +
     '<div class="text-[11px] text-slate-400">' + ddL('Per Handling Staff / Booking By: Event = total nilai BEO (status Confirm / Definite menurut tanggal event; Cancel, Tentative, menunggu approval, walk-in dan Wedding tidak dihitung). Wine / Spirit / Shisha = penjualan POS per VHP Posting ID di FB Outlet Bill Transaction (net setelah void; Posting ID dipetakan ke staf lewat kolom "VHP Posting ID" di data user; Shisha dikenali dari nama artikel). Hanya staf Waiter / Waitress / Bartender / DW (posisi dari data Staff di Roster) yang ikut; berlaku mulai Desember 2026. Pemenang = total tertinggi (seri: event terbanyak). Data POS masuk saat CSV diunggah di Pusat Unggah Data (bulan lama perlu diunggah ulang sekali agar Shisha ikut).', 'Per Handling Staff / Booking By: Event = total BEO value (status Confirm / Definite by event date; Cancel, Tentative, awaiting approval, walk-ins and Weddings are not counted). Wine / Spirit / Shisha = POS sales per VHP Posting ID in the FB Outlet Bill Transaction (net of voids; Posting IDs are mapped to staff via the "VHP Posting ID" field in user data; Shisha is recognised from the article name). Only Waiter / Waitress / Bartender / DW staff (position from the Staff data in the Roster) take part; applies from December 2026. Winner = highest total (tie: most events). POS data arrives when the CSV is uploaded in the Data Upload Center (older months need one re-upload to include Shisha).') + '</div>' +
     (x.achPre ? '<div class="rounded-lg border border-slate-600 bg-slate-800/60 p-2 text-[11px] text-slate-300">' + ddL('Bulan ini memakai DATA LAMA (hitungan baru berlaku mulai Desember 2026).', 'This month uses the OLD DATA (the new calculation applies from December 2026).') + '</div>' : '') +
-    ((x.achRank || []).length ? tbl([ddL('Staf', 'Staff'), 'Event', ddL('Rev. Event', 'Event Rev.'), 'Wine', 'Spirit', 'Shisha', 'Total'], x.achRank.map(r => [esc(r.name), r.evN, nf(r.ev), nf(r.w), nf(r.s), nf(r.h), nf(r.rev)])) : empty(hasPos ? ddL('Belum ada event / penjualan yang cocok dengan staf terdaftar pada bulan ini.', 'No events / sales matched to a registered staff this month.') : ddL('Belum ada event Confirm / Definite dengan Handling Staff, dan belum ada data Posting ID POS untuk bulan ini.', 'No Confirm / Definite events with a Handling Staff, and no POS Posting ID data for this month yet.'))) +
+    ((x.achRank || []).length ? tbl([ddL('Staf', 'Staff'), 'Event', ddL('Rev. Event', 'Event Rev.'), 'Wine', 'Spirit', 'Shisha', ddL('Kode', 'Code'), 'Total'], x.achRank.map(r => [esc(r.name), r.evN, nf(r.ev), nf(r.w), nf(r.s), nf(r.h), nf(r.ob || 0), nf(r.rev)])) : empty(hasPos ? ddL('Belum ada event / penjualan yang cocok dengan staf terdaftar pada bulan ini.', 'No events / sales matched to a registered staff this month.') : ddL('Belum ada event Confirm / Definite dengan Handling Staff, dan belum ada data Posting ID POS untuk bulan ini.', 'No Confirm / Definite events with a Handling Staff, and no POS Posting ID data for this month yet.'))) +
     ((x.achExcl || []).length ? '<div class="rounded-lg border border-slate-600 bg-slate-800/60 p-2 text-[11px] text-slate-300"><b>' + ddL('Tidak ikut dihitung (bukan staf Waiter / Waitress / Bartender / DW):', 'Not counted (not Waiter / Waitress / Bartender / DW staff):') + '</b> ' + x.achExcl.map(r => esc(r.name) + ' (' + esc(r.pos || ddL('posisi tidak ditemukan', 'position not found')) + ', ' + nf(r.rev) + ')').join(', ') + '</div>' : '') +
     (x.unmapped.length ? '<div class="rounded-lg border border-amber-500/40 bg-amber-500/10 p-2 text-[11px] text-amber-200"><b>' + ddL('Posting ID belum terdaftar (tidak ikut jadi pemenang):', 'Unregistered Posting IDs (not eligible as winner):') + '</b> ' + x.unmapped.map(r => 'ID ' + esc(r.pid) + ' (' + nf(r.rev) + ')').join(', ') + '<div class="text-amber-300/80">' + ddL('Isi "VHP Posting ID" pada user stafnya (Pengaturan → User).', 'Fill in "VHP Posting ID" on the staff user (Settings → Users).') + '</div></div>' : '') + '</div>';
   return h;
@@ -22529,7 +22532,7 @@ function hdXpPanel(it) {
   const o = it.ob; if (!o || !o.xp) return ''; const x = o.xp, bz = !!HD.busy[it.id] || !!HD.pend[it.id], dis = (!HD.canCard || bz) ? ' disabled' : '';
   const stCls = x.pay === 'PAID' ? 'ok' : (x.pay === 'WAIT' ? 'wait' : 'bad');
   let h = '<div class="xp-box"><div class="xp-h"><b>' + esc(x.name) + '</b><span class="xp-st ' + stCls + '">' + xpPayLbl(x.pay) + '</span></div>' +
-    '<div class="xp-tot">' + xpIdr(x.total) + '<small> ' + hl('sudah termasuk pajak & serviceincl. tax & service') + ' ' + xpTaxPct(x) + '%</small>' + (x.ebPct ? ' <span class="xp-eb">−' + x.ebPct + '% early bird</span>' : '') + (x.wine ? ' <span class="xp-eb">🍷 wine</span>' : '') + '</div>';
+    '<div class="xp-tot">' + xpIdr(x.total) + '<small> ' + hl('sudah termasuk pajak & serviceincl. tax & service') + ' ' + xpTaxPct(x) + '%</small>' + (x.ebPct ? ' <span class="xp-eb">−' + x.ebPct + '% early bird</span>' : '') + (x.wine ? ' <span class="xp-eb">🍷 wine</span>' : '') + (x.sref ? ' <span class="xp-eb">🏷 ' + esc(x.sref) + (x.srefStaff ? ' · ' + esc(x.srefStaff) : '') + (x.srefPct ? ' −' + x.srefPct + '%' : '') + '</span>' : '') + '</div>';
   if (x.pay === 'WAIT') {
     h += '<div class="xp-hold">' + hl('Slot ditahan sampaiSlot held until') + ' <b>' + esc(String(x.hold || '').slice(11, 16) || '-') + '</b></div>' +
       '<div class="xp-r"><input class="hd-in xp-link" type="url" inputmode="url" maxlength="300" placeholder="' + hm('Tempel Payment Link DOKU (https://…)Paste DOKU Payment Link (https://…)') + '" value="' + esc(x.link) + '"' + dis + '><button class="hd-btn sec" data-hd="xplink"' + dis + hl('>SimpanSave</button></div>') +
@@ -22559,7 +22562,7 @@ Object.assign(ACT_FEAT, { 'xp-reopen': 'events.host', 'xp-refunded': 'events.hos
 
 /* ---------- Pengaturan > Harga & Promo (izin settings.pricing) ---------- */
 const XPS = { cfg: null, meta: null, canEdit: false, today: '' };
-const XPS_NAMES = { candle: 'Candle Light Dinner by the Sea', romantic: 'Romantic Dinner by the Sea', dream: 'Dream Dinner by the Sea', cooking: 'Cooking Class', nye: "New Year's Eve Archipelago", journey: 'Santai Journey', rmdnye: "New Year's Eve Romantic Dinner by the Sea", cdlnye: "New Year's Eve Candle Light Dinner by the Sea" };
+const XPS_NAMES = { arch: 'Archipelago Seaside BBQ', sea: 'Seafood BBQ', candle: 'Candle Light Dinner by the Sea', romantic: 'Romantic Dinner by the Sea', dream: 'Dream Dinner by the Sea', cooking: 'Cooking Class', nye: "New Year's Eve Archipelago", journey: 'Santai Journey', rmdnye: "New Year's Eve Romantic Dinner by the Sea", cdlnye: "New Year's Eve Candle Light Dinner by the Sea" };
 function xpsCalc(c, k) {
   const p = c.packs[k], M = XPS.meta[k], tax = Number(c.tax) || 0, today = XPS.today || '';
   const live = !!(p.on && p.pct > 0 && p.until && today <= p.until), unit = live ? Math.round(p.normal * (1 - p.pct / 100) / 1000) * 1000 : p.normal;
@@ -22569,7 +22572,8 @@ function xpsCalc(c, k) {
 function xpsRead() {
   const c = JSON.parse(JSON.stringify(XPS.cfg)), n = id => { const e = $(id); return e ? Number(e.value) : 0; }, t = id => { const e = $(id); return e ? String(e.value) : ''; }, b = id => { const e = $(id); return !!(e && e.checked); };
   c.on = b('xps_on'); c.tax = n('xps_tax'); c.holdMin = n('xps_holdMin'); c.slots = n('xps_slots'); c.maxGuests = n('xps_maxGuests'); c.leadH = n('xps_leadH'); c.advDays = n('xps_advDays'); c.wine = n('xps_wine'); if ($('xps_nyeCap')) c.nyeCap = n('xps_nyeCap'); if ($('xps_kidPct')) { c.kidPct = n('xps_kidPct'); c.kidFree = n('xps_kidFree'); }
-  Object.keys(c.packs).forEach(k => { const p = c.packs[k], f = s => 'xps_' + k + '_' + s; p.act = b(f('act')); p.normal = n(f('normal')); p.on = b(f('on')); p.pct = n(f('pct')); p.until = t(f('until')); p.times = t(f('times')); if ($(f('cap'))) p.cap = n(f('cap')); if ($(f('date'))) p.date = t(f('date')); });
+  if ($('xps_refPct')) { c.refPct = n('xps_refPct'); c.ptAdult = n('xps_ptAdult'); c.ptKid = n('xps_ptKid'); c.remDays = n('xps_remDays'); c.moonAdd = t('xps_moonAdd'); c.moonDel = t('xps_moonDel'); }
+  Object.keys(c.packs).forEach(k => { const p = c.packs[k], f = s => 'xps_' + k + '_' + s; p.act = b(f('act')); p.normal = n(f('normal')); p.on = b(f('on')); p.pct = n(f('pct')); p.until = t(f('until')); p.times = t(f('times')); if ($(f('cap'))) p.cap = n(f('cap')); if ($(f('hold'))) p.hold = n(f('hold')); if ($(f('maxG'))) p.maxG = n(f('maxG')); if ($(f('off'))) p.off = t(f('off')); if ($(f('date'))) p.date = t(f('date')); });
   return c;
 }
 function xpsPreview() {
@@ -22601,10 +22605,12 @@ function xpsRender() {
       '<div><label class="lbl" for="' + f('until') + '">' + hl('Berlaku sampai (tgl pemesanan)Valid until (booking date)') + '</label><input id="' + f('until') + '" class="inp" type="date" value="' + esc(p.until) + '"' + dis + '></div>' +
       '<div class="flex items-end pb-2">' + chk(f('on'), p.on, hl('Early bird aktifEarly bird on')) + '</div>' +
       '<div><label class="lbl" for="' + f('times') + '">' + hl('Jam mulai (pisahkan koma)Start times (comma separated)') + '</label><input id="' + f('times') + '" class="inp" value="' + esc(p.times) + '"' + dis + '></div>' +
+      (k === 'arch' || k === 'sea' ? num(f('cap'), p.cap, hl(k === 'sea' ? '\uE000Kuota kursi per hari Sabtu (0 = tanpa batas)\uE001Seats per Saturday (0 = no limit)\uE002' : '\uE000Kuota kursi per malam purnama (0 = tanpa batas)\uE001Seats per full-moon night (0 = no limit)\uE002'), { max: 2000 }) + num(f('hold'), p.hold == null ? 1440 : p.hold, hl('\uE000Tahan kursi sebelum dibayar (menit)\uE001Hold seats before payment (min)\uE002'), { min: 15, max: 10080, step: 15 }) + num(f('maxG'), p.maxG == null ? 20 : p.maxG, hl('\uE000Maks tamu per booking paket ini\uE001Max guests per booking (this package)\uE002'), { max: 200 }) + '<div class="sm:col-span-2"><label class="lbl" for="' + f('off') + '">' + hl('\uE000Tanggal ditutup (mis. ada wedding): satu tanggal atau rentang, pisahkan koma\uE001Closed dates (e.g. a wedding): single date or range, comma separated\uE002') + '</label><textarea id="' + f('off') + '" class="inp" rows="2" placeholder="2027-03-06, 2027-04-10..2027-04-17"' + dis + '>' + esc(p.off || '') + '</textarea><p class="text-[11px] text-slate-400 mt-1">' + hl('\uE000Tanggal yang ditutup tidak muncul di halaman booking. Bila ada event WEDDING di Kalender Event pada tanggal itu, paket ini otomatis tidak bisa dipesan. Booking yang sudah ada tidak berubah.\uE001Closed dates do not appear on the booking page. If the Event Calendar has a WEDDING event on that date, this package automatically cannot be booked. Existing bookings are not changed.\uE002') + '</p></div>' : '') +
       (k === 'cooking' || k === 'nye' || k === 'journey' ? num(f('cap'), p.cap, k === 'journey' ? hl('Kuota pasangan per hari (0 = tanpa batas)Couples per day (0 = no limit)') : hl('Kuota tamu per sesi (0 = tanpa batas)Guests per session (0 = no limit)'), { max: 2000 }) : '') +
       (M.dated ? '<div><label class="lbl" for="' + f('date') + '">' + hl('Tanggal acaraEvent date') + '</label><input id="' + f('date') + '" class="inp" type="date" value="' + esc(p.date) + '"' + dis + '></div>' : '') + '</div>' +
       '<p class="text-[11px] text-slate-400 mt-2" id="' + f('pv') + '"></p></div>';
   });
+  h += moonSetHtml(c, dis, num);
   h += '<p class="text-[11px] text-slate-400 mt-2">' + hl('Diskon early bird dihitung dari TANGGAL PEMESANAN tamu (bukan tanggal acara): setelah tanggal "berlaku sampai", harga otomatis kembali normal. Harga terdiskon dibulatkan ke ribuan terdekat. Tamu hanya melihat harga setelah pajak & service. Cooking Class: aktifkan "Dijual" bila isi & jamnya sudah final.The early-bird discount follows the guest\'s BOOKING DATE (not the event date): after the "valid until" date the price returns to normal by itself. The discounted price is rounded to the nearest thousand. Guests see the price after tax & service. Cooking Class: switch "On sale" on once its content and times are final.') + '</p>';
   box.innerHTML = h; box.dataset.k = LANG;
   if (!box.dataset.b) { box.dataset.b = '1'; box.addEventListener('input', xpsPreview); box.addEventListener('change', xpsPreview); }
@@ -22615,7 +22621,7 @@ async function xpsLoad() {
   const card = $('xpsCard'); if (!card) return;
   if (!perm('settings.pricing')) { card.classList.add('hidden'); return; }
   card.classList.remove('hidden');
-  try { const r = await quietCall('apiXpGet'); XPS.cfg = r.cfg; XPS.meta = r.meta; XPS.canEdit = !!r.canEdit; XPS.today = r.today || ''; xpsRender(); }
+  try { const r = await quietCall('apiXpGet'); XPS.cfg = r.cfg; XPS.meta = r.meta; XPS.canEdit = !!r.canEdit; XPS.today = r.today || ''; XPS.moon = r.moon || []; xpsRender(); }
   catch (e) { const b = $('xpsBody'); if (b) b.innerHTML = '<span class="text-rose-300">' + esc(ihMsg(e)) + '</span>'; }
 }
 ACTIONS['xps-save'] = async () => {
@@ -22625,6 +22631,104 @@ ACTIONS['xps-save'] = async () => {
   catch (e) { toast(ihMsg(e), 'error'); }
 };
 const xB = (id, en) => hl('\uE000' + id + '\uE001' + en + '\uE002'), xM = (id, en) => hm('\uE000' + id + '\uE001' + en + '\uE002');
+
+/* ---------- Paket purnama "Archipelago Seaside BBQ": pengingat staf (H-7), kode jualan staf, kalender Post Google ---------- */
+const MOONUI = { info: null, ref: null, t: 0, busy: false, adm: null };
+const moonDlong = (d, lg) => { try { return new Date(d + 'T12:00:00').toLocaleDateString(lg === 'id' ? 'id-ID' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return d; } };
+function moonCountTxt(m) { return m.days <= 0 ? xB('HARI INI', 'TODAY') : (m.days === 1 ? xB('BESOK', 'TOMORROW') : xB('H-' + m.days + ' (' + m.days + ' hari lagi)', m.days + ' days to go')); }
+/** Teks promosi siap salin (lg = id | en). code = kode staf (boleh kosong). */
+function moonPromo(m, lg, code) {
+  const d = moonDlong(m.next, lg), url = code && m.url ? m.url : (m.urlPlain || m.url || ''), pr = idrPlain(m.gross);
+  if (lg === 'id') return '🌕 ARCHIPELAGO SEASIDE BBQ — Malam Purnama di Santai Beach House\n' + d + ' · ' + m.time + ' – ' + m.end + ' WITA\nBuffet BBQ Indonesia (sate & panggang langsung, sambal bar, hidangan penutup tradisional), tari Bali, ukir kayu dan musik akustik live.\nIDR ' + pr + ' per tamu dewasa (sudah termasuk pajak & service). Anak 0–' + m.kidFree + ' th gratis, 4–11 th bayar ' + m.kidPct + '%.\n' + (code ? 'Pakai kode ' + code + ' untuk diskon ' + m.refPct + '%.\n' : '') + 'Pesan di sini: ' + url;
+  return '🌕 ARCHIPELAGO SEASIDE BBQ — Full Moon Night at Santai Beach House\n' + d + ' · ' + m.time + ' – ' + m.end + ' (WITA)\nIndonesian BBQ buffet (live satay & grill station, sambal bar, traditional desserts), Balinese dance, wood carving and live acoustic music.\nIDR ' + pr + ' per adult (inclusive of tax & service). Children 0–' + m.kidFree + ' free, 4–11 pay ' + m.kidPct + '%.\n' + (code ? 'Use code ' + code + ' for ' + m.refPct + '% off.\n' : '') + 'Book here: ' + url;
+}
+const idrPlain = n => String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const moonSold = m => !!(m && m.cap > 0 && m.left <= 0);
+async function moonLoad(force) {
+  if (MOONUI.busy || !S.token) return; if (!force && MOONUI.t && Date.now() - MOONUI.t < 120000) { moonRender(); return; }
+  MOONUI.busy = true;
+  try {
+    const [a, b] = await Promise.all([quietCall('apiMoonInfo'), quietCall('apiMyRef', '')]);
+    MOONUI.info = a; MOONUI.ref = b; MOONUI.t = Date.now(); moonRender();
+    if (a && a.on && a.elig && a.show && !moonSold(a)) moonPopup(a);
+  } catch (e) { /* senyap: kartu tetap tersembunyi */ }
+  MOONUI.busy = false;
+}
+function moonRender() {
+  const m = MOONUI.info, r = MOONUI.ref, c1 = $('dMoon'), c2 = $('dRef'); if (!c1 || !c2) return;
+  const showM = !!(m && m.on && m.elig && m.show && m.next);
+  c1.classList.toggle('hidden', !showM);
+  if (showM) {
+    const sold = moonSold(m), code = (r && r.code) || m.code || '';
+    c1.innerHTML = '<div class="flex flex-wrap items-center justify-between gap-2 mb-2"><h3 class="text-sm font-bold text-slate-200">🌕 ' + xB('Ayo jual: Archipelago Seaside BBQ (purnama)', 'Let\'s sell: Archipelago Seaside BBQ (full moon)') + '</h3><span class="ob-pill ' + (sold ? 'off' : 'on') + '">' + (sold ? xB('KURSI HABIS', 'SOLD OUT') : moonCountTxt(m)) + '</span></div>' +
+      '<div class="text-xs text-slate-300 mb-2"><b class="text-white">' + esc(moonDlong(m.next, LANG === 'id' ? 'id' : 'en')) + '</b> · ' + esc(m.time) + ' – ' + esc(m.end) + ' · IDR ' + idrPlain(m.gross) + ' ' + xB('per dewasa (incl. pajak & service)', 'per adult (incl. tax & service)') + (m.cap > 0 ? ' · ' + xB('Sisa kursi ', 'Seats left ') + '<b class="text-emerald-300">' + m.left + '</b> / ' + m.cap : '') + '</div>' +
+      '<p class="text-[11px] text-slate-400 mb-2">' + xB('Tawarkan ke tamu in-house, tamu restoran dan kontak Anda. Pakai kode Anda supaya tamu mendapat diskon ' + m.refPct + '% dan Anda mendapat poin.', 'Offer it to in-house guests, restaurant guests and your contacts. Use your code so the guest gets ' + m.refPct + '% off and you earn points.') + '</p>' +
+      '<div class="flex flex-wrap gap-2"><button type="button" class="btn btn-amber btn-sm" data-act="moon-copy" data-v="id"><i class="fa-regular fa-copy"></i> ' + xB('Salin teks promo ID', 'Copy promo text ID') + '</button><button type="button" class="btn btn-sm" data-act="moon-copy" data-v="en"><i class="fa-regular fa-copy"></i> ' + xB('Salin teks promo EN', 'Copy promo text EN') + '</button><button type="button" class="btn btn-sm" data-act="moon-copy" data-v="link"><i class="fa-solid fa-link"></i> ' + xB('Salin link booking', 'Copy booking link') + '</button></div>';
+  }
+  const showR = !!(r && r.elig && r.on);
+  c2.classList.toggle('hidden', !showR);
+  if (showR) {
+    const mine = r.mine || {}, board = r.board || [];
+    c2.innerHTML = '<div class="flex flex-wrap items-center justify-between gap-2 mb-2"><h3 class="text-sm font-bold text-slate-200"><i class="fa-solid fa-ticket text-amber-400 mr-1"></i> ' + xB('Kode jualan saya', 'My sales code') + '</h3>' + (r.admin ? '<button type="button" class="btn btn-sm" data-act="ref-admin"><i class="fa-solid fa-list"></i> ' + xB('Semua kode staf', 'All staff codes') + '</button>' : '') + '</div>' +
+      '<div class="flex flex-wrap items-center gap-2 mb-2"><span class="font-mono text-lg font-extrabold text-amber-300 tracking-widest" id="refCodeTxt">' + esc(r.code) + '</span><button type="button" class="btn btn-sm" data-act="moon-copy" data-v="code"><i class="fa-regular fa-copy"></i> ' + xB('Salin kode', 'Copy code') + '</button><button type="button" class="btn btn-sm" data-act="moon-copy" data-v="mylink"><i class="fa-solid fa-link"></i> ' + xB('Salin link Archipelago', 'Copy Archipelago link') + '</button>' + (r.seaOn ? '<button type="button" class="btn btn-sm" data-act="moon-copy" data-v="sealink"><i class="fa-solid fa-link"></i> ' + xB('Salin link Seafood BBQ', 'Copy Seafood BBQ link') + '</button>' : '') + '</div>' +
+      '<p class="text-[11px] text-slate-400 mb-2">' + xB('Tamu yang memakai kode ini mendapat diskon ' + r.refPct + '%. Poin: ' + r.ptAdult + ' per dewasa, ' + r.ptKid + ' per anak yang bayar — masuk setelah booking LUNAS dan tamu datang. Operasional (Waiter, Waitress, Bartender, DW) juga masuk Best Achievement.', 'Guests who use this code get ' + r.refPct + '% off. Points: ' + r.ptAdult + ' per adult, ' + r.ptKid + ' per paying child — counted once the booking is PAID and the guest has arrived. Operational staff (Waiter, Waitress, Bartender, DW) also count toward Best Achievement.') + '</p>' +
+      '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center mb-2">' + [[xB('Booking', 'Bookings'), mine.n || 0], [xB('Tamu', 'Guests'), mine.pax || 0], [xB('Poin', 'Points'), mine.pts || 0], [xB('Menunggu datang/lunas', 'Pending'), mine.pend || 0]].map(x => '<div class="rounded-lg bg-slate-900/60 border border-slate-700 px-2 py-2"><div class="text-[11px] font-bold text-slate-300">' + x[0] + '</div><div class="text-lg font-extrabold text-white">' + x[1] + '</div></div>').join('') + '</div>' +
+      (board.length ? '<div class="text-[11px] text-slate-400 mb-1">' + xB('Peringkat poin bulan ini', 'Points ranking this month') + '</div><div class="space-y-1">' + board.map((g, i) => '<div class="flex items-center gap-2 text-xs ' + (g.me ? 'text-amber-300 font-bold' : 'text-slate-300') + '"><span class="w-5 text-right">' + (i + 1) + '.</span><span class="min-w-0 break-words">' + esc(g.name) + '</span><span class="ml-auto font-mono">' + g.pts + ' ' + xB('poin', 'pts') + ' · ' + g.n + '</span></div>').join('') + '</div>' : '');
+  }
+}
+function moonPopup(m) {
+  let key = ''; try { key = 'moonPop:' + ((S.user && (S.user.id || S.user.name)) || '') + ':' + todayStr(); if (localStorage.getItem(key)) return; localStorage.setItem(key, '1'); } catch (e) { /* tanpa localStorage: tampil sekali per sesi */ if (MOONUI.popped) return; MOONUI.popped = true; }
+  if ($('moonPopBg')) return;
+  const bg = document.createElement('div'); bg.id = 'moonPopBg'; bg.className = 'fixed inset-0 z-[300] flex items-center justify-center p-4 bg-black/60';
+  bg.innerHTML = '<div class="bg-slate-800 border border-amber-400/50 rounded-2xl w-full max-w-md p-5 space-y-3 shadow-2xl max-h-[90vh] overflow-y-auto"><div class="text-3xl">🌕</div><div class="text-lg font-extrabold text-white">' + xB('Purnama ' + moonCountTxt(m).replace(/<[^>]*>/g, '') + ' — ayo mulai jualan!', 'Full moon is coming — start selling!') + '</div>' +
+    '<div class="text-sm text-slate-200"><b>Archipelago Seaside BBQ</b><br>' + esc(moonDlong(m.next, LANG === 'id' ? 'id' : 'en')) + ' · ' + esc(m.time) + ' – ' + esc(m.end) + (m.cap > 0 ? '<br>' + xB('Sisa kursi: ', 'Seats left: ') + '<b class="text-emerald-300">' + m.left + '</b> / ' + m.cap : '') + '</div>' +
+    '<div class="text-xs text-slate-400">' + xB('Salin teks promo dan kirim ke tamu. Pakai kode Anda untuk diskon ' + m.refPct + '% dan poin.', 'Copy the promo text and send it to guests. Use your code for ' + m.refPct + '% off and points.') + '</div>' +
+    '<div class="flex flex-wrap gap-2"><button type="button" class="btn btn-amber btn-sm" data-act="moon-copy" data-v="id">' + xB('Salin teks ID', 'Copy text ID') + '</button><button type="button" class="btn btn-sm" data-act="moon-copy" data-v="en">' + xB('Salin teks EN', 'Copy text EN') + '</button><button type="button" class="btn btn-sm" data-act="moon-copy" data-v="link">' + xB('Salin link', 'Copy link') + '</button></div>' +
+    '<div class="flex justify-end"><button type="button" class="btn btn-slate btn-sm" data-act="moon-pop-close">' + xB('Tutup', 'Close') + '</button></div></div>';
+  document.body.appendChild(bg);
+}
+ACTIONS['moon-pop-close'] = () => { const b = $('moonPopBg'); if (b) b.remove(); };
+ACTIONS['moon-copy'] = el => {
+  const m = MOONUI.info, r = MOONUI.ref, v = el.dataset.v; if (!m) return; const code = (r && r.code) || m.code || '';
+  if (v === 'id' || v === 'en') xpCopy(moonPromo(m, v, code), 'Teks promo disalin.Promo text copied.');
+  else if (v === 'link') xpCopy((code && m.url) || m.urlPlain || '', 'Link booking disalin.Booking link copied.');
+  else if (v === 'mylink') xpCopy((r && r.url) || m.url || '', 'Link Anda disalin.Your link copied.');
+  else if (v === 'sealink') xpCopy((r && r.urlSea) || '', 'Link Seafood BBQ disalin.Seafood BBQ link copied.');
+  else if (v === 'code') xpCopy(code, 'Kode disalin.Code copied.');
+};
+async function refAdminShow(act, code) {
+  try {
+    const r = await quietCall('apiRefAdmin', act ? { act: act, code: code } : { act: 'list' }); MOONUI.adm = r;
+    let h = '<div class="space-y-2"><div class="text-sm font-bold text-white">' + xB('Kode jualan semua staf', 'Sales codes of all staff') + ' · ' + esc(r.ym) + '</div><div class="overflow-x-auto"><table class="text-[11px] w-full"><thead><tr class="text-slate-400 text-left"><th class="px-2">' + xB('Staf', 'Staff') + '</th><th class="px-2">' + xB('Kode', 'Code') + '</th><th class="px-2 text-right">' + xB('Booking', 'Bookings') + '</th><th class="px-2 text-right">' + xB('Tamu', 'Guests') + '</th><th class="px-2 text-right">' + xB('Poin', 'Points') + '</th><th class="px-2 text-right">' + xB('Omzet', 'Revenue') + '</th><th></th></tr></thead><tbody>' +
+      (r.rows.length ? r.rows.map(g => '<tr class="border-t border-slate-700"><td class="px-2 py-1">' + esc(g.name) + '</td><td class="px-2 font-mono ' + (g.on ? 'text-amber-300' : 'text-slate-500 line-through') + '">' + esc(g.code) + '</td><td class="px-2 text-right">' + g.n + '</td><td class="px-2 text-right">' + g.pax + '</td><td class="px-2 text-right">' + g.pts + '</td><td class="px-2 text-right">' + nf(g.rev) + '</td><td class="px-2 text-right"><button type="button" class="btn btn-sm" data-act="ref-toggle" data-code="' + esc(g.code) + '">' + (g.on ? xB('Nonaktifkan', 'Disable') : xB('Aktifkan', 'Enable')) + '</button></td></tr>').join('') : '<tr><td colspan="7" class="px-2 py-2 text-slate-500">' + xB('Belum ada kode (kode dibuat otomatis saat staf membuka Beranda).', 'No codes yet (codes are created automatically when staff open the home page).') + '</td></tr>') + '</tbody></table></div></div>';
+    let bg = $('refAdmBg'); if (!bg) { bg = document.createElement('div'); bg.id = 'refAdmBg'; bg.className = 'fixed inset-0 z-[300] flex items-center justify-center p-4 bg-black/60'; document.body.appendChild(bg); }
+    bg.innerHTML = '<div class="bg-slate-800 border border-slate-600 rounded-2xl w-full max-w-2xl p-5 shadow-2xl max-h-[90vh] overflow-y-auto">' + h + '<div class="flex justify-end mt-3"><button type="button" class="btn btn-slate btn-sm" data-act="ref-admin-close">' + xB('Tutup', 'Close') + '</button></div></div>';
+  } catch (e) { toast(ihMsg(e), 'error'); }
+}
+ACTIONS['ref-admin'] = () => refAdminShow('', '');
+ACTIONS['ref-toggle'] = el => refAdminShow('toggle', el.dataset.code);
+ACTIONS['ref-admin-close'] = () => { const b = $('refAdmBg'); if (b) b.remove(); };
+
+/* Pengaturan: parameter global paket purnama + kalender Post Google */
+function moonSetHtml(c, dis, num) {
+  if (!c.packs || !c.packs.arch) return '';
+  const ta = (id, v, lab) => '<div class="sm:col-span-2"><label class="lbl" for="' + id + '">' + lab + '</label><textarea id="' + id + '" class="inp" rows="2" placeholder="2027-03-23, 2027-04-21"' + dis + '>' + esc(v || '') + '</textarea></div>';
+  let h = '<div class="xp-pk mt-3"><b class="text-amber-300">🌕 ' + xB('Purnama, kode staf & pengingat', 'Full moon, staff codes & reminders') + '</b><div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-2">' +
+    num('xps_refPct', c.refPct == null ? 5 : c.refPct, xB('Diskon kode staf (%)', 'Staff code discount (%)'), { max: 50, step: 1 }) + num('xps_ptAdult', c.ptAdult == null ? 1 : c.ptAdult, xB('Poin per dewasa', 'Points per adult'), { max: 100, step: 0.5 }) + num('xps_ptKid', c.ptKid == null ? 0.5 : c.ptKid, xB('Poin per anak bayar', 'Points per paying child'), { max: 100, step: 0.5 }) + num('xps_remDays', c.remDays == null ? 7 : c.remDays, xB('Pengingat staf mulai H-… (hari)', 'Staff reminder starts … days before'), { min: 1, max: 30 }) +
+    ta('xps_moonAdd', c.moonAdd, xB('Tambah tanggal purnama (YYYY-MM-DD, pisahkan koma)', 'Add full-moon dates (YYYY-MM-DD, comma separated)')) + ta('xps_moonDel', c.moonDel, xB('Hapus tanggal purnama (bila kalender Bali berbeda)', 'Remove full-moon dates (if the Balinese calendar differs)')) + '</div>';
+  const ds = (XPS.moon || []).slice(0, 13);
+  h += '<p class="text-[11px] text-slate-400 mt-2">' + xB('Tanggal purnama otomatis (rumus kalender Bali, sudah dicocokkan dengan 2026–2028):', 'Automatic full-moon dates (Balinese calendar formula, checked against 2026–2028):') + ' <b class="text-slate-200">' + ds.map(d => esc(d.slice(5).split('-').reverse().join('/') + '/' + d.slice(2, 4))).join(' · ') + '</b></p>';
+  h += '<div class="mt-3"><div class="text-xs font-bold text-slate-200 mb-1">' + xB('Kalender Post Google (Google Business Profile)', 'Google Post calendar (Google Business Profile)') + '</div><p class="text-[11px] text-slate-400 mb-2">' + xB('Salin judul & isi, lalu buat Post di Google Business Profile dan pilih "Jadwalkan" pada tanggal posting (H-' + (c.remDays || 7) + '). Aplikasi tidak bisa memposting otomatis ke Google. Teks tanpa nomor telepon agar tidak ditolak Google.', 'Copy the title and text, then create the Post in Google Business Profile and choose "Schedule" for the posting date (' + (c.remDays || 7) + ' days before). The app cannot post to Google by itself. Texts have no phone number so Google does not reject them.') + '</p><div class="space-y-1">' +
+    ds.slice(0, 6).map((d, i) => { const pd = addDaysStr(d, -(c.remDays || 7)); return '<div class="flex flex-wrap items-center gap-2 text-xs text-slate-300 border-t border-slate-700 pt-1"><span class="min-w-0"><b class="text-white">' + esc(d) + '</b> · ' + xB('posting', 'post on') + ' <b class="text-amber-300">' + esc(pd) + '</b></span><span class="ml-auto flex gap-1"><button type="button" class="btn btn-sm" data-act="gpost-copy" data-d="' + esc(d) + '" data-l="id">ID</button><button type="button" class="btn btn-sm" data-act="gpost-copy" data-d="' + esc(d) + '" data-l="en">EN</button></span></div>'; }).join('') + '</div></div></div>';
+  return h;
+}
+function gpostText(d, lg) {
+  const c = XPS.cfg, p = c && c.packs && c.packs.arch, gross = p ? Math.round(p.normal * (1 + (c.tax || 0) / 100)) : 0, t0 = String(p && p.times || '19:00').split(',')[0].trim(), dl = moonDlong(d, lg);
+  if (lg === 'id') return 'Judul: Malam Purnama — Archipelago Seaside BBQ\n\nIsi: ' + dl + ' di Santai Beach House, Tanjung Benoa. Buffet BBQ Indonesia dengan sate bakar, sambal bar dan hidangan penutup tradisional, ditemani tari Bali, ukir kayu dan musik akustik live. Pukul ' + t0 + ' – 22.00 WITA. IDR ' + idrPlain(gross) + ' per dewasa sudah termasuk pajak & service. Reservasi lewat tombol Pesan di profil ini.\n\nTombol: Pesan / Book';
+  return 'Title: Full Moon Night — Archipelago Seaside BBQ\n\nText: ' + dl + ' at Santai Beach House, Tanjung Benoa. An Indonesian BBQ buffet with grilled satay, a sambal bar and traditional desserts, with Balinese dance, wood carving and live acoustic music. ' + t0 + ' – 10 PM (WITA). IDR ' + idrPlain(gross) + ' per adult, inclusive of tax & service. Reserve with the Book button on this profile.\n\nButton: Book';
+}
+ACTIONS['gpost-copy'] = el => xpCopy(gpostText(el.dataset.d, el.dataset.l), 'Teks Post Google disalin.Google Post text copied.');
+Object.assign(ACT_FEAT, { 'ref-admin': 'settings.pricing' });
 /* ---------- Pengaturan > Pembayaran DOKU (Manager / Super Admin, izin settings.pricing) ---------- */
 const XDK = { st: null, load: false };
 function xdkRender() {

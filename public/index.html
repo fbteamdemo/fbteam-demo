@@ -178,6 +178,8 @@ h2{font:600 28px/1.1 var(--serif);margin:0 0 4px}
 .xrun{margin:8px 0 12px}.xrun b{display:block;font:700 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
 .xrs{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px dashed #e7dcc3;font-size:14px;line-height:1.4}.xrs i{flex:none;min-width:46px;font-style:normal;font:700 12px var(--sans);color:#b45309}
 .xflyer{margin:10px 0}.xflyer b{display:block;font:700 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}.xflyer img{display:block;width:100%;max-width:420px;border-radius:12px;margin-top:8px;border:1px solid var(--line)}
+.xmenu{margin:12px 0}.xmenu>b{display:block;font:700 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}.xms{margin:10px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px}.xms>i{display:block;font:700 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;font-style:normal;color:var(--ink2)}.xms>small{display:block;color:var(--mut);margin:2px 0 2px}.xmi{margin-top:8px}.xmi span{display:block;font-weight:600}.xmi small{display:block;color:var(--mut);line-height:1.35}
+.refbox{margin:14px 0}.refbox .rrow{display:flex;gap:8px;align-items:stretch}.refbox .rrow .field{flex:1;margin:0}.refbox .rrow .btn{flex:0 0 auto;min-width:96px}
 .xwine.on{border-color:var(--gold);background:#fff8e8}.xwine.on .xchk{background:var(--gold);border-color:var(--gold);color:#0f172a}
 .xfixed{display:flex;flex-direction:column;gap:2px;background:linear-gradient(135deg,#0f172a,#26354f);color:#fff;border-radius:16px;padding:14px 16px}.xfixed small{font:700 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold2)}.xfixed b{font:600 22px/1.2 var(--serif)}.xfixed span{font-size:13px;opacity:.85}
 .xsum .xtotal{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0 6px;border-top:2px solid var(--ink);font-size:15px}.xsum .xtotal b{font:700 24px var(--sans)}
@@ -775,7 +777,7 @@ function confetti() {
 var XT = {
  en: { xkick: 'Tanjung Benoa · Bali', xh1: 'Evenings by the sea, <em>made for you</em>', xsub: 'Candlelit dinners on the sand, a midnight countdown, a table at golden hour. Choose your experience and we will hold your date.',
   xp1: 'Your date is held while you pay', xp2: 'Free cancellation up to 24 h before', xp3: 'Confirmed on WhatsApp',
-  xJStart: 'Your journey starts at {t}', xJSub: 'Dinner at 6:00 PM is included. One couple per day.', xRun: 'Your day, step by step', xFlyer: 'See the program flyer', xHome: 'Choose your experience', xHomeL: 'Pick one, choose a date, and we will hold your place.', xBack: 'All experiences', xperCouple: 'per couple', xperGuest: 'per guest', xIncl: 'incl. {t}% tax & service', xEbBadge: 'EARLY BIRD −{p}%', xEbUntil: 'Early bird until {d}',
+  xJStart: 'Your journey starts at {t}', xJSub: 'Dinner at 6:00 PM is included. One couple per day.', xRun: 'Your day, step by step', xFlyer: 'See the program flyer', xMoonAt: 'Full moon night: starts {t}, until {u}', xWkAt: 'Every Saturday: starts {t}, until {u}', xMenuT: 'The buffet menu', xSumRef: 'Staff code discount ({p}%)', xRefT: 'Staff code (optional)', xRefP: 'e.g. ARM27', xRefBtn: 'Apply', xRefOk: 'Code applied: {p}% off, from {n}.', xRefBad: 'This code is not valid.', xRefOff: 'Remove', xRefHint: 'Helped by one of our team? Enter their code for {p}% off.', xHome: 'Choose your experience', xHomeL: 'Pick one, choose a date, and we will hold your place.', xBack: 'All experiences', xperCouple: 'per couple', xperGuest: 'per guest', xIncl: 'incl. {t}% tax & service', xEbBadge: 'EARLY BIRD −{p}%', xEbUntil: 'Early bird until {d}',
   xHouseTag: 'À LA CARTE', xHouseDesc: 'Barefoot luxury on the beach. Reserve a table and let the evening unfold.', xHousePrice: 'Pay as you dine', xComing: 'Details coming soon', xSelect: 'Select',
   xS1: 'Date', xS2: 'Details', xS3: 'Pay', xInc: 'What is included', xMenu: 'A taste of the menu', xMoments: 'The night, in five moments', xCourses: '{n}-course menu',
   xCouples: 'Couples', xCouplesSub: '{g} guests', xGuests: 'Guests', xMaxC: 'Up to {n} couples per booking. For more, please message us.', xMaxG: 'Up to {n} guests per booking. For more, please message us.',
@@ -796,7 +798,7 @@ var XT = {
   xcText: 'Your held date will be released for other guests.', xPaidNote: 'To change or cancel a paid booking, please message us on WhatsApp.', xWa: 'Hello, I booked {p} (code {c}). Could you please send my payment link?', xPaidTxt: 'Paid', xConfirmedNow: 'Payment received — you are confirmed!', xRefund: 'A refund will be sent to your original payment method.' },
  id: { xkick: 'Tanjung Benoa · Bali', xh1: 'Malam di tepi laut, <em>dibuat untuk Anda</em>', xsub: 'Makan malam bercahaya lilin di atas pasir, hitung mundur tengah malam, meja di jam senja. Pilih pengalaman Anda dan kami tahan tanggalnya.',
   xp1: 'Tanggal ditahan selama Anda membayar', xp2: 'Batal gratis sampai 24 jam sebelumnya', xp3: 'Dikonfirmasi lewat WhatsApp',
-  xJStart: 'Perjalanan Anda dimulai pukul {t}', xJSub: 'Sudah termasuk makan malam pukul 18:00. Satu pasangan per hari.', xRun: 'Perjalanan Anda, langkah demi langkah', xFlyer: 'Lihat flyer program', xHome: 'Pilih pengalaman Anda', xHomeL: 'Pilih satu, tentukan tanggal, dan kami tahan tempat Anda.', xBack: 'Semua pengalaman', xperCouple: 'per pasang', xperGuest: 'per tamu', xIncl: 'termasuk pajak & service {t}%', xEbBadge: 'EARLY BIRD −{p}%', xEbUntil: 'Early bird sampai {d}',
+  xJStart: 'Perjalanan Anda dimulai pukul {t}', xJSub: 'Sudah termasuk makan malam pukul 18:00. Satu pasangan per hari.', xRun: 'Perjalanan Anda, langkah demi langkah', xFlyer: 'Lihat flyer program', xMoonAt: 'Malam purnama: mulai {t}, sampai {u}', xWkAt: 'Setiap Sabtu: mulai {t}, sampai {u}', xMenuT: 'Menu buffet', xSumRef: 'Diskon kode staf ({p}%)', xRefT: 'Kode staf (opsional)', xRefP: 'mis. ARM27', xRefBtn: 'Terapkan', xRefOk: 'Kode dipakai: diskon {p}%, dari {n}.', xRefBad: 'Kode ini tidak valid.', xRefOff: 'Hapus', xRefHint: 'Dibantu salah satu tim kami? Masukkan kodenya untuk diskon {p}%.', xHome: 'Pilih pengalaman Anda', xHomeL: 'Pilih satu, tentukan tanggal, dan kami tahan tempat Anda.', xBack: 'Semua pengalaman', xperCouple: 'per pasang', xperGuest: 'per tamu', xIncl: 'termasuk pajak & service {t}%', xEbBadge: 'EARLY BIRD −{p}%', xEbUntil: 'Early bird sampai {d}',
   xHouseTag: 'À LA CARTE', xHouseDesc: 'Kemewahan berkaki telanjang di tepi pantai. Pesan meja dan biarkan malam berjalan.', xHousePrice: 'Bayar saat makan', xComing: 'Detail segera hadir', xSelect: 'Pilih',
   xS1: 'Tanggal', xS2: 'Data', xS3: 'Bayar', xInc: 'Yang termasuk', xMenu: 'Sekilas menu', xMoments: 'Malam ini dalam lima momen', xCourses: 'Menu {n} hidangan',
   xCouples: 'Pasangan', xCouplesSub: '{g} tamu', xGuests: 'Tamu', xMaxC: 'Maksimal {n} pasang per booking. Untuk lebih banyak, hubungi kami.', xMaxG: 'Maksimal {n} tamu per booking. Untuk lebih banyak, hubungi kami.',
@@ -883,6 +885,29 @@ var XC = {
   inc: [['Beachfront breakfast for two', 'Sarapan berdua di tepi pantai'], ['Private Balinese blessing ceremony with a priest, with traditional sarong & sash', 'Upacara berkah Bali privat bersama pemuka agama, lengkap dengan sarung & selendang tradisional'], ['Mangrove plantation', 'Menanam mangrove'], ['Hands-on cooking class & lunch', 'Kelas memasak langsung & makan siang'], ['Balinese costume experience', 'Pengalaman mengenakan kostum Bali'], ['Professional photoshoot: 3 edited photos + all original files', 'Sesi foto profesional: 3 foto hasil edit + semua file asli'], ['Private candle light dinner by the sea', 'Makan malam cahaya lilin privat di tepi laut'], ['1 bottle of house wine', '1 botol house wine'], ['Dedicated personal host', 'Personal host khusus yang mendampingi']] },
  cooking: { img: 'a_cooking_hero.jpg', pos: '50% 40%', flyer: 'a_cooking_flyer.jpg', tag: ['LEARN · CREATE · TASTE', 'BELAJAR · BUAT · NIKMATI'], desc: ['An introduction to authentic Balinese cuisine: learn its secrets with our culinary team, then sit down to a lunch after class.', 'Pengenalan masakan Bali otentik: pelajari rahasianya bersama tim kuliner kami, lalu santap makan siang setelah kelas.'], chips: [['Hands-on', 'Praktik langsung'], ['Lunch after class', 'Makan siang setelah kelas']], courses: [], tiles: '',
   inc: [['Recipes and extensive appendix', 'Resep dan lampiran lengkap'], ["Sadara's apron", 'Apron Sadara'], ['Chef hat', 'Topi chef'], ['Lunch after class', 'Makan siang setelah kelas'], ['Cooking class certificate', 'Sertifikat kelas memasak'], ['Documentation during the class', 'Dokumentasi selama kelas']] },
+ arch: { img: 'a_arch.jpg', pos: '35% 40%', end: '22:00', tag: ['EVERY FULL MOON · SEASIDE', 'SETIAP PURNAMA · TEPI LAUT'], desc: ['A full-moon night by the sea: Balinese dance, wood carving and live acoustic music with an Indonesian BBQ buffet of grilled satay, sambals and traditional desserts.', 'Malam purnama di tepi laut: tari Bali, ukir kayu dan musik akustik live, dengan buffet BBQ Indonesia berisi sate bakar, sambal dan hidangan penutup tradisional.'],
+  chips: [['Every full moon', 'Setiap purnama'], ['7 – 10 PM', '19.00 – 22.00'], ['Indonesian BBQ buffet', 'Buffet BBQ Indonesia']], courses: [], tiles: '',
+  inc: [['Indonesian BBQ buffet: salad, soup, wok & kitchen favourites, a live satay & grilles station, sambal bar and desserts', 'Buffet BBQ Indonesia: salad, sup, hidangan wok & dapur, stasiun sate & panggang langsung, sambal bar dan hidangan penutup'], ['Balinese dance performance', 'Pertunjukan tari Bali'], ['Wood carving', 'Ukir kayu'], ['Live acoustic music', 'Musik akustik live'], ['At Santai Beach House, every full moon night, 7 – 10 PM', 'Di Santai Beach House, setiap malam purnama, pukul 19.00 – 22.00']],
+  menu: [
+   ['Salad', 'Salad', null, [['Rujak Buah', 'Young papaya, jicama, pineapple, star fruit, young mango, tamarind sauce', 'Pepaya muda, bengkuang, nanas, belimbing, mangga muda, saus asam jawa'], ['Tuna Dabu-Dabu', 'Menadonese tuna salad with tomato salsa', 'Salad tuna ala Manado dengan salsa tomat'], ['Lumpia Goreng', 'Vegetable spring rolls with peanut sauce', 'Lumpia sayur goreng dengan saus kacang'], ['Kerupuk Trolley', 'Shrimp crackers, rice crackers, emping crackers', 'Kerupuk udang, kerupuk beras, emping']]],
+   ['Soup', 'Sup', null, [['Bakso Ayam', 'Indonesian clear chicken ball soup with vegetables, rice noodles and condiments', 'Sup bening bakso ayam dengan sayuran, bihun dan pelengkap']]],
+   ['From the Wok', 'Dari Wajan', null, [['Nasi Goreng', 'Fried rice with eggs, cabbage, sweet soy sauce, greens and red chili paste', 'Nasi goreng dengan telur, kol, kecap manis, sayuran hijau dan sambal merah'], ['Mie Goreng', 'Fried noodles with eggs, cabbage, sweet soy sauce, greens and red chili paste', 'Mi goreng dengan telur, kol, kecap manis, sayuran hijau dan sambal merah']]],
+   ['From the Dapur', 'Dari Dapur', null, [['Nasi Putih', 'White steamed rice', 'Nasi putih kukus'], ['Beef Rendang', 'Caramelized beef, chili in coconut milk', 'Daging sapi karamel, cabai dalam santan'], ['Ayam Betutu', 'Balinese roasted chicken with spice mix', 'Ayam panggang Bali dengan bumbu rempah'], ['Sayur Urap', 'Balinese vegetables with roasted coconut sauce', 'Sayuran Bali dengan bumbu kelapa sangrai']]],
+   ['Satay & Grilles Station', 'Stasiun Sate & Panggang', ['All seafood and meat items are marinated in the traditional style', 'Semua hidangan laut dan daging dibumbui dengan gaya tradisional'], [['Udang Bakar', 'Grilled prawn', 'Udang bakar'], ['Ikan Bakar', 'Grilled fish fillet', 'Fillet ikan bakar'], ['Sate Rembiga', 'Grilled beef tenderloin, sweet chili sauce', 'Daging sapi has dalam bakar, saus cabai manis'], ['Satay Plecing', 'Grilled fish, bird eye chili, lime, red chili', 'Ikan bakar, cabai rawit, jeruk limau, cabai merah'], ['Satay Ayam Madura', 'Grilled chicken, peanut sauce, sweet soy sauce, rice cake, crispy shallots', 'Ayam bakar, saus kacang, kecap manis, lontong, bawang goreng']]],
+   ['Sambal Bar', 'Sambal Bar', null, [['Sambal Terasi', 'Red chilies, shrimp paste, tomatoes, garlic, shallots', 'Cabai merah, terasi, tomat, bawang putih, bawang merah'], ['Sambal Matah', 'Fresh shallots, garlic, lemongrass, coconut oil, bird eye chili, lime', 'Bawang merah segar, bawang putih, serai, minyak kelapa, cabai rawit, jeruk limau'], ['Sambal Bawang', 'Fresh shallots, garlic, coconut oil, bird eye chili, lime', 'Bawang merah segar, bawang putih, minyak kelapa, cabai rawit, jeruk limau'], ['Sambal Kecicang', 'Fresh shallots, garlic, coconut oil, bird eye chili, lime, torch ginger', 'Bawang merah segar, bawang putih, minyak kelapa, cabai rawit, jeruk limau, kecicang'], ['Kerupuk Bawang', 'Garlic crackers', 'Kerupuk bawang putih']]],
+   ['Desserts', 'Hidangan Penutup', null, [['Tropical Fruit', 'Assorted seasonal tropical whole and sliced fruits', 'Aneka buah tropis musiman, utuh dan potong'], ['Es Campur', 'Popular Indonesian iced dessert made from a mix of ingredients, served in a sweet syrup', 'Es campur khas Indonesia dari aneka bahan, disajikan dengan sirup manis'], ['Bubur Sumsum', 'A smooth, creamy and slightly savory pudding', 'Bubur lembut dan creamy dengan rasa gurih tipis'], ['Godoh Nangka', 'Fried jackfruit', 'Nangka goreng'], ['Jaje Laklak', 'Balinese pancake of rice flour, coconut milk, palm sugar and pandan leaf', 'Kue laklak Bali dari tepung beras, santan, gula aren dan daun pandan'], ['Bubur Injin', 'Black sticky rice porridge with coconut milk and sugar', 'Bubur ketan hitam dengan santan dan gula']]]
+  ] },
+ sea: { img: 'a_sea.jpg', pos: '50% 45%', flyer: 'a_sea_flyer.jpg', end: '22:00', tag: ['EVERY SATURDAY · LIVE GRILL', 'SETIAP SABTU · PANGGANG LANGSUNG'], desc: ['Overflowing with savory seafood: a live grill with Jimbaran sauce, a salad bar, Balinese soup, side dishes and traditional desserts, right at Santai Beach House.', 'Melimpah hidangan laut yang gurih: panggang langsung dengan saus Jimbaran, salad bar, sup khas Bali, hidangan pendamping dan hidangan penutup tradisional, di Santai Beach House.'],
+  chips: [['Every Saturday', 'Setiap Sabtu'], ['6 – 10 PM', '18.00 – 22.00'], ['Seafood live grill', 'Seafood panggang langsung']], courses: [], tiles: '',
+  inc: [['Seafood BBQ buffet: salad bar, Balinese soup, live grill with Jimbaran sauce, side dishes and desserts', 'Buffet Seafood BBQ: salad bar, sup Bali, panggang langsung dengan saus Jimbaran, hidangan pendamping dan hidangan penutup'], ['At Santai Beach House, every Saturday, 6 – 10 PM', 'Di Santai Beach House, setiap hari Sabtu, pukul 18.00 – 22.00']],
+  menu: [
+   ['Starter', 'Pembuka', null, [['Salad Bar', 'Lettuce, bell pepper mix, tomato, cucumber, carrot, red onion. Served with condiments: pineapple dressing, vinaigrette, 1000 island sauce, balsamic and olive oil', 'Selada, paprika campur, tomat, timun, wortel, bawang merah. Disajikan dengan saus: dressing nanas, vinaigrette, saus 1000 island, balsamic dan minyak zaitun']]],
+   ['Soup', 'Sup', null, [['Cram Cam Udang', 'Balinese clear prawn ball soup with green papaya', 'Sup bening bakso udang khas Bali dengan pepaya muda']]],
+   ['Live Grill (Jimbaran Sauce)', 'Panggang Langsung (Saus Jimbaran)', null, [['Grilled Prawns', '', ''], ['Grilled Seafood Kebab', '', ''], ['Grilled Squid', '', ''], ['Clams', '', ''], ['Grilled Snapper Fillet', '', ''], ['Grilled Barramundi Fillet', '', ''], ['Grilled Vegetable Skewers', '', ''], ['Grilled Fish Satay', '', ''], ['Corn on Cob', '', '']]],
+   ['Side Dish', 'Hidangan Pendamping', null, [['White Rice', '', ''], ['Balinese Rice', '', ''], ['Balinese Vegetables', '', ''], ['Balinese Corn Fritters', '', '']]],
+   ['Condiments', 'Saus & Sambal', null, [['BBQ Jimbaran Sauce', '', ''], ['Garlic Butter Sauce', '', ''], ['Chili Soy Sauce', '', ''], ['Sambal Matah', '', '']]],
+   ['Desserts', 'Hidangan Penutup', null, [['Assorted Whole Fruit & Fresh Fruit Platter', '', ''], ['Black Rice Pudding', '', ''], ['Klepon', 'Glutinous rice ball, palm sugar, coconut', 'Bola ketan isi gula aren, dengan kelapa'], ['Mango Pudding', '', ''], ['Ice Daluman', 'Balinese green grass jelly, coconut milk, palm sugar', 'Cincau hijau khas Bali, santan, gula aren']]]
+  ] },
  nye: { img: 'a_nye.jpg', pos: '50% 40%', tag: ['ARCHIPELAGO · 31 DEC 2026', 'NUSANTARA · 31 DES 2026'], desc: ['Inspired by Indonesia, celebrated by the sea. A sophisticated night where heritage meets contemporary elegance.', 'Terinspirasi Indonesia, dirayakan di tepi laut. Malam elegan tempat warisan budaya bertemu keanggunan modern.'],
   chips: [['6 PM – 1 AM', '18:00 – 01:00'], ['2,000 fireworks', '2.000 kembang api']], courses: [], tiles: 'nye',
   inc: [['Cultural performances: graceful traditional dances, live music and cultural showcases', 'Pertunjukan budaya: tari tradisional, musik live dan pameran budaya'], ['Live Grill Nusantara: smoky, freshly grilled archipelago flavors', 'Live Grill Nusantara: cita rasa nusantara yang dipanggang segar'], ['Indonesian culinary journey: signature dishes from across the archipelago', 'Perjalanan kuliner Indonesia: hidangan khas dari seluruh nusantara'], ['Oceanfront countdown with 2,000 shots of fireworks at midnight', 'Hitung mundur di tepi laut dengan 2.000 kembang api tengah malam'], ['Cocktails party with signature tropical cocktails', 'Pesta koktail dengan koktail tropis khas']] },
@@ -990,8 +1015,27 @@ function renderHome(p) {
 /* ----- alur satu pengalaman ----- */
 function startX(k) {
   var pk = packOf(k); if (!pk) return;
-  S.f.stay = 'OS'; S.f.local = false; S.x = { pk: k, qty: 1, xa: 0, kids: 0, kidAges: [], kidMenu: false, wine: false, date: pk.date || '', time: '', step: 1, days: [], daysKey: '', loading: false, err: false, agree: false, rain: false, menu: '' };
+  S.f.stay = 'OS'; S.f.local = false; S.x = { pk: k, qty: 1, xa: 0, kids: 0, kidAges: [], kidMenu: false, wine: false, date: pk.date || '', time: '', step: 1, days: [], daysKey: '', loading: false, err: false, agree: false, rain: false, menu: '', ref: null };
+  if (pk.ref && S.refIn) applyRef(S.refIn, false);
   go('xp'); loadXDays();
+}
+/* ----- kode staf (diskon) ----- */
+function applyRef(code, manual) {
+  var x = S.x; code = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12); if (!x || !code) return;
+  var m0 = $('xRefMsg'); if (m0 && manual) { m0.className = 'fine'; m0.textContent = '…'; }
+  call('apiPubXpRef', [code, x.pk]).then(function (r) {
+    if (S.x !== x) return;
+    if (r && r.ok) { x.ref = { code: r.code, pct: r.pct, name: r.name }; S.f.sref = ''; vib(8); if (x.step === 2) render(); else renderXTotals(); }
+    else { x.ref = null; if (manual) { var m = $('xRefMsg'); if (m) { m.className = 'fine kerr'; m.textContent = t('xRefBad'); } } }
+  }).catch(function (e) { if (manual) { var m = $('xRefMsg'); if (m) { m.className = 'fine kerr'; m.textContent = errText(e); } } });
+}
+function refBox() {
+  var x = S.x, box = el('div', { class: 'refbox', id: 'xRefBox' });
+  if (x.ref) { box.appendChild(el('div', { class: 'note ok' }, ['🏷 ' + t('xRefOk', { p: x.ref.pct, n: x.ref.name }) + ' ', el('a', { href: '#', text: t('xRefOff'), onclick: function (e) { e.preventDefault(); x.ref = null; S.refIn = ''; vib(8); render(); } })])); return box; }
+  var inp = field('xRefIn', t('xRefT'), 'text', S.f.sref || '', { key: 'sref', ph: t('xRefP'), max: 12 });
+  var btn = el('button', { type: 'button', class: 'btn ghost', text: t('xRefBtn'), onclick: function () { var v = $('xRefIn'); applyRef(v ? v.value : '', true); } });
+  box.appendChild(el('div', { class: 'rrow' }, [inp, btn])); box.appendChild(el('div', { class: 'fine', id: 'xRefMsg', text: t('xRefHint', { p: xp().refPct }) }));
+  return box;
 }
 function xGuests() { var pk = packOf(S.x.pk); return (pk.couple ? S.x.qty * 2 : S.x.qty) + (pk.couple ? S.x.xa : 0) + S.x.kids; }
 function xKP() { var c = xp() || {}; return c.kidPct == null ? 50 : c.kidPct; }
@@ -1000,15 +1044,18 @@ function xKF() { var c = xp() || {}; return c.kidFree == null ? 3 : c.kidFree; }
 function xCalc() {
   var x = S.x, pk = packOf(x.pk), c = xp(), kp = xKP(), kf = xKF(), xa = pk.couple ? (x.xa || 0) : 0;
   var ages = x.kidAges.slice(0, x.kids).filter(function (a) { return a !== '' && a != null; }).map(Number);
+  var live = !!pk.eb, unit = pk.unit, rp = 0, rpct = x.ref && pk.ref ? x.ref.pct : 0;
+  if (rpct > 0 && (!live || rpct > pk.pct)) { rp = rpct; if (live) { live = false; unit = pk.normal; } }      // kode staf tidak digabung dengan early bird: tamu mendapat yang lebih murah
   var adults = (pk.couple ? x.qty * 2 : x.qty) + xa, g = adults + x.kids, wn = pk.dinner && !pk.journey && x.wine ? adults : 0;
-  var a1 = pk.couple ? pk.unit / 2 : pk.unit, kidEach = Math.round(a1 * kp / 100), kidPay = ages.filter(function (a) { return a > kf; }).length;
-  var base = pk.unit * x.qty, xaAmt = Math.round(a1 * xa), kidAmt = kidEach * kidPay, wine = c.wine * wn, net = base + xaAmt + kidAmt + wine, tax = Math.round(net * c.tax / 100);
+  var a1 = pk.couple ? unit / 2 : unit, kidEach = Math.round(a1 * kp / 100), kidPay = ages.filter(function (a) { return a > kf; }).length;
+  var base = unit * x.qty, xaAmt = Math.round(a1 * xa), kidAmt = kidEach * kidPay, wine = c.wine * wn, pre = base + xaAmt + kidAmt + wine, refAmt = rp > 0 ? Math.round(pre * rp / 100) : 0, net = pre - refAmt, tax = Math.round(net * c.tax / 100);
   var nA1 = pk.couple ? pk.normal / 2 : pk.normal, nNet = pk.normal * x.qty + Math.round(nA1 * xa) + Math.round(nA1 * kp / 100) * kidPay;
-  return { guests: g, adults: adults, wn: wn, base: base, xa: xa, xaAmt: xaAmt, kidPay: kidPay, kidFreeN: ages.length - kidPay, kidEach: kidEach, kidAmt: kidAmt, wine: wine, net: net, tax: tax, total: net + tax, save: pk.eb ? Math.round((nNet - (base + xaAmt + kidAmt)) * (1 + c.tax / 100)) : 0 };
+  return { guests: g, adults: adults, wn: wn, base: base, xa: xa, xaAmt: xaAmt, kidPay: kidPay, kidFreeN: ages.length - kidPay, kidEach: kidEach, kidAmt: kidAmt, wine: wine, refAmt: refAmt, refPct: rp, net: net, tax: tax, total: net + tax, save: live ? Math.round((nNet - (base + xaAmt + kidAmt)) * (1 + c.tax / 100)) : 0 };
 }
-function xMaxQty() { var pk = packOf(S.x.pk), m = xp().maxGuests - (pk.couple ? S.x.xa : 0) - S.x.kids; if (!pk.couple && pk.cap > 0 && !pk.date) m = Math.min(m, pk.cap); var q = pk.couple ? Math.max(1, Math.floor(m / 2)) : m; if (pk.journey && pk.cap > 0) q = Math.min(q, pk.cap); return Math.max(1, q); }
-function xKidsMax() { var x = S.x, pk = packOf(x.pk); return Math.max(0, xp().maxGuests - (pk.couple ? x.qty * 2 + x.xa : x.qty)); }
-function xXaMax() { var x = S.x; return Math.max(0, xp().maxGuests - x.qty * 2 - x.kids); }
+function xMG() { var pk = packOf(S.x.pk); return pk && pk.maxG > 0 ? pk.maxG : xp().maxGuests; }
+function xMaxQty() { var pk = packOf(S.x.pk), m = xMG() - (pk.couple ? S.x.xa : 0) - S.x.kids; if (!pk.couple && pk.cap > 0 && !pk.date) m = Math.min(m, pk.cap); var q = pk.couple ? Math.max(1, Math.floor(m / 2)) : m; if (pk.journey && pk.cap > 0) q = Math.min(q, pk.cap); return Math.max(1, q); }
+function xKidsMax() { var x = S.x, pk = packOf(x.pk); return Math.max(0, xMG() - (pk.couple ? x.qty * 2 + x.xa : x.qty)); }
+function xXaMax() { var x = S.x; return Math.max(0, xMG() - x.qty * 2 - x.kids); }
 function xClamp() {
   var x = S.x, pk = packOf(x.pk); if (!pk.couple) x.xa = 0; var km = xKidsMax(); if (x.kids > km) x.kids = km;
   if (pk.couple) { var am = xXaMax(); if (x.xa > am) x.xa = am; }
@@ -1088,6 +1135,7 @@ function renderX1(p) {
   if (d.inc && d.inc.length) {
     var det = el('details', { class: 'xdet' }, [el('summary', { text: t('xInc') })]), ul = el('ul', { class: 'xinc' });
     d.inc.forEach(function (i) { ul.appendChild(el('li', { text: L2(i[0], i[1]) })); }); det.appendChild(ul);
+    if (d.menu && d.menu.length) { var mn = el('div', { class: 'xmenu' }, [el('b', { text: t('xMenuT') })]); d.menu.forEach(function (sec) { var gm = el('div', { class: 'xms' }, [el('i', { text: L2(sec[0], sec[1]) })]); if (sec[2]) gm.appendChild(el('small', { text: L2(sec[2][0], sec[2][1]) })); sec[3].forEach(function (it) { gm.appendChild(el('div', { class: 'xmi' }, [el('span', { text: it[0] }), (it[1] || it[2]) ? el('small', { text: L2(it[1], it[2]) }) : null])); }); mn.appendChild(gm); }); det.appendChild(mn); }
     if (d.courses && d.courses.length) { var cs = el('div', { class: 'xcourses' }, [el('b', { text: t('xCourses', { n: d.courses.length }) })]); d.courses.forEach(function (cc, i) { cs.appendChild(el('span', { text: (i + 1) + '. ' + L2(cc[0], cc[1]) })); }); det.appendChild(cs); }
     if (d.run && d.run.length) { var rs = el('div', { class: 'xrun' }, [el('b', { text: t('xRun') })]); d.run.forEach(function (r) { rs.appendChild(el('div', { class: 'xrs' }, [el('i', { text: r[0] || '·' }), el('span', { text: L2(r[1], r[2]) })])); }); det.appendChild(rs); }
     if (d.flyer && imgUrl(d.flyer)) det.appendChild(el('div', { class: 'xflyer' }, [el('b', { text: t('xFlyer') }), el('a', { href: imgUrl(d.flyer), target: '_blank', rel: 'noopener' }, [photo(d.flyer, '', '')])]));
@@ -1146,6 +1194,9 @@ function renderXArea() {
     a.appendChild(el('div', { class: 'fine', text: t(pk.nyeSp ? 'xSlotNoteN' : 'xSlotNote', { c: day.cap }) }));
     if (day.st !== 'open' && day.left > 0) a.appendChild(el('div', { class: 'note warn', text: t('xFewer', { l: day.left }) }));
     a.appendChild(hhBanner('dinner'));
+  } else if (day && pk.rec && day.slots && day.slots.length) {
+    a.appendChild(el('div', { class: 'sunline' }, [el('span', { text: pk.moon ? '🌕' : '🍤' }), el('span', null, [el('b', { text: t(pk.moon ? 'xMoonAt' : 'xWkAt', { t: fmtT(day.slots[0].t), u: fmtT((XC[x.pk] || {}).end || '22:00') }) }), pk.cap > 0 ? el('br') : null, pk.cap > 0 ? t('xSeats', { l: day.left, c: day.cap }) : null])]));
+    if (day.st !== 'open' && day.left > 0) a.appendChild(el('div', { class: 'note warn', text: t('xFewerG', { l: day.left }) }));
   } else if (day && !pk.dinner && !pk.date && day.slots && day.slots.length === 1) {
     a.appendChild(el('div', { class: 'sunline' }, [el('span', { text: '🕛' }), el('span', null, [el('b', { text: t('xClassAt', { t: fmtT(day.slots[0].t) }) }), pk.cap > 0 ? el('br') : null, pk.cap > 0 ? t('xSeats', { l: day.left, c: day.cap }) : null])]));
     if (day.st !== 'open' && day.left > 0) a.appendChild(el('div', { class: 'note warn', text: t('xFewerG', { l: day.left }) }));
@@ -1162,6 +1213,7 @@ function renderXTotals() {
   if (q.kidPay) rows.push([t('xSumKid', { a: xKF() + 1 }) + ' × ' + q.kidPay, idr(q.kidAmt)]);
   if (q.kidFreeN) rows.push([t('xSumKidFree', { a: xKF() >= 11 ? '0–11' : xFreeTxt(xKF()) }) + ' × ' + q.kidFreeN, t('xFree')]);
   if (q.wn) rows.push([t('xSumWine') + ' × ' + q.wn, idr(q.wine)]);
+  if (q.refAmt) rows.push([t('xSumRef', { p: q.refPct }), '−' + idr(q.refAmt)]);
   rows.push([t('xSumTax', { t: c.tax }), idr(q.tax)]);
   var s = el('div', { class: 'sum xsum' }); rows.forEach(function (r) { s.appendChild(sumRow(r[0], r[1])); }); s.appendChild(el('div', { class: 'xtotal' }, [el('span', { text: t('xSumTotal') }), el('b', { text: idr(q.total) })]));
   h.appendChild(el('span', { class: 'lbl', text: t('xSum') })); h.appendChild(s);
@@ -1184,6 +1236,7 @@ function renderX2(p) {
   p.appendChild(el('div', { style: 'height:12px' }));
   p.appendChild(field('fAll', t('allergy'), 'text', f.allergy, { key: 'allergy', ph: t('allergyP'), max: 160 }));
   p.appendChild(field('fNote', t('special'), 'text', f.note, { key: 'note', area: true, ph: t('specialP'), max: 300 }));
+  if (packOf(S.x.pk).ref && xp().refPct > 0) p.appendChild(refBox());
   p.appendChild(promoBox());
   if (xRain(packOf(S.x.pk))) p.appendChild(gtkBlock('dinner'));
   p.appendChild(el('input', { type: 'text', id: 'hp', name: 'website', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true', style: 'position:absolute;left:-9999px;opacity:0;height:0' }));
@@ -1213,7 +1266,7 @@ function submitX() {
   if (S.busy) return; var x = S.x, f = S.f, b = $('subBtn'), er = $('subErr'), hp = $('hp') ? $('hp').value : '';
   if (!x.agree) { er.textContent = t('eAgree'); er.classList.remove('hide'); vib([20, 40, 20]); return; }
   S.busy = true; b.disabled = true; b.innerHTML = ''; b.appendChild(el('span', { class: 'spin' })); b.appendChild(document.createTextNode(t('sending'))); er.classList.add('hide');
-  var body = { pack: x.pk, qty: x.qty, xa: x.xa || 0, kids: x.kids, kidAges: x.kidAges.slice(0, x.kids).join(','), kidMenu: !!x.kidMenu, wine: x.wine, date: x.date, time: x.time, name: f.name.trim(), phone: f.phone.trim(), email: f.email.trim(), nat: f.nat, occ: f.occ, note: f.note.trim(), allergy: f.allergy.trim(), lang: LANG, agree: true, hp: hp, menu: x.menu, rain: !!x.rain, promo: !!f.promo };
+  var body = { pack: x.pk, qty: x.qty, xa: x.xa || 0, kids: x.kids, kidAges: x.kidAges.slice(0, x.kids).join(','), kidMenu: !!x.kidMenu, wine: x.wine, date: x.date, time: x.time, name: f.name.trim(), phone: f.phone.trim(), email: f.email.trim(), nat: f.nat, occ: f.occ, note: f.note.trim(), allergy: f.allergy.trim(), lang: LANG, agree: true, hp: hp, menu: x.menu, rain: !!x.rain, promo: !!f.promo, sref: x.ref ? x.ref.code : '' };
   call('apiPubXpCreate', [body]).then(function (r) {
     S.busy = false; S.bk = r; S.mode = 'ticket'; draftClear(); stopPoll();
     store('sbhGuest', JSON.stringify({ name: body.name, phone: body.phone, email: body.email, nat: body.nat })); store('sbhLast', JSON.stringify({ c: r.code, t: r.token }));
@@ -1227,7 +1280,7 @@ function submitX() {
 function renderXpTicket(p) {
   var b = S.bk, x = b.xp, st = b.status, pay = x.pay, paid = pay === 'PAID' || st === 'CONFIRMED';
   var kind = paid ? 'C' : st === 'PENDING' ? 'P' : pay === 'EXPIRED' ? 'E' : st === 'DECLINED' ? 'D' : 'X';
-  var hold = String(x.hold || '').slice(11, 16);
+  var hold = String(x.hold || '').slice(11, 16), holdD = String(x.hold || '').slice(0, 10); if (hold && holdD && CFG.today && holdD !== CFG.today) hold = fmtDay(holdD, { day: 'numeric', month: 'short' }) + ' ' + hold;
   p.appendChild(el('h2', { text: t('xTitle' + kind) })); p.appendChild(el('p', { class: 'lead', text: t('xLead' + kind, { h: hold || '—' }) }));
   if (kind === 'D' && b.reason) p.appendChild(el('div', { class: 'note warn' }, [el('b', { text: t('declReason') + ': ' }), b.reason]));
   if (pay === 'REFUND' || pay === 'REFUNDED') p.appendChild(el('div', { class: 'note info', text: t('xRefund') }));
@@ -1267,7 +1320,7 @@ function init() { draftLoad(); stars(); hsBoot();
     var g = store('sbhGuest'); if (g) { try { var j = JSON.parse(g); if (j.name && j.name.trim()) toast(t('welcome', { n: j.name.trim().split(' ')[0] })); } catch (e) { /* no-op */ } }
     var code = (bt.c || '').toUpperCase(), tok = bt.t || '';
     if (!code) { var last = store('sbhLast'); if (last && !bt.new) { /* quick link only */ } }
-    var dl = String(bt.pack || '');
+    var dl = String(bt.pack || ''); S.refIn = String(bt.ref || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
     if (!code && dl && packOf(dl)) { startX(dl); return; }
     if (code && tok) {
       call('apiPubBookGet', [code, tok]).then(function (r) { r.token = tok; S.bk = r; S.mode = 'ticket'; applyStatic(); render(); startPoll(); }).catch(function (e) { S.mode = homeMode(); applyStatic(); render(); toast(errText(e)); });
