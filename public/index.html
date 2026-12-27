@@ -311,6 +311,14 @@ h2{font:300 26px/1.15 var(--serif);letter-spacing:.08em;text-transform:uppercase
 .hero-img.hs.show{opacity:1}
 .hero-img.hs.top{z-index:-1}
 @media(prefers-reduced-motion:reduce){.hero-img.hs{display:none}}
+.pstrip{display:flex;align-items:center;gap:16px;background:var(--ink);color:var(--paper);border-radius:3px;padding:16px 22px;margin:0 0 16px}
+.pstrip .pn{font:200 46px/1 var(--sans);letter-spacing:-.01em;min-width:1.1ch;font-variant-numeric:tabular-nums;flex:none}
+.pstrip .pt{display:flex;flex-direction:column;gap:4px;min-width:0}
+.pstrip .pa{font:400 17px/1.25 var(--sans)}
+.pstrip .pb{font:400 11px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#C9C9C5}
+.plab{display:inline-flex;align-items:center;gap:6px;font:500 13px/1.25 var(--sans);letter-spacing:.01em;border-radius:999px;padding:6px 14px;margin:0 0 10px;background:var(--ink);color:var(--paper)}
+.plab.l{background:transparent;color:var(--ink);border:1.5px solid var(--ink);padding:5px 13px}
+@media (max-width:480px){.pstrip{padding:14px 16px;gap:12px}.pstrip .pn{font-size:40px}.pstrip .pa{font-size:16px}.pstrip .pb{font-size:10.5px;letter-spacing:.12em}}
 </style></head><body>
 <div class="sky"></div><div class="hero-img" id="heroImg"></div><div class="hero-img hs" id="hsA" aria-hidden="true"></div><div class="hero-img hs" id="hsB" aria-hidden="true"></div><div class="stars" id="stars" aria-hidden="true"></div><div class="sun" aria-hidden="true"></div>
 <div class="sea" aria-hidden="true">
@@ -777,7 +785,7 @@ function confetti() {
 var XT = {
  en: { xkick: 'Tanjung Benoa · Bali', xh1: 'Evenings by the sea, <em>made for you</em>', xsub: 'Candlelit dinners on the sand, a midnight countdown, a table at golden hour. Choose your experience and we will hold your date.',
   xp1: 'Your date is held while you pay', xp2: 'Free cancellation up to 24 h before', xp3: 'Confirmed on WhatsApp',
-  xJStart: 'Your journey starts at {t}', xJSub: 'Dinner at 6:00 PM is included. One couple per day.', xRun: 'Your day, step by step', xFlyer: 'See the program flyer', xMoonAt: 'Full moon night: starts {t}, until {u}', xWkAt: 'Every Saturday: starts {t}, until {u}', xMenuT: 'The buffet menu', xSumRef: 'Staff code discount ({p}%)', xRefT: 'Staff code (optional)', xRefP: 'e.g. ARM27', xRefBtn: 'Apply', xRefOk: 'Code applied: {p}% off, from {n}.', xRefBad: 'This code is not valid.', xRefOff: 'Remove', xRefHint: 'Helped by one of our team? Enter their code for {p}% off.', xHome: 'Choose your experience', xHomeL: 'Pick one, choose a date, and we will hold your place.', xBack: 'All experiences', xperCouple: 'per couple', xperGuest: 'per guest', xIncl: 'incl. {t}% tax & service', xEbBadge: 'EARLY BIRD −{p}%', xEbUntil: 'Early bird until {d}',
+  xJStart: 'Your journey starts at {t}', xJSub: 'Dinner at 6:00 PM is included. One couple per day.', xRun: 'Your day, step by step', xFlyer: 'See the program flyer', xMoonAt: 'Full moon night: starts {t}, until {u}', xWkAt: 'Every Saturday: starts {t}, until {u}', xMenuT: 'The buffet menu', xSumRef: 'Staff code discount ({p}%)', xRefT: 'Staff code (optional)', xRefP: 'e.g. ARM27', xRefBtn: 'Apply', xRefOk: 'Code applied: {p}% off, from {n}.', xRefBad: 'This code is not valid.', xRefOff: 'Remove', xRefHint: 'Helped by one of our team? Enter their code for {p}% off.', xHome: 'Choose your experience', pSA: 'guests have booked', pSA1: 'guest has booked', pSB: 'in the last 24 hours', pCouples: '{n} couples booked in the last 24 hours', pCouple1: '1 couple booked in the last 24 hours', pGuests: '{n} guests booked in the last 24 hours', pGuest1: '1 guest booked in the last 24 hours', pLeft: 'Only {n} spots left on {d}', pLeft1: 'Only 1 spot left on {d}', xHomeL: 'Pick one, choose a date, and we will hold your place.', xBack: 'All experiences', xperCouple: 'per couple', xperGuest: 'per guest', xIncl: 'incl. {t}% tax & service', xEbBadge: 'EARLY BIRD −{p}%', xEbUntil: 'Early bird until {d}',
   xHouseTag: 'À LA CARTE', xHouseDesc: 'Barefoot luxury on the beach. Reserve a table and let the evening unfold.', xHousePrice: 'Pay as you dine', xComing: 'Details coming soon', xSelect: 'Select',
   xS1: 'Date', xS2: 'Details', xS3: 'Pay', xInc: 'What is included', xMenu: 'A taste of the menu', xMoments: 'The night, in five moments', xCourses: '{n}-course menu',
   xCouples: 'Couples', xCouplesSub: '{g} guests', xGuests: 'Guests', xMaxC: 'Up to {n} couples per booking. For more, please message us.', xMaxG: 'Up to {n} guests per booking. For more, please message us.',
@@ -798,7 +806,7 @@ var XT = {
   xcText: 'Your held date will be released for other guests.', xPaidNote: 'To change or cancel a paid booking, please message us on WhatsApp.', xWa: 'Hello, I booked {p} (code {c}). Could you please send my payment link?', xPaidTxt: 'Paid', xConfirmedNow: 'Payment received — you are confirmed!', xRefund: 'A refund will be sent to your original payment method.' },
  id: { xkick: 'Tanjung Benoa · Bali', xh1: 'Malam di tepi laut, <em>dibuat untuk Anda</em>', xsub: 'Makan malam bercahaya lilin di atas pasir, hitung mundur tengah malam, meja di jam senja. Pilih pengalaman Anda dan kami tahan tanggalnya.',
   xp1: 'Tanggal ditahan selama Anda membayar', xp2: 'Batal gratis sampai 24 jam sebelumnya', xp3: 'Dikonfirmasi lewat WhatsApp',
-  xJStart: 'Perjalanan Anda dimulai pukul {t}', xJSub: 'Sudah termasuk makan malam pukul 18:00. Satu pasangan per hari.', xRun: 'Perjalanan Anda, langkah demi langkah', xFlyer: 'Lihat flyer program', xMoonAt: 'Malam purnama: mulai {t}, sampai {u}', xWkAt: 'Setiap Sabtu: mulai {t}, sampai {u}', xMenuT: 'Menu buffet', xSumRef: 'Diskon kode staf ({p}%)', xRefT: 'Kode staf (opsional)', xRefP: 'mis. ARM27', xRefBtn: 'Terapkan', xRefOk: 'Kode dipakai: diskon {p}%, dari {n}.', xRefBad: 'Kode ini tidak valid.', xRefOff: 'Hapus', xRefHint: 'Dibantu salah satu tim kami? Masukkan kodenya untuk diskon {p}%.', xHome: 'Pilih pengalaman Anda', xHomeL: 'Pilih satu, tentukan tanggal, dan kami tahan tempat Anda.', xBack: 'Semua pengalaman', xperCouple: 'per pasang', xperGuest: 'per tamu', xIncl: 'termasuk pajak & service {t}%', xEbBadge: 'EARLY BIRD −{p}%', xEbUntil: 'Early bird sampai {d}',
+  xJStart: 'Perjalanan Anda dimulai pukul {t}', xJSub: 'Sudah termasuk makan malam pukul 18:00. Satu pasangan per hari.', xRun: 'Perjalanan Anda, langkah demi langkah', xFlyer: 'Lihat flyer program', xMoonAt: 'Malam purnama: mulai {t}, sampai {u}', xWkAt: 'Setiap Sabtu: mulai {t}, sampai {u}', xMenuT: 'Menu buffet', xSumRef: 'Diskon kode staf ({p}%)', xRefT: 'Kode staf (opsional)', xRefP: 'mis. ARM27', xRefBtn: 'Terapkan', xRefOk: 'Kode dipakai: diskon {p}%, dari {n}.', xRefBad: 'Kode ini tidak valid.', xRefOff: 'Hapus', xRefHint: 'Dibantu salah satu tim kami? Masukkan kodenya untuk diskon {p}%.', xHome: 'Pilih pengalaman Anda', pSA: 'tamu sudah memesan', pSA1: 'tamu sudah memesan', pSB: 'dalam 24 jam terakhir', pCouples: '{n} pasangan memesan dalam 24 jam terakhir', pCouple1: '1 pasangan memesan dalam 24 jam terakhir', pGuests: '{n} tamu memesan dalam 24 jam terakhir', pGuest1: '1 tamu memesan dalam 24 jam terakhir', pLeft: 'Sisa {n} slot pada {d}', pLeft1: 'Sisa 1 slot pada {d}', xHomeL: 'Pilih satu, tentukan tanggal, dan kami tahan tempat Anda.', xBack: 'Semua pengalaman', xperCouple: 'per pasang', xperGuest: 'per tamu', xIncl: 'termasuk pajak & service {t}%', xEbBadge: 'EARLY BIRD −{p}%', xEbUntil: 'Early bird sampai {d}',
   xHouseTag: 'À LA CARTE', xHouseDesc: 'Kemewahan berkaki telanjang di tepi pantai. Pesan meja dan biarkan malam berjalan.', xHousePrice: 'Bayar saat makan', xComing: 'Detail segera hadir', xSelect: 'Pilih',
   xS1: 'Tanggal', xS2: 'Data', xS3: 'Bayar', xInc: 'Yang termasuk', xMenu: 'Sekilas menu', xMoments: 'Malam ini dalam lima momen', xCourses: 'Menu {n} hidangan',
   xCouples: 'Pasangan', xCouplesSub: '{g} tamu', xGuests: 'Tamu', xMaxC: 'Maksimal {n} pasang per booking. Untuk lebih banyak, hubungi kami.', xMaxG: 'Maksimal {n} tamu per booking. Untuk lebih banyak, hubungi kami.',
@@ -990,8 +998,33 @@ function hsBoot() {
 }
 function backHome() { return el('button', { type: 'button', class: 'xback', text: '← ' + t('xBack'), onclick: function () { go('home'); } }); }
 /* ----- beranda: daftar pengalaman ----- */
+/* ----- bukti sosial (angka asli dari server; tanpa nama tamu) ----- */
+function proofOn() { var q = CFG && CFG.proof; return q && q.on ? q : null; }
+function proofStrip() {
+  var q = proofOn(), n = q && q.strip && Number(q.strip.pax); if (!n || n < 1) return null;
+  var num = el('span', { class: 'pn', text: String(n), 'aria-hidden': 'true' });
+  var box = el('div', { class: 'pstrip', role: 'status', 'aria-label': n + ' ' + t(n === 1 ? 'pSA1' : 'pSA') + ' ' + t('pSB') }, [num, el('div', { class: 'pt' }, [el('span', { class: 'pa', text: t(n === 1 ? 'pSA1' : 'pSA') }), el('span', { class: 'pb', text: t('pSB') })])]);
+  if (!PROOF_ANIM.done && n > 1 && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {      // hitung naik halus SEKALI saat halaman dibuka; baru dianggap selesai bila animasinya tuntas di layar
+    num.textContent = '0';
+    var t0 = null; PROOF_ANIM.live = num; requestAnimationFrame(function step(ts) {
+      if (!num.isConnected) { if (ts - (t0 === null ? ts : t0) < 4000 && PROOF_ANIM.live === num) { t0 = t0 === null ? ts : t0; requestAnimationFrame(step); } return; }
+      if (t0 === null) t0 = ts; var k = Math.min(1, (ts - t0) / 700); num.textContent = String(Math.round(n * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) requestAnimationFrame(step); else { num.textContent = String(n); PROOF_ANIM.done = true; }
+    });
+  } else PROOF_ANIM.done = true;
+  return box;
+}
+var PROOF_ANIM = { done: false, live: null };
+function proofLabel(k) {
+  var q = proofOn(), x = q && q.packs && q.packs[k]; if (!x || !(Number(x.n) > 0)) return null; var n = Number(x.n);
+  if (x.k === 'left') return el('div', { class: 'plab l', text: t(n === 1 ? 'pLeft1' : 'pLeft', { n: n, d: fmtDay(x.d, { day: 'numeric', month: 'short' }) }) });
+  if (x.k === 'couples') return el('div', { class: 'plab', text: t(n === 1 ? 'pCouple1' : 'pCouples', { n: n }) });
+  if (x.k === 'guests') return el('div', { class: 'plab', text: t(n === 1 ? 'pGuest1' : 'pGuests', { n: n }) });
+  return null;
+}
 function renderHome(p) {
   p.appendChild(el('h2', { text: t('xHome') })); p.appendChild(el('p', { class: 'lead', text: t('xHomeL') }));
+  var ps = proofStrip(); if (ps) p.appendChild(ps);
   var list = el('div', { class: 'xlist' }), c = xp();
   c.packs.forEach(function (pk) {
     var d = XC[pk.k] || {}, ph = d.img ? photo(d.img, 'xph', d.pos) : null, tag = d.tag ? L2(d.tag[0], d.tag[1]) : '';
@@ -999,7 +1032,7 @@ function renderHome(p) {
     var old = pk.eb ? el('div', { class: 'xold' }, [el('s', { text: idr(gross(pk.normal)) }), ' ', el('span', { class: 'xeb', text: t('xEbBadge', { p: pk.pct }) })]) : null;
     var card = el('button', { type: 'button', class: 'xcard', 'aria-label': pk.name, onclick: function () { startX(pk.k); } }, [
       el('div', { class: 'ximg' }, [ph, el('span', { class: 'xtag', text: tag })]),
-      el('div', { class: 'xbody' }, [el('div', { class: 'xt', text: pk.name }), el('div', { class: 'xd', text: d.desc ? L2(d.desc[0], d.desc[1]) : '' }),
+      el('div', { class: 'xbody' }, [proofLabel(pk.k), el('div', { class: 'xt', text: pk.name }), el('div', { class: 'xd', text: d.desc ? L2(d.desc[0], d.desc[1]) : '' }),
         el('div', { class: 'xchips' }, (d.chips || []).map(function (ch) { return el('span', { text: L2(ch[0], ch[1]) }); })),
         el('div', { class: 'xfoot' }, [el('div', null, [price, old, price ? el('div', { class: 'xin', text: t('xIncl', { t: c.tax }) + (pk.eb ? ' · ' + t('xEbUntil', { d: fmtDay(pk.until, { day: 'numeric', month: 'short' }) }) : '') }) : el('div', { class: 'xpr' }, [el('b', { text: t('xComing') })])]), el('span', { class: 'xgo', text: t('xSelect') + ' →' })])])]);
     list.appendChild(card);
