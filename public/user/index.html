@@ -903,7 +903,7 @@ table :is(td,th).text-right + :is(td,th):not(.text-right):not([class*="px-"]):no
 .ob-link{display:flex;gap:6px;align-items:center}.ob-link .inp{flex:1;min-width:0}.ob-hint{font-size:11px;color:#94a3b8;margin:4px 0 10px}
 .ob-list{display:grid;gap:6px;max-height:42vh;overflow:auto;padding-right:2px}
 .ob-row{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#0f172a;border:1px solid #334155;border-radius:12px;padding:8px 10px}.ob-row.ob-pending{border-color:#f59e0b;background:#2a1c05}.ob-row.ob-declined,.ob-row.ob-cancelled{opacity:.55}
-.ob-main{min-width:0}.ob-t{font-size:12px;color:#94a3b8}.ob-t b{color:#fde68a;font-size:14px}.ob-tag{background:#10b981;color:#052e16;border-radius:6px;padding:0 5px;font-size:10px;font-weight:900}.ob-g{font-size:14px;color:#f1f5f9}.ob-s{font-size:11.5px;color:#94a3b8;word-break:break-word}
+.ob-main{min-width:0}.ob-t{font-size:12px;color:#94a3b8}.ob-t b{color:#fde68a;font-size:14px}.ob-day{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:7px 10px;margin-top:4px;border-radius:10px;background:#1e293b;border:1px solid #475569;color:#fde68a;font-weight:800;font-size:13px}.ob-day small{color:#94a3b8;font-weight:600;font-size:11px;white-space:nowrap}.ob-day.today{background:#064e3b;border-color:#10b981;color:#d1fae5}.ob-day.today small{color:#a7f3d0}.ob-none{font-size:12px;color:#94a3b8;padding:2px 10px 6px}.ob-tag{background:#10b981;color:#052e16;border-radius:6px;padding:0 5px;font-size:10px;font-weight:900}.ob-g{font-size:14px;color:#f1f5f9}.ob-s{font-size:11.5px;color:#94a3b8;word-break:break-word}
 .ob-wa{background:#047857;color:#ecfdf5;font-weight:800}.ob-ml{font-size:11px;font-weight:800;white-space:nowrap}.ob-ml.ok{color:#6ee7b7}.ob-ml.bad{color:#fda4af}.ob-act{display:flex;gap:6px;align-items:center;flex:none}.ob-st{font-size:11px;font-weight:800;color:#cbd5e1}
 .ob-sec{font-weight:900;color:#fbbf24;border-top:1px solid #334155;padding-top:10px;margin-top:6px}
 .hdb{display:flex;gap:12px;align-items:flex-start;overflow-x:auto;padding-bottom:8px}
@@ -2942,7 +2942,7 @@ async function logout() { try { if (S.token) await api('apiLogout', S.token); } 
 }
 
 /** Interval auto-refresh (5/10/15 menit) dari server; tampil di footer sidebar dan dipakai penyegaran modul terbuka. */
-const APP_BUILD = '27Dec-1730', APP_BUILD_NO = 202612271730;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
+const APP_BUILD = '28Dec-1400', APP_BUILD_NO = 202612281400;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
 (function () { const v = document.getElementById('loginVer'); if (v) v.textContent = APP_BUILD; const c = document.getElementById('loginCopy'); if (c) { const y = new Date().getFullYear(); c.textContent = '2026' + (y > 2026 ? '\u2013' + y : '') + ' I Putu Ananta Putra Negara'; } })();   // layar login: versi + hak cipta
 /* Deteksi versi baru: lihat checkNewBuild() */   // penanda versi: dipakai untuk memastikan file terbaru sudah aktif (tampil di header, di samping nama resort)
 (function () {   // Login: ukur bagian layar yang BENAR-BENAR terlihat. Di Google Sites iframe aplikasi bisa lebih tinggi dari layar HP sehingga bagian bawah kartu (kotak akun Training) tersembunyi; IntersectionObserver (lintas-origin) memberi area yang terlihat, lalu kartu dipadatkan agar muat di sana. Di APK / jendela penuh hasilnya 0 sehingga tampilan tidak berubah. Murni pengukuran, tanpa touch handler.
@@ -22443,7 +22443,7 @@ const hdShift = n => { const t = new Date(HD.date + 'T12:00:00Z'); t.setUTCDate(
 /* ---------- BOOKING ONLINE di Hostess Desk ----------
  * Booking dari halaman publik muncul sebagai kartu bertanda ONLINE (event "OB-"). Menunggu persetujuan: tombol Setujui / Tolak (tampil seketika, server menyimpan di latar belakang).
  * Tombol "Online" di bilah atas: daftar booking online, pengaturan (manajer) dan tautan halaman booking. */
-const OB = { cfg: null, list: [], url: '', canCfg: false, canDec: false };
+const OB = { cfg: null, list: [], today: '', url: '', canCfg: false, canDec: false };
 const OB_OCC_L = { birthday: ['Ulang tahun', 'Birthday', '🎂'], anniversary: ['Anniversary', 'Anniversary', '💍'], proposal: ['Melamar', 'Proposal', '💎'], honeymoon: ['Bulan madu', 'Honeymoon', '🌴'], romantic: ['Romantis', 'Romantic', '🌹'], family: ['Keluarga', 'Family', '👨‍👩‍👧'], business: ['Bisnis', 'Business', '💼'], other: ['Spesial', 'Special', '✨'] };
 function obOccLbl(o) { const l = OB_OCC_L[o]; return l ? l[2] + ' ' + (LANG === 'en' ? l[1] : LANG === 'id' ? l[0] : l[0] === l[1] ? l[1] : l[0] + ' / ' + l[1]) : ''; }
 function obStLbl(s) { return s === 'PENDING' ? hl('MenungguPending') : s === 'CONFIRMED' ? hl('TerkonfirmasiConfirmed') : s === 'DECLINED' ? hl('DitolakDeclined') : hl('DibatalkanCancelled'); }
@@ -22632,17 +22632,38 @@ async function obDecidedNotice(res, dec, guest) {
 ACTIONS['ob-wa'] = el => { const b = OB.list.find(x => x.code === el.dataset.code); if (b) obWaOpen(b, OB.outlet, OB.url); };
 function obRowHtml(b) {
   const pend = b.st === 'PENDING', act = b.st === 'PENDING' || b.st === 'CONFIRMED', d = String(b.date), mine = d === HD.today;
-  return '<div class="ob-row ob-' + b.st.toLowerCase() + '"><div class="ob-main"><div class="ob-t"><b>' + esc(d.slice(5)) + '</b> ' + esc(b.time) + (mine ? ' <span class="ob-tag">' + hl('HARI INITODAY') + '</span>' : '') + '</div>' +
+  return '<div class="ob-row ob-' + b.st.toLowerCase() + '"><div class="ob-main"><div class="ob-t"><b>' + esc(b.time) + '</b></div>' +
     '<div class="ob-g"><b>' + esc(b.name) + '</b> · ' + b.pax + ' pax' + (b.xp && b.xp.xa ? ' (+' + b.xp.xa + ' ' + hl('\uE000dewasa tambahan\uE001additional adult\uE002') + ')' : '') + (Number(b.kids) ? ' · ' + hl('\uE000Anak\uE001Children\uE002') + ' ' + b.kids + (b.kidAges ? ' (' + esc(String(b.kidAges).split(',').map(x => x === '0' ? '<1' : x).join(', ')) + ' ' + hl('\uE000th\uE001yrs\uE002') + ')' : '') : '') + (b.xp ? ' · ' + esc(b.xp.name) + ' · ' + xpIdr(b.xp.total) + ' · ' + xpPayLbl(b.xp.pay) : '') + (b.occ ? ' · ' + esc(obOccLbl(b.occ)) : '') + '</div>' +
     '<div class="ob-s">' + esc(b.phone) + (b.nat ? ' · ' + esc(b.nat) : '') + (b.stay === 'IH' ? ' · ' + hl('KamarRoom') + ' ' + esc(b.room) : b.hotel ? ' · ' + esc(b.hotel) : '') + (b.src === 'STAFF' ? ' · ' + hl('\uE000Booking staf\uE001Staff booking\uE002') + (b.bookBy ? ' (' + esc(b.bookBy) + ')' : '') : '') + (b.allergy ? ' · ⚠ ' + esc(b.allergy) : '') + (b.note ? ' · ' + esc(b.note) : '') + '</div></div>' +
     '<div class="ob-act">' + (b.mail ? '<span class="ob-ml ' + (b.mail === 'OK' ? 'ok' : 'bad') + '">✉ ' + (b.mail === 'OK' ? hl('Email terkirimEmail sent') : hl('Email gagalEmail failed')) + '</span>' : '') + (obWaNum(b.phone) ? '<button type="button" class="btn btn-sm ob-wa" data-act="ob-wa" data-code="' + esc(b.code) + '">WA</button>' : '') + '<span class="ob-st">' + obStLbl(b.st) + '</span>' + xpRowBtns(b) + (act && OB.canDec ? (pend && !b.xp ? '<button type="button" class="btn btn-emerald btn-sm" data-act="ob-ok" data-code="' + esc(b.code) + '">✓</button>' : '') + '<button type="button" class="btn btn-rose btn-sm" data-act="ob-no" data-code="' + esc(b.code) + '">' + (pend ? '✕' : hl('BatalkanCancel')) + '</button>' : '') + '</div></div>';
 }
+/** Daftar dikelompokkan per tanggal: Hari ini di paling atas, lalu tanggal berikutnya berurutan. Booking tanggal yang sudah lewat tidak ditampilkan
+ *  (sudah tercatat di sistem / Hostess Desk), termasuk yang masih PENDING. */
+const OB_MON = { id: ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'], en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] },
+  OB_DOW = { id: ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'], en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] };
+function obToday() { return String(OB.today || (typeof HD !== 'undefined' && HD.today) || todayStr()).slice(0, 10); }
+function obVisible() {
+  const t = obToday();
+  return (OB.list || []).filter(b => String(b.date).slice(0, 10) >= t)
+    .sort((a, b) => { const ka = String(a.date).slice(0, 10) + ' ' + String(a.time), kb = String(b.date).slice(0, 10) + ' ' + String(b.time); return ka < kb ? -1 : ka > kb ? 1 : 0; });
+}
+function obDayLbl(d, today) {
+  const y = Number(d.slice(0, 4)), m = Number(d.slice(5, 7)) - 1, dd = Number(d.slice(8, 10)), w = new Date(Date.UTC(y, m, dd)).getUTCDay();
+  const mk = l => (today ? OB_DOW[l][w] + ', ' : '') + dd + ' ' + OB_MON[l][m] + ' ' + y;
+  return (today ? hl('\uE000Hari ini\uE001Today\uE002') + ' · ' : '') + hl('\uE000' + mk('id') + '\uE001' + mk('en') + '\uE002');
+}
 function obListHtml() {
-  if (!OB.list.length) return '<div class="hd-ro" style="background:#1e293b;border-color:#334155;color:#cbd5e1">' + hl('Belum ada booking online.No online bookings yet.') + '</div>';
-  return OB.list.map(obRowHtml).join('');
+  const t = obToday(), vis = obVisible(), days = {}, order = [];
+  vis.forEach(b => { const d = String(b.date).slice(0, 10); if (!days[d]) { days[d] = []; order.push(d); } days[d].push(b); });
+  if (!days[t]) { days[t] = []; order.unshift(t); }
+  return order.map(d => {
+    const rows = days[d], act = rows.filter(b => b.st === 'PENDING' || b.st === 'CONFIRMED'), pax = act.reduce((s, b) => s + (Number(b.pax) || 0), 0);
+    return '<div class="ob-day' + (d === t ? ' today' : '') + '"><span>' + obDayLbl(d, d === t) + '</span>' + (act.length ? '<small>' + act.length + ' booking · ' + pax + ' pax</small>' : '') + '</div>' +
+      (rows.length ? rows.map(obRowHtml).join('') : '<div class="ob-none">' + hl('\uE000Belum ada booking hari ini.\uE001No bookings today yet.\uE002') + '</div>');
+  }).join('');
 }
 function obHeadHtml() {
-  const on = OB.cfg && OB.cfg.on, pend = OB.list.filter(b => b.st === 'PENDING').length;
+  const on = OB.cfg && OB.cfg.on, pend = obVisible().filter(b => b.st === 'PENDING').length;
   return '<div class="ob-head"><span class="ob-pill ' + (on ? 'on' : 'off') + '">' + (on ? hl('AKTIF — menerima bookingACTIVE — accepting bookings') : hl('DIJEDA — halaman menampilkan pesan tutupPAUSED — page shows a closed message')) + '</span>' + (pend ? '<span class="ob-pill warn">' + pend + ' ' + hl('menunggu persetujuanawaiting approval') + '</span>' : '') + '</div>' +
     '<div class="ob-link"><input class="inp" id="obUrl" readonly value="' + esc(OB.url) + '"><button type="button" class="btn btn-slate btn-sm" data-act="ob-copy"><i class="fa-solid fa-copy"></i> ' + hl('SalinCopy') + '</button><button type="button" class="btn btn-slate btn-sm" data-act="ob-open"><i class="fa-solid fa-arrow-up-right-from-square"></i> ' + hl('BukaOpen') + '</button></div>' +
     '<div class="ob-hint">' + hl('Pasang tautan ini di Google Business Profile (Booking link), Instagram, WhatsApp, dan kartu meja.Put this link on your Google Business Profile (booking link), Instagram, WhatsApp and table cards.') + '</div>';
@@ -22650,7 +22671,7 @@ function obHeadHtml() {
 async function obOpen() {
   OBP.unseen = {}; obpBadge();
   let r; try { r = await call('apiObGet'); } catch (e) { htoast(hdMsg(e), 'error'); return; }
-  OB.cfg = r.cfg; OB.list = r.list; OB.url = r.url; OB.outlet = r.outlet || ''; OB.canCfg = !!r.canCfg; OB.canDec = !!r.canDecide;
+  OB.cfg = r.cfg; OB.list = r.list; OB.today = r.today || ''; OB.url = r.url; OB.outlet = r.outlet || ''; OB.canCfg = !!r.canCfg; OB.canDec = !!r.canDecide;
   const fields = [{ type: 'html', html: '<div id="obBox">' + obHeadHtml() + '<div class="ob-list" id="obList">' + obListHtml() + '</div></div>' }];
   if (OB.canCfg) fields.push({ type: 'html', html: '<div class="ob-hint">' + hl('\uE000Pengaturan booking online (jam, kuota, buka / jeda, tautan) ada di Pengaturan › Pengaturan Booking Online.\uE001Online booking settings (hours, capacity, open / pause, link) are in Settings › Online Booking Settings.\uE002') + '</div>' });
   openForm({ wide: true, noValidate: true, cancelLabel: hl('\uE000Tutup\uE001Close\uE002'), title: hl('\uE000Booking Online\uE001Online Booking\uE002'), submitLabel: OB.canCfg ? hl('\uE000Buka Pengaturan\uE001Open Settings\uE002') : hl('\uE000Tutup\uE001Close\uE002'),
@@ -22658,7 +22679,7 @@ async function obOpen() {
     onSubmit: async () => { if (OB.canCfg) setTimeout(() => ACTIONS['ons-goto'](), 80); } });
 }
 async function obRefresh() {
-  try { const r = await call('apiObGet'); OB.cfg = r.cfg; OB.list = r.list; OB.url = r.url; OB.canDec = !!r.canDecide; } catch (e) { return; }
+  try { const r = await call('apiObGet'); OB.cfg = r.cfg; OB.list = r.list; OB.today = r.today || ''; OB.url = r.url; OB.canDec = !!r.canDecide; } catch (e) { return; }
   const b = $('obBox'); if (b) { const keep = b.querySelector('#obUrl'); b.innerHTML = obHeadHtml() + '<div class="ob-list" id="obList">' + obListHtml() + '</div>'; void keep; }
 }
 function obDecideRow(code, dec, reason) {
