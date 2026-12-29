@@ -81,6 +81,7 @@
   window.addEventListener('offline', netShow);
   window.addEventListener('online', function () { netShow(); setTimeout(function () { call('apiPing', [], function () { }, function () { }, undefined, 0); }, 400); });   /* sinyal kembali: satu ping ringan supaya pita status segera hilang */
   document.addEventListener('DOMContentLoaded', netShow);
+  document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { try { call('apiPing', [], function () { }, function () { }, undefined, 0); } catch (e) { /* senyap */ } }, 30); });   /* pemanasan server: Apps Script yang lama diam butuh beberapa detik untuk bangun; ping ini jalan selagi pengguna masih melihat layar login */
   /* ---- ANTREAN KIRIM: perubahan Meja Hostess (status / pax / meja / waiter / catatan) dan In-House (duduk / meja / waiter) yang dibuat saat sinyal putus disimpan di perangkat
    *      (localStorage fbOut) dan dikirim ulang BERURUTAN saat sinyal kembali. Aman karena: tiap perubahan membawa kunci unik (anti-ganda di server), jam aksi aslinya, dan cap "kartu terakhir
    *      diubah" (server menolak bila kartu sudah diubah perangkat lain). Pembayaran, booking baru, walk-in, hapus, impor TIDAK diantre: gagal jelas seperti biasa. ---- */
@@ -2945,7 +2946,7 @@ async function logout() { try { if (S.token) await api('apiLogout', S.token); } 
 }
 
 /** Interval auto-refresh (5/10/15 menit) dari server; tampil di footer sidebar dan dipakai penyegaran modul terbuka. */
-const APP_BUILD = '29Dec-1300', APP_BUILD_NO = 202612291300;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
+const APP_BUILD = '29Dec-1530', APP_BUILD_NO = 202612291530;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
 (function () { const v = document.getElementById('loginVer'); if (v) v.textContent = APP_BUILD; const c = document.getElementById('loginCopy'); if (c) { const y = new Date().getFullYear(); c.textContent = '2026' + (y > 2026 ? '\u2013' + y : '') + ' I Putu Ananta Putra Negara'; } })();   // layar login: versi + hak cipta
 /* Deteksi versi baru: lihat checkNewBuild() */   // penanda versi: dipakai untuk memastikan file terbaru sudah aktif (tampil di header, di samping nama resort)
 (function () {   // Login: ukur bagian layar yang BENAR-BENAR terlihat. Di Google Sites iframe aplikasi bisa lebih tinggi dari layar HP sehingga bagian bawah kartu (kotak akun Training) tersembunyi; IntersectionObserver (lintas-origin) memberi area yang terlihat, lalu kartu dipadatkan agar muat di sana. Di APK / jendela penuh hasilnya 0 sehingga tampilan tidak berubah. Murni pengukuran, tanpa touch handler.
