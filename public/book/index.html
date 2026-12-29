@@ -484,7 +484,7 @@ function loadSlots() {
   if (S.slotsKey === key && S.slots) return Promise.resolve();
   S.loading = true; S.slotsErr = false; renderSlotsArea();
   return call('apiPubBookSlots', [S.date, S.pax]).then(function (r) { S.slots = r; S.slotsKey = key; S.loading = false; if (S.time && !(r.slots || []).some(function (x) { return x.t === S.time && x.ok; })) S.time = ''; })
-    .catch(function (e) { S.loading = false; S.slotsErr = true; S.slots = null; S.slotsKey = ''; }).then(function () { renderSlotsArea(); updateNext(); });
+    .catch(function (e) { S.loading = false; S.slotsErr = true; S.slots = null; S.slotsKey = ''; }).then(function () { renderSlotsArea(); freeBox($('slotArea')); updateNext(); });
 }
 function renderStep1(p) {
   p.appendChild(el('h2', { text: t('t1') })); p.appendChild(el('p', { class: 'lead', text: t('l1') }));
@@ -503,10 +503,10 @@ function renderStep1(p) {
   p.appendChild(el('div', { id: 'slotArea' }));
   var go = el('button', { type: 'button', class: 'btn pri', id: 'go1', text: t('cont'), onclick: function () { if (!kidsOk()) { var e2 = $('kErr'); if (e2) e2.textContent = t('kidNeed'); return; } if (S.time) { S.step = 2; vib(); render(); scrollTop(); } } });
   p.appendChild(el('div', { class: 'btns' }, [go]));
-  renderBig(); renderKids(); renderDays(); renderSun(); renderSlotsArea(); syncGo();
+  DSC.m = null; renderBig(); renderKids(); renderDays(); renderSun(); renderSlotsArea(); syncGo();
   loadDays().then(function () {
     if (!S.date) { var f0 = S.days.filter(function (x) { return x.st === 'open'; })[0]; S.date = f0 ? f0.d : CFG.today; renderSun(); perks(); }
-    renderDays(); syncGo(); return loadSlots();
+    renderDays(true); syncGo(); return loadSlots();
   });
 }
 function scrollTop() { var p = $('panel'); try { var y = p.getBoundingClientRect().top + window.pageYOffset - 70; if (window.innerWidth < 900) window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } catch (e) { /* no-op */ } }
@@ -541,15 +541,33 @@ function setPax(n) {
   n = Math.max(1, Math.min(30, n)); if (n === S.pax) return; S.pax = n; vib(8); kidsClamp(); renderKids();
   var el_ = $('paxN'); if (el_) { el_.firstChild.nodeValue = String(n); el_.lastChild.textContent = n === 1 ? t('guest1') : t('guestN'); }
   var m = document.querySelector('.stepper button'); if (m) m.disabled = n <= 1;
-  S.time = ''; S.slots = null; S.slotsKey = ''; S.daysFor = 0; renderBig(); renderSlotsArea(); syncGo();
-  loadDays().then(renderDays); loadSlots();
+  var y0 = window.pageYOffset; holdBox($('slotArea')); S.time = ''; S.slots = null; S.slotsKey = ''; S.daysFor = 0; renderBig(); renderSlotsArea(); syncGo();
+  loadDays().then(function () { renderDays(); }); loadSlots(); keepPageY(y0);
 }
 function renderBig() {
   var b = $('bigBox'); if (!b) return; b.innerHTML = '';
   if (S.pax > CFG.maxPax) { var n = el('div', { class: 'note warn' }, [t('big', { n: CFG.maxPax }) + ' ']); if (CFG.wa) n.appendChild(el('a', { href: waLink('Hello, I would like to book for ' + S.pax + ' guests.'), target: '_blank', rel: 'noopener', text: t('msgUs') })); b.appendChild(n); }
 }
-function renderDays() {
-  var box = $('days'); if (!box) return; box.innerHTML = '';
+/* Deretan tanggal: posisi geser diingat antar-render (deretan dibangun ulang tiap perubahan); tanggal terpilih selalu terlihat, ditaruh di tengah
+ * saat baru dipilih. Tidak memakai scrollIntoView (itu menggeser halaman) dan tidak ada handler sentuh baru, jadi pinch-zoom tidak tersentuh. */
+var DSC = { m: null, x: null, xo: null, cx: false };
+function daysPlace(box, keep, center) {
+  try {
+    var on = box.querySelector('.day.on');
+    if (keep != null && !center) box.scrollLeft = keep;
+    if (on) {
+      var b = box.getBoundingClientRect(), r = on.getBoundingClientRect();
+      if (center || keep == null || r.left < b.left + 4 || r.right > b.right - 4) box.scrollLeft = box.scrollLeft + (r.left - b.left) - (b.width - r.width) / 2;
+    }
+  } catch (e) { /* no-op */ }
+  return box.scrollLeft;
+}
+function holdBox(a) { if (a && !a.style.minHeight && a.offsetHeight > 0) a.style.minHeight = a.offsetHeight + 'px'; }
+function freeBox(a) { if (a) a.style.minHeight = ''; }
+function keepPageY(y0) { try { if (Math.abs(window.pageYOffset - y0) > 1) window.scrollTo(window.pageXOffset, y0); } catch (e) { /* no-op */ } }
+function renderDays(center) {
+  var box = $('days'); if (!box) return;
+  var keep = box.querySelector('.day') ? box.scrollLeft : DSC.m; box.innerHTML = '';
   var list = S.days.length ? S.days : (function () { var a = []; for (var i = 0; i < 14; i++) a.push({ d: dadd(CFG.today, i), st: 'open' }); return a; })();
   if (S.date && !list.some(function (x) { return x.d === S.date; })) list = list.concat([{ d: S.date, st: 'open', extra: true }]);
   list.forEach(function (x) {
@@ -561,11 +579,11 @@ function renderDays() {
   });
   var mx = dadd(CFG.today, CFG.advDays), inp = el('input', { type: 'date', min: CFG.today, max: mx, 'aria-label': t('more'), onchange: function (e) { if (e.target.value) pickDate(e.target.value); } });
   box.appendChild(el('label', { class: 'moredate' }, [el('span', { text: t('more') }), inp]));
-  var on = box.querySelector('.day.on'); if (on && on.scrollIntoView && !renderDays.done) { renderDays.done = 1; try { box.scrollLeft = Math.max(0, on.offsetLeft - 12); } catch (e) { /* no-op */ } }
+  DSC.m = daysPlace(box, keep, center === true);
 }
 function pickDate(d) {
-  if (d === S.date) return; S.date = d; S.time = ''; S.slots = null; S.slotsKey = ''; vib(8);
-  renderDays(); renderSun(); renderSlotsArea(); syncGo(); perks(); loadSlots();
+  if (d === S.date) return; var y0 = window.pageYOffset; holdBox($('slotArea')); S.date = d; S.time = ''; S.slots = null; S.slotsKey = ''; vib(8);
+  renderDays(true); renderSun(); renderSlotsArea(); syncGo(); perks(); loadSlots(); keepPageY(y0);
 }
 function renderSun() {
   var b = $('sunBox'); if (!b) return; b.innerHTML = ''; if (!S.date) return;
@@ -1200,7 +1218,13 @@ function setXQty(n) {
   x.daysKey = ''; loadXDays(); renderXExtra(); syncXMax(); renderXTotals();
 }
 function renderXArea() {
-  var a = $('xArea'); if (!a) return; var x = S.x, pk = packOf(x.pk); a.innerHTML = '';
+  var a = $('xArea'); if (!a || !S.x) return; var x = S.x;
+  if (DSC.xo !== x) { DSC.xo = x; DSC.x = null; }
+  var old = a.querySelector('.days'), y0 = window.pageYOffset; if (old && old.querySelector('.day')) DSC.x = old.scrollLeft;
+  holdBox(a); xAreaBuild(a); if (!x.loading) freeBox(a); keepPageY(y0);
+}
+function xAreaBuild(a) {
+  var x = S.x, pk = packOf(x.pk); a.innerHTML = '';
   if (x.loading) { var g = el('div', { class: 'days' }); for (var i = 0; i < 6; i++) g.appendChild(el('div', { class: 'sk', style: 'flex:0 0 66px;min-height:78px' })); a.appendChild(g); renderXTotals(); return; }
   if (x.err) { a.appendChild(el('div', { class: 'note err' }, [t('xLoadErr') + ' ', el('a', { href: '#', text: t('retry'), onclick: function (e) { e.preventDefault(); x.daysKey = ''; loadXDays(); } })])); renderXTotals(); return; }
   var day = xDay();
@@ -1211,10 +1235,10 @@ function renderXArea() {
     var box = el('div', { class: 'days' });
     x.days.forEach(function (d) {
       var lab = d.st === 'open' ? (pk.dinner && !pk.journey && d.left === 1 ? t('xOne') : fmtDay(d.d, { month: 'short' })) : (d.st === 'wa' ? t('xWaDay') : (d.st === 'full' ? t('xSold') : t('xClosed')));
-      var b = el('button', { type: 'button', class: 'day' + (x.date === d.d ? ' on' : ''), 'aria-pressed': x.date === d.d ? 'true' : 'false', onclick: function () { x.date = d.d; autoTime(); vib(8); renderXArea(); syncXGo(); } }, [el('small', { text: fmtDay(d.d, { weekday: 'short' }) }), el('b', { text: String(+d.d.slice(8)) }), el('span', { text: lab })]);
+      var b = el('button', { type: 'button', class: 'day' + (x.date === d.d ? ' on' : ''), 'aria-pressed': x.date === d.d ? 'true' : 'false', onclick: function () { x.date = d.d; autoTime(); vib(8); DSC.cx = true; renderXArea(); syncXGo(); } }, [el('small', { text: fmtDay(d.d, { weekday: 'short' }) }), el('b', { text: String(+d.d.slice(8)) }), el('span', { text: lab })]);
       if (d.st !== 'open' && d.st !== 'wa') b.disabled = true; if (d.st === 'wa') b.className += ' wa'; box.appendChild(b);
     });
-    a.appendChild(box);
+    a.appendChild(box); DSC.x = daysPlace(box, DSC.x, DSC.cx); DSC.cx = false;
     if (!x.days.some(function (d) { return d.st === 'open'; })) a.appendChild(el('div', { class: 'note warn', text: t('xSoldMsg') }));
   }
   if (day && day.st === 'wa') {

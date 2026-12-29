@@ -1101,6 +1101,7 @@ table :is(td,th).text-right + :is(td,th):not(.text-right):not([class*="px-"]):no
       <button data-act="tab" data-tab="agents" data-mod="agents" id="nav-agents" class="nav-btn"><i class="fa-solid fa-handshake w-4 text-teal-400"></i><span>&#xE000;Agent &amp; Kontrak&#xE001;Agents &amp; Contracts&#xE002;</span></button>
       <button data-act="tab" data-tab="budget" data-mod="budget" id="nav-budget" class="nav-btn"><i class="fa-solid fa-calculator w-4 text-emerald-400"></i><span>&#xE000;Perencana Anggaran (Anggaran Tahun Depan)&#xE001;Budget Planner (Next-Year Budget)&#xE002;</span></button>
       <button data-act="tab" data-tab="cost" data-mod="cost" id="nav-cost" class="nav-btn"><i class="fa-solid fa-bowl-food w-4 text-orange-400"></i><span>&#xE000;Resep &amp; Rekayasa Menu&#xE001;Recipe &amp; Menu Engineering&#xE002;</span></button>
+      <button data-act="cup-open" id="nav-dataCenter" class="nav-btn"><i class="fa-solid fa-database w-4 text-cyan-400"></i><span>&#xE000;Pusat Data&#xE001;Data Center&#xE002;</span></button>
       <button data-act="tab" data-tab="pl" data-mod="pl" id="nav-pl" class="nav-btn"><i class="fa-solid fa-scale-balanced w-4 text-amber-400"></i><span>&#xE000;Profit &amp; Loss&#xE001;Income Statement&#xE002;</span></button>
       <button data-act="tab" data-tab="spa" data-mod="spa" id="nav-spa" class="nav-btn"><i class="fa-solid fa-spa w-4 text-teal-300"></i><span>Spa</span></button>
       <div class="pt-3 pb-1 px-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider">&#xE000;Administrasi Sistem&#xE001;System Administration&#xE002;</div>
@@ -2929,6 +2930,7 @@ async function doLogin(e) {
 }
 
 async function afterLogin() {
+  try { peekCtaSync(); } catch (e) { /* senyap */ }
   const first = S.user.access.indexOf('dashboard') >= 0 ? 'dashboard' : S.user.access[0];
   await switchTab(first || 'dashboard');
   checkNewBuild(true);
@@ -2938,11 +2940,12 @@ async function afterLogin() {
 async function logout() { try { if (S.token) await api('apiLogout', S.token); } catch (e) { /* abaikan */ } try { if (window.__offWipe) window.__offWipe(); } catch (e) { /* abaikan */ }
   try { swrpWipe(); } catch (e) { /* abaikan */ }
   S.token = null; S.user = null; setTok(null); S.data = {}; warmReset(); try { swrpDrop(); } catch (e) { /* abaikan */ }
+  try { peekCtaSync(); } catch (e) { /* senyap */ }
   showLogin('\uE000Anda telah logout.\uE001You have been logged out.\uE002');
 }
 
 /** Interval auto-refresh (5/10/15 menit) dari server; tampil di footer sidebar dan dipakai penyegaran modul terbuka. */
-const APP_BUILD = '28Dec-1400', APP_BUILD_NO = 202612281400;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
+const APP_BUILD = '29Dec-1300', APP_BUILD_NO = 202612291300;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
 (function () { const v = document.getElementById('loginVer'); if (v) v.textContent = APP_BUILD; const c = document.getElementById('loginCopy'); if (c) { const y = new Date().getFullYear(); c.textContent = '2026' + (y > 2026 ? '\u2013' + y : '') + ' I Putu Ananta Putra Negara'; } })();   // layar login: versi + hak cipta
 /* Deteksi versi baru: lihat checkNewBuild() */   // penanda versi: dipakai untuk memastikan file terbaru sudah aktif (tampil di header, di samping nama resort)
 (function () {   // Login: ukur bagian layar yang BENAR-BENAR terlihat. Di Google Sites iframe aplikasi bisa lebih tinggi dari layar HP sehingga bagian bawah kartu (kotak akun Training) tersembunyi; IntersectionObserver (lintas-origin) memberi area yang terlihat, lalu kartu dipadatkan agar muat di sana. Di APK / jendela penuh hasilnya 0 sehingga tampilan tidak berubah. Murni pengukuran, tanpa touch handler.
@@ -21229,7 +21232,7 @@ document.addEventListener('change', e => { const t = e.target; if (t && t.id ===
 /* ---------- Pusat Unggah POS: satu tempat untuk FB Outlet Transaction + Sold Item Food + Sold Item Beverage per bulan ---------- */
 const CUP = { y: 0, m: 0, trx: [], sold: [], ml: [], pl: [], wl: [], gs: [], pick: null, batch: null, busy: '', load: false };
 const CUP_MON = ['jan(?:uary|uari)?', 'feb(?:ruary|ruari)?', 'mar(?:ch|et)?', 'apr(?:il)?', 'may|mei', 'jun(?:e|i)?', 'jul(?:y|i)?', 'aug(?:ust)?|agu(?:stus)?', 'sep(?:t|tember)?', 'oct(?:ober)?|okt(?:ober)?', 'nov(?:ember)?', 'dec(?:ember)?|des(?:ember)?'];
-const CUP_KL = { T: 'FB Outlet Transaction', F: 'Sold Item Food', B: 'Sold Item Beverage', M: 'Market List', P: 'Profit & Loss', W: 'Weeloy (Guest)', G: 'Guest (SUM + NATIONALITY)' };
+const CUP_KL = { T: 'FB Outlet Transaction', F: 'Sold Item Food', B: 'Sold Item Beverage', M: 'Market List', P: 'Profit & Loss', W: 'Weeloy (Guest)', G: 'Yearly Guest Inhouse' };
 /** Market List (tab bulan dari Excel / Google Sheet): baris artikel + baris subtotal kelompok, kolom seperlunya. Angka format Indonesia (1.234,50) dinormalkan. */
 function costMlParseText(text) {
   text = String(text || ''); let rows = null, hr = -1;
@@ -21377,12 +21380,12 @@ function costUpMonthOf(name, y) {
   return 0;
 }
 async function costUpReload() {
-  try { const q = fn => Promise.resolve(quietCall(fn, CUP.y)).catch(() => null), r = await Promise.all([q('apiCostTrxUploads'), q('apiCostSoldUploads'), q('apiCostMlUploads'), q('apiPlUploads'), q('apiGuestUploads'), q('apiGuestSumUploads'), q('apiArchiveInfo')]); CUP.arc = r[6] || null; CUP.trx = r[0] || []; CUP.sold = r[1] || []; CUP.ml = r[2] || []; CUP.pl = r[3] || []; CUP.wl = r[4] || []; CUP.gs = r[5] || []; } catch (e) { /* daftar menyusul */ }
+  try { const q = fn => Promise.resolve(quietCall(fn, CUP.y)).catch(() => null), r = await Promise.all([q('apiCostTrxUploads'), q('apiCostSoldUploads'), q('apiCostMlUploads'), q('apiPlUploads'), q('apiGuestUploads'), q('apiGuestSumUploads'), q('apiArchiveInfo'), q('apiDataCenterDaily')]); CUP.arc = r[6] || null; CUP.daily = r[7] || null; CUP.trx = r[0] || []; CUP.sold = r[1] || []; CUP.ml = r[2] || []; CUP.pl = r[3] || []; CUP.wl = r[4] || []; CUP.gs = r[5] || []; } catch (e) { /* daftar menyusul */ }
   CUP.load = false;
 }
 function costUpOpen() {
-  const c = S.cost; CUP.y = Number(c.cfg.mlYear) || Number(todayStr().slice(0, 4)); { const td = todayStr(); let dm = Number(td.slice(5, 7)); if (Number(td.slice(8, 10)) <= 10) { dm--; if (dm < 1) dm = 12; } CUP.m = dm; } CUP.batch = null; CUP.busy = ''; CUP.load = true; CUP.arc = null; CUP.trx = []; CUP.sold = []; CUP.ml = []; CUP.pl = []; CUP.wl = []; CUP.gs = [];
-  openForm({ title: 'Pusat Unggah DataData Upload Center', submitLabel: 'TutupClose', btn: 'btn-slate', wide: true, values: {}, fields: [{ type: 'html', html: '<div id="costUpC"></div>' }],
+  const c = S.cost; CUP.daily = null; CUP.y = Number(c.cfg.mlYear) || Number(todayStr().slice(0, 4)); { const td = todayStr(); let dm = Number(td.slice(5, 7)); if (Number(td.slice(8, 10)) <= 10) { dm--; if (dm < 1) dm = 12; } CUP.m = dm; } CUP.batch = null; CUP.busy = ''; CUP.load = true; CUP.arc = null; CUP.trx = []; CUP.sold = []; CUP.ml = []; CUP.pl = []; CUP.wl = []; CUP.gs = [];
+  openForm({ title: 'Pusat DataData Center', submitLabel: 'TutupClose', btn: 'btn-slate', wide: true, values: {}, fields: [{ type: 'html', html: '<div id="costUpC"></div>' }],
     onSubmit: async () => { c.trxUps = undefined; c.soldUps = undefined; renderCost(); } });
   const cx = $('formCancel'); if (cx) cx.classList.add('hidden');
   costUpRender(); costUpReload().then(costUpRender);
@@ -21399,6 +21402,37 @@ function costUpBatchHtml() {
   }).join('');
   const n = b.filter(it => it.kind && it.st !== 'ok' && (it.kind === 'T' || it.kind === 'G' || it.m)).length, done = b.every(it => !it.kind || it.st === 'ok');
   return '<div class="border border-cyan-500/30 rounded-xl p-2 space-y-1.5"><div class="text-xs font-bold text-cyan-300">' + LC(['Cek jenis & bulan tiap file, lalu unggah'], ['Check the type & month of each file, then upload'], []) + '</div>' + rows + '<div class="flex gap-2 pt-1"><button type="button" data-act="cup-go" class="btn btn-emerald btn-sm"' + (CUP.busy || !n ? ' disabled' : '') + '><i class="fa-solid fa-cloud-arrow-up"></i> ' + LC(['Unggah semua ('], ['Upload all ('], []) + n + ')</button><button type="button" data-act="cup-cancel" class="btn btn-slate btn-sm"' + (CUP.busy ? ' disabled' : '') + '>' + (done ? LC(['Selesai'], ['Done'], []) : LC(['Batal'], ['Cancel'], [])) + '</button></div></div>';
+}
+/** Pusat Data: checklist Harian / Bulanan / Tahunan di atas Pusat Unggah Data. Hanya membaca status; tidak mengubah data atau rumus. */
+function cupOpenAny() {
+  if (S.cost && S.cost.cfg) { costUpOpen(); return; }
+  toast(LC(['Menyiapkan Pusat Data …'], ['Preparing the Data Center …'], []));
+  Promise.resolve().then(() => LOADERS.cost && LOADERS.cost(false)).then(() => { if (S.cost && S.cost.cfg) costUpOpen(); else toast(LC(['Pusat Data belum bisa dibuka. Coba lagi.'], ['The Data Center could not be opened. Try again.'], []), 'error'); }).catch(() => toast(LC(['Pusat Data belum bisa dibuka. Coba lagi.'], ['The Data Center could not be opened. Try again.'], []), 'error'));
+}
+function costUpCheckHtml() {
+  const L = CUP, td = todayStr(), y = L.y, cy = Number(td.slice(0, 4)), cm = Number(td.slice(5, 7)), KS = ['T', 'F', 'B', 'M', 'P'];
+  const has = (m, k) => k === 'T' ? L.trx.some(x => x.m === m) : k === 'M' ? L.ml.some(x => x.m === m) : k === 'P' ? L.pl.some(x => x.m === m) : L.sold.some(x => x.m === m && x.kind === k);
+  const ago = d => d ? Math.round((Date.parse(td + 'T12:00:00Z') - Date.parse(d + 'T12:00:00Z')) / 86400000) : null;
+  const row = (ok, title, sub, btn) => '<div class="flex flex-wrap items-center gap-2 rounded-lg px-2 py-1.5 ' + (ok ? 'bg-emerald-500/5' : 'bg-amber-500/5') + '"><i class="fa-solid ' + (ok ? 'fa-circle-check text-emerald-300' : 'fa-triangle-exclamation text-amber-300') + '"></i><div class="flex-1 min-w-[160px]"><div class="text-xs font-semibold text-white">' + title + '</div><div class="text-[11px] text-slate-400">' + sub + '</div></div>' + (btn || '') + '</div>';
+  const go = (tab, lbl) => '<button type="button" data-act="cup-nav" data-tab="' + tab + '" class="btn btn-slate btn-sm">' + lbl + '</button>';
+  const dl = L.daily && typeof L.daily === 'object' ? L.daily : null;
+  const dayRow = (d, title, tab, lbl) => {
+    if (!dl) return row(true, title, '<i class="fa-solid fa-spinner fa-spin"></i>', go(tab, lbl));
+    const a = ago(d), when = a === null ? '' : a <= 0 ? LC(['hari ini'], ['today'], []) : LC([0, ' hari lalu'], [0, ' days ago'], [a]);
+    return row(!!d && a <= 1, title, d ? LC(['Data terakhir: ', 0, ' (', 1, ')'], ['Latest data: ', 0, ' (', 1, ')'], [d, when]) : LC(['Belum ada data.'], ['No data yet.'], []), go(tab, lbl));
+  };
+  let h = dayRow(dl && dl.dsr, LC(['Harian · DSR (ditempel di Revenue)'], ['Daily · DSR (pasted in Revenue)'], []), 'revenue', LC(['Buka Revenue'], ['Open Revenue'], []));
+  h += dayRow(dl && dl.ih, LC(['Harian · CSV In-House Guest'], ['Daily · In-House Guest CSV'], []), 'inhouse', LC(['Buka In-House'], ['Open In-House'], []));
+  const sel = KS.filter(k => !has(L.m, k));
+  h += row(!sel.length, LC(['Bulanan · ', 0, ' ', 1], ['Monthly · ', 0, ' ', 1], [MON3[L.m - 1], y]), sel.length ? LC(['Belum diunggah: ', 0], ['Not uploaded yet: ', 0], [sel.map(k => CUP_KL[k]).join(', ')]) : LC(['Lengkap: ', 0, ' dari ', 0, ' file.'], ['Complete: ', 0, ' of ', 0, ' files.'], [KS.length]));
+  const due = y < cy ? 12 : (y === cy ? cm - 1 : 0), miss = [];
+  for (let m = 1; m <= due; m++) { const ks = KS.filter(k => !has(m, k)); if (ks.length) miss.push({ m: m, ks: ks }); }
+  h += row(!miss.length, LC(['Bulanan · bulan sebelumnya'], ['Monthly · earlier months'], []), miss.length ? LC(['Masih bolong (klik untuk membuka bulannya): '], ['Still missing (click to open the month): '], []) + miss.map(o => '<button type="button" data-act="cup-month" data-m="' + o.m + '" class="px-2 py-0.5 rounded border border-amber-500/50 text-[11px] text-amber-200">' + esc(MON3[o.m - 1]) + ' <span class="font-mono">' + o.ks.join('') + '</span></button>').join(' ') : (due ? LC(['Semua bulan sampai bulan lalu sudah lengkap.'], ['Every month up to last month is complete.'], []) : LC(['Belum ada bulan yang jatuh tempo.'], ['No month is due yet.'], [])));
+  const g = (L.gs || [])[0];
+  h += row(!!g, LC(['Tahunan · ', 0, ' ', 1], ['Yearly · ', 0, ' ', 1], [CUP_KL.G, y]), g ? LC(['Sudah diunggah: ', 0, ' (', 1, ')'], ['Uploaded: ', 0, ' (', 1, ')'], [esc(String(g.file || '-')), (g.parts || []).map(p => CUP_GP[p]).join(', ')]) : LC(['Belum diunggah. Pakai kartu Yearly Guest Inhouse di bawah (Excel atau CSV).'], ['Not uploaded yet. Use the Yearly Guest Inhouse card below (Excel or CSV).'], []));
+  h += row(true, LC(['Tahunan · Budget'], ['Yearly · Budget'], []), LC(['Budget diisi langsung di menu Budget (bukan unggahan).'], ['The budget is entered in the Budget menu (not an upload).'], []), go('budget', LC(['Buka Budget'], ['Open Budget'], [])));
+  if (y >= 2027) h += row(true, LC(['Mulai 2027: tanpa Weeloy'], ['From 2027: no Weeloy'], []), LC(['Cover outsider dan kewarganegaraan dibaca dari Host Desk dan booking online. Cukup unggah Yearly Guest Inhouse (tamu hotel).'], ['Outsider covers and nationality are read from Host Desk and online booking. Only upload Yearly Guest Inhouse (hotel guests).'], []));
+  return '<div class="rounded-xl border border-cyan-500/30 p-2 space-y-1.5"><div class="text-xs font-bold text-cyan-300"><i class="fa-solid fa-list-check"></i> ' + LC(['Checklist Data Center'], ['Data Center checklist'], []) + '</div>' + h + '</div>';
 }
 function costUpMlCard() {
   const L = CUP, recs = L.ml.filter(x => x.m === L.m), dis = L.busy ? ' disabled' : '', a = ' data-m="' + L.m + '" data-k="M"';
@@ -21422,16 +21456,16 @@ function costUpRender() {
   const root = $('costUpC'); if (!root) return;
   let have = 0; const chips = [];
   for (let m = 1; m <= 12; m++) {
-    const f = [CUP.trx.some(x => x.m === m), CUP.sold.some(x => x.m === m && x.kind === 'F'), CUP.sold.some(x => x.m === m && x.kind === 'B'), CUP.ml.some(x => x.m === m), CUP.pl.some(x => x.m === m), CUP.wl.some(x => x.m === m)]; have += f.filter(Boolean).length;
-    chips.push('<button type="button" data-act="cup-month" data-m="' + m + '" class="px-2 py-1 rounded-lg border text-[11px] ' + (m === CUP.m ? 'border-cyan-400 bg-cyan-500/15 text-white' : 'border-slate-600 bg-slate-900 text-slate-300') + '"><div class="font-bold">' + esc(MON3[m - 1]) + '</div><div class="font-mono tracking-widest">' + ['T', 'F', 'B', 'M', 'P', 'W'].map((x, i) => '<span class="' + (f[i] ? 'text-emerald-300' : 'text-slate-600') + '">' + x + '</span>').join('') + '</div></button>');
+    const f = [CUP.trx.some(x => x.m === m), CUP.sold.some(x => x.m === m && x.kind === 'F'), CUP.sold.some(x => x.m === m && x.kind === 'B'), CUP.ml.some(x => x.m === m), CUP.pl.some(x => x.m === m), CUP.wl.some(x => x.m === m)].slice(0, CUP.y >= 2027 ? 5 : 6); have += f.filter(Boolean).length;
+    chips.push('<button type="button" data-act="cup-month" data-m="' + m + '" class="px-2 py-1 rounded-lg border text-[11px] ' + (m === CUP.m ? 'border-cyan-400 bg-cyan-500/15 text-white' : 'border-slate-600 bg-slate-900 text-slate-300') + '"><div class="font-bold">' + esc(MON3[m - 1]) + '</div><div class="font-mono tracking-widest">' + ['T', 'F', 'B', 'M', 'P', 'W'].slice(0, CUP.y >= 2027 ? 5 : 6).map((x, i) => '<span class="' + (f[i] ? 'text-emerald-300' : 'text-slate-600') + '">' + x + '</span>').join('') + '</div></button>');
   }
   const yrs = []; const y0 = Number(todayStr().slice(0, 4)); for (let k = y0 - 3; k <= y0 + 1; k++) yrs.push(k); if (yrs.indexOf(CUP.y) < 0) yrs.push(CUP.y);
   const sel = 'class="inp !py-1.5 text-sm font-bold"' + (CUP.busy ? ' disabled' : '');
   root.innerHTML = '<div class="space-y-3"><div class="flex flex-wrap items-end gap-3"><label class="text-[11px] text-slate-400">' + LC(['Tahun'], ['Year'], []) + '<select data-cupsel="y" ' + sel + '>' + yrs.sort().map(y => '<option value="' + y + '"' + (y === CUP.y ? ' selected' : '') + '>' + y + '</option>').join('') + '</select></label><label class="text-[11px] text-slate-400">' + LC(['Bulan'], ['Month'], []) + '<select data-cupsel="m" ' + sel + '>' + COST_MON_ID.map((x, i) => '<option value="' + (i + 1) + '"' + (i + 1 === CUP.m ? ' selected' : '') + '>' + LC([x], [['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][i]], []) + '</option>').join('') + '</select></label>' +
     (CUP.load ? '<span class="text-[11px] text-slate-400 pb-2"><i class="fa-solid fa-spinner fa-spin"></i></span>' : '') + '<button type="button" data-act="cup-multi" class="btn btn-slate btn-sm ml-auto"' + (CUP.busy ? ' disabled' : '') + '><i class="fa-solid fa-copy"></i> ' + LC(['Unggah banyak file sekaligus'], ['Upload many files at once'], []) + '</button></div>' +
-    costUpArcHtml() + costUpBatchHtml() + '<div class="text-xs font-bold text-cyan-300">' + LC(['Periode: ', 0, ' ', 1], ['Period: ', 0, ' ', 1], [MON3[CUP.m - 1], CUP.y]) + '</div>' + costUpCard('T') + costUpCard('F') + costUpCard('B') + costUpCard('M') + costUpCard('P') + costUpCard('W') + costUpGCard() +
+    costUpCheckHtml() + costUpArcHtml() + costUpBatchHtml() + '<div class="text-xs font-bold text-cyan-300">' + LC(['Periode: ', 0, ' ', 1], ['Period: ', 0, ' ', 1], [MON3[CUP.m - 1], CUP.y]) + '</div>' + costUpCard('T') + costUpCard('F') + costUpCard('B') + costUpCard('M') + costUpCard('P') + (CUP.y >= 2027 ? '' : costUpCard('W')) + costUpGCard() +
     '<div class="text-[11px] text-slate-400">' + LC(['Format CSV / TXT atau Excel (.xlsx). Mengunggah lagi pada periode yang sama MENGGANTI isinya.'], ['CSV / TXT or Excel (.xlsx). Uploading again for the same period REPLACES it.'], []) + '</div>' +
-    '<div class="space-y-1"><div class="text-[11px] text-slate-400">' + LC(['Ringkasan tahun ', 0, ': ', 1, ' dari 72 file sudah diunggah (T = Transaction, F = Food, B = Beverage, M = Market List, P = Profit & Loss, W = Weeloy; hijau = sudah). Klik bulan untuk memilihnya.'], ['Year ', 0, ' overview: ', 1, ' of 72 files uploaded (T = Transaction, F = Food, B = Beverage, M = Market List, P = Profit & Loss, W = Weeloy; green = done). Click a month to select it.'], [CUP.y, have]) + '</div><div class="flex flex-wrap gap-1.5">' + chips.join('') + '</div></div>' +
+    '<div class="space-y-1"><div class="text-[11px] text-slate-400">' + LC(['Ringkasan tahun ', 0, ': ', 1, ' dari ', 2, ' file sudah diunggah (T = Transaction, F = Food, B = Beverage, M = Market List, P = Profit & Loss, W = Weeloy; hijau = sudah). Klik bulan untuk memilihnya.'], ['Year ', 0, ' overview: ', 1, ' of ', 2, ' files uploaded (T = Transaction, F = Food, B = Beverage, M = Market List, P = Profit & Loss, W = Weeloy; green = done). Click a month to select it.'], [CUP.y, have, CUP.y >= 2027 ? 60 : 72]) + '</div><div class="flex flex-wrap gap-1.5">' + chips.join('') + '</div></div>' +
     '<input type="file" id="cupFile" class="hidden" accept=".csv,.txt,.tsv,.xlsx,text/csv,text/plain,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"><input type="file" id="cupMulti" class="hidden" multiple accept=".csv,.txt,.tsv,.xlsx,text/csv,text/plain,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></div>';
 }
 /** Kirim satu laporan ke server + sinkronkan tampilan modul Cost. */
@@ -25085,7 +25119,7 @@ Object.assign(ACTIONS, {
   'cost-sort': el => costSortClick(el.dataset.sec, el.dataset.key), 'cost-imp': el => costImpOpen(el.dataset.code), 'cost-why': el => costWhyOpen(el.dataset.code, el.dataset.ym),
   'cost-ing-add': () => costIngForm(''), 'cost-ing-edit': el => costIngForm(el.dataset.code), 'cost-ing-del': el => costIngDel(el.dataset.code), 'cost-price-save': () => costPriceSave(),
   'cost-sales-save': () => costSalesSave(), 'cost-sales-paste': () => costSalesPaste(),
-  'cost-sold-save': () => costSoldSave(), 'cost-sold-sync': el => costSoldRun(false, el.dataset.scope || ''), 'gi-sum-pick': () => { const f = $('giSumFile'); if (f) { f.value = ''; f.click(); } }, 'gi-sum-tpl': () => giSumTemplate(), 'cup-open': () => costUpOpen(), 'cup-month': el => { if (!CUP.busy) { CUP.m = Number(el.dataset.m) || CUP.m; costUpRender(); } }, 'cup-pick': el => costUpPickOpen(el), 'cup-del': el => costUpDel(el), 'cup-gdel': el => costUpGDel(el), 'cup-multi': () => { const f = $('cupMulti'); if (f && !CUP.busy) { f.value = ''; f.click(); } }, 'cup-go': () => costUpGo(), 'cup-arc-save': () => costUpArcSave(), 'cup-cancel': () => { if (!CUP.busy) { CUP.batch = null; costUpRender(); } }, 'cost-trx-upload': () => { const f = $('costTrxFile'); if (f) { f.value = ''; f.click(); } }, 'cost-trx-updel': el => costTrxUpDel(el), 'cost-sold-upload': () => { const f = $('costSoldFile'); if (f) { f.value = ''; f.click(); } }, 'cost-sold-updel': el => costSoldUpDel(el), 'cost-auto': () => costAuto(), 'cost-pos-save': () => costPosSave(),
+  'cost-sold-save': () => costSoldSave(), 'cost-sold-sync': el => costSoldRun(false, el.dataset.scope || ''), 'gi-sum-pick': () => { const f = $('giSumFile'); if (f) { f.value = ''; f.click(); } }, 'gi-sum-tpl': () => giSumTemplate(), 'cup-open': () => cupOpenAny(), 'cup-nav': el => { const t = el.dataset.tab; closeModal('modalForm'); setTimeout(() => { try { switchTab(t); } catch (e) { /* senyap */ } }, 60); }, 'cup-month': el => { if (!CUP.busy) { CUP.m = Number(el.dataset.m) || CUP.m; costUpRender(); } }, 'cup-pick': el => costUpPickOpen(el), 'cup-del': el => costUpDel(el), 'cup-gdel': el => costUpGDel(el), 'cup-multi': () => { const f = $('cupMulti'); if (f && !CUP.busy) { f.value = ''; f.click(); } }, 'cup-go': () => costUpGo(), 'cup-arc-save': () => costUpArcSave(), 'cup-cancel': () => { if (!CUP.busy) { CUP.batch = null; costUpRender(); } }, 'cost-trx-upload': () => { const f = $('costTrxFile'); if (f) { f.value = ''; f.click(); } }, 'cost-trx-updel': el => costTrxUpDel(el), 'cost-sold-upload': () => { const f = $('costSoldFile'); if (f) { f.value = ''; f.click(); } }, 'cost-sold-updel': el => costSoldUpDel(el), 'cost-auto': () => costAuto(), 'cost-pos-save': () => costPosSave(),
   'cost-pos-pick': el => { const c = S.cost; (c.posDraft || (c.posDraft = {}))[el.dataset.key] = el.dataset.v; const b = $('costSoldBox'); if (b) b.innerHTML = costSoldInner(); },
   'cost-pos-accept': () => { const c = S.cost, d = c.posDraft || (c.posDraft = {}), rp = c.soldRep; if (!rp) return; let n = 0; rp.unmatched.filter(x => x.kind === (c.grp === 'Beverage' ? 'B' : 'F')).forEach(x => { if (d[x.key]) return; const sg = costPosSuggest(x, c.grp); if (sg && sg.score >= 0.7) { d[x.key] = sg.code === '-' ? '-' : costMenuName(costIx(), sg.code); n++; } }); const b = $('costSoldBox'); if (b) b.innerHTML = costSoldInner(); toast(n + ' \uE000saran diisi — periksa lalu klik Simpan Pemetaan.\uE001Suggestions filled.\uE002', 'info'); },
   'cost-imp-apply': () => costImpApply(), 'cost-cfg-save': () => costCfgSave(), 'cost-trx-sync': el => costTrxRun(Number(el.dataset.m) || 0), 'cost-trx-times': () => costTrxTimes(), 'cost-hh-csv': () => costHhCsv(), 'cost-hh-print': () => costHhPrint(), 'cost-hh-backup': () => costHhBackup(), 'cost-hh-save': () => costHhSave(),
@@ -26710,14 +26744,39 @@ function trainingUi(t) {
   box.classList.remove('hidden');
   box.className = 'mb-4 rounded-lg p-3 text-xs'; box.style.cssText = 'background:rgba(217,70,239,.10);border:1px solid rgba(232,121,249,.45);color:#fae8ff';
   box.innerHTML = '<p class="font-bold mb-1" style="color:#f0abfc"><i class="fa-solid fa-graduation-cap"></i> \uE000VERSI TRAINING\uE001TRAINING VERSION\uE002</p>' +
-    '<p class="mb-2 text-slate-300">\uE000Bebas mencoba semua menu. Data contoh tidak direset otomatis. Tidak ada email yang terkirim. Pilih akun:\uE001Feel free to try every menu. Sample data is not reset automatically. No emails are sent. Pick an account:\uE002</p>' +
-    '<div class="flex flex-wrap gap-1.5">' + (TRAINING.accounts || []).map(a => '<button type="button" class="btn btn-slate text-[11px] py-1 px-2" data-tracc="' + esc(a.id) + '" data-trpwd="' + esc(a.pwd) + '">' + esc(a.role) + '</button>').join('') + '</div>' +
+    '<p class="mb-2 text-slate-300">\uE000Bebas mencoba semua menu. Data contoh tidak direset otomatis. Tidak ada email yang terkirim.\uE001Feel free to try every menu. Sample data is not reset automatically. No emails are sent.\uE002</p>' +
+    (TRAINING.peek ? '<button type="button" id="peekBtn" class="w-full mb-2 rounded-lg py-2.5 px-3 text-sm font-extrabold" style="background:#16a34a;color:#fff;border:1px solid #4ade80"><i class="fa-solid fa-play"></i> \uE000Coba sekarang, 1 klik (lihat-saja, tanpa password)\uE001Try it now, 1 click (view only, no password)\uE002</button>' : '') +
+    (TRAINING.cta ? '<a id="peekCtaLogin" class="block w-full mb-2 rounded-lg py-2 px-3 text-center text-xs font-bold" style="background:rgba(250,204,21,.15);color:#fde68a;border:1px solid rgba(250,204,21,.5)" target="_blank" rel="noopener" href="' + esc(TRAINING.cta) + '">\uE000Tertarik memakai di hotel Anda? Pesan / tanya di sini\uE001Interested in using it at your hotel? Order / ask here\uE002 →</a>' : '') +
+    '<p class="mb-1 text-slate-400">\uE000Atau mau mengisi data sendiri? Pilih akun:\uE001Want to enter data yourself? Pick an account:\uE002</p>' +
+    '<div class="flex flex-wrap gap-1.5">' + (TRAINING.accounts || []).filter(a => a.id !== 'demo.tamu').map(a => '<button type="button" class="btn btn-slate text-[11px] py-1 px-2" data-tracc="' + esc(a.id) + '" data-trpwd="' + esc(a.pwd) + '">' + esc(a.role) + '</button>').join('') + '</div>' +
     '<p class="mt-2 text-slate-400">\uE000Password semua akun:\uE001Password for every account:\uE002 <b class="text-white">' + esc((TRAINING.accounts && TRAINING.accounts[0] && TRAINING.accounts[0].pwd) || '') + '</b></p>';
+  const pk = $('peekBtn'); if (pk) pk.onclick = () => demoPeek();
   box.querySelectorAll('[data-tracc]').forEach(btn => btn.onclick = () => {
     if ($('loginId')) $('loginId').value = btn.getAttribute('data-tracc');
     if ($('loginPwd')) $('loginPwd').value = btn.getAttribute('data-trpwd');
     try { if (form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event('submit', { cancelable: true })); } catch (e) { /* senyap */ }
   });
+}
+/** Calon pembeli: masuk 1 klik sebagai Demo Tamu (Viewer), tanpa password dan tanpa captcha. Hanya ada di versi Training. */
+async function demoPeek() {
+  const b = $('peekBtn'); if (b) b.disabled = true; loginErrSet('');
+  try {
+    loadShow();
+    const r = await api('apiDemoPeek');
+    S.token = r.token; setTok(r.token);
+    const ok = await bootAfterAuth(r && r.boot);
+    if (!ok) return;
+    toast(LC(['Mode lihat-saja: silakan jelajahi semua menu. Ingin mengisi data sendiri? Keluar, lalu pilih akun Manager.'], ['View-only mode: feel free to explore every menu. Want to enter data yourself? Log out, then pick the Manager account.'], []), 'success');
+    await afterLogin();
+  } catch (err) { loadHide(); loginErrSet(err.message); }
+  finally { if (b) b.disabled = false; }
+}
+/** Tombol ajakan kecil (mis. link halaman penjualan / WhatsApp) selama Demo Tamu memakai aplikasi; diatur lewat Script property DEMO_CTA_URL. */
+function peekCtaSync() {
+  let a = $('peekCta'); const on = !!(TRAINING && TRAINING.cta && S.token && isViewer());
+  if (!on) { if (a) a.classList.add('hidden'); return; }
+  if (!a) { a = document.createElement('a'); a.id = 'peekCta'; a.target = '_blank'; a.rel = 'noopener'; a.className = 'fixed rounded-full text-xs font-extrabold px-3 py-2'; a.style.cssText = 'left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:60;background:#facc15;color:#111827;box-shadow:0 4px 14px rgba(0,0,0,.45)'; document.body.appendChild(a); }
+  a.href = TRAINING.cta; a.innerHTML = LR('\uE000Pesan / tanya aplikasi ini →\uE001Order / ask about this app →\uE002'); a.classList.remove('hidden');
 }
 function brandFetch() {
   const done = () => brandReveal();
