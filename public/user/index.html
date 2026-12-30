@@ -3028,7 +3028,7 @@ async function logout() { try { if (S.token) await api('apiLogout', S.token); } 
 }
 
 /** Interval auto-refresh (5/10/15 menit) dari server; tampil di footer sidebar dan dipakai penyegaran modul terbuka. */
-const APP_BUILD = '30Dec-1130', APP_BUILD_NO = 202612301130;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
+const APP_BUILD = '30Dec-1610', APP_BUILD_NO = 202612301610;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
 (function () { const v = document.getElementById('loginVer'); if (v) v.textContent = APP_BUILD; const c = document.getElementById('loginCopy'); if (c) { const y = new Date().getFullYear(); c.textContent = '2026' + (y > 2026 ? '\u2013' + y : '') + ' I Putu Ananta Putra Negara'; } })();   // layar login: versi + hak cipta
 /* Deteksi versi baru: lihat checkNewBuild() */   // penanda versi: dipakai untuk memastikan file terbaru sudah aktif (tampil di header, di samping nama resort)
 (function () {   // Login: ukur bagian layar yang BENAR-BENAR terlihat. Di Google Sites iframe aplikasi bisa lebih tinggi dari layar HP sehingga bagian bawah kartu (kotak akun Training) tersembunyi; IntersectionObserver (lintas-origin) memberi area yang terlihat, lalu kartu dipadatkan agar muat di sana. Di APK / jendela penuh hasilnya 0 sehingga tampilan tidak berubah. Murni pengukuran, tanpa touch handler.
@@ -22947,6 +22947,12 @@ ACTIONS['ob-open'] = () => { if (OB.url) window.open(OB.url, '_blank', 'noopener
 /* ---------- Paket Experience: pembayaran manual (Payment Link DOKU) di kartu Hostess Desk ---------- */
 const xpIdr = n => 'IDR ' + String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 const xpPayLbl = p => hl(({ WAIT: 'Menunggu bayarAwaiting payment', PAID: 'LUNASPAID', EXPIRED: 'KedaluwarsaExpired', REFUND: 'Perlu refundRefund needed', REFUNDED: 'Refund selesaiRefunded', VOID: 'BatalVoid' })[p] || p);
+/** Batas tahan slot untuk ditampilkan: jam saja bila hari ini, selain itu tanggal + jam (DD/MM HH:MM), supaya perpanjangan 24 jam terlihat. */
+function xpHoldTxt(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/.exec(String(iso || '')); if (!m) return '-';
+  const tm = m[4] + ':' + m[5], td = (typeof HD !== 'undefined' && HD && HD.today) || todayStr();
+  return m[1] + '-' + m[2] + '-' + m[3] === td ? tm : m[3] + '/' + m[2] + ' ' + tm;
+}
 function xpAddH(iso, h) {
   const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(String(iso || '')); if (!m) return iso;
   const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4] + h, +m[5])), p = n => (n < 10 ? '0' : '') + n;
@@ -23023,11 +23029,11 @@ function hdXpPanel(it) {
   let h = '<div class="xp-box"><div class="xp-h"><b>' + esc(x.name) + '</b><span class="xp-st ' + stCls + '">' + xpPayLbl(x.pay) + '</span></div>' +
     '<div class="xp-tot">' + xpIdr(x.total) + '<small> ' + hl('sudah termasuk pajak & serviceincl. tax & service') + ' ' + xpTaxPct(x) + '%</small>' + (x.ebPct ? ' <span class="xp-eb">−' + x.ebPct + '% early bird</span>' : '') + (x.wine ? ' <span class="xp-eb">🍷 wine</span>' : '') + (x.sref ? ' <span class="xp-eb">🏷 ' + esc(x.sref) + (x.srefStaff ? ' · ' + esc(x.srefStaff) : '') + (x.srefPct ? ' −' + x.srefPct + '%' : '') + '</span>' : '') + '</div>';
   if (x.pay === 'WAIT') {
-    h += '<div class="xp-hold">' + hl('Slot ditahan sampaiSlot held until') + ' <b>' + esc(String(x.hold || '').slice(11, 16) || '-') + '</b></div>' +
+    h += '<div class="xp-hold">' + hl('Slot ditahan sampaiSlot held until') + ' <b>' + esc(xpHoldTxt(x.hold)) + '</b></div>' +
       '<div class="xp-r"><input class="hd-in xp-link" type="url" inputmode="url" maxlength="300" placeholder="' + hm('Tempel Payment Link DOKU (https://…)Paste DOKU Payment Link (https://…)') + '" value="' + esc(x.link) + '"' + dis + '><button class="hd-btn sec" data-hd="xplink"' + dis + hl('>SimpanSave</button></div>') +
       '<div class="xp-r"><button class="hd-btn sec" data-hd="xpcopy" data-v="amt"' + dis + hl('>Salin nominalCopy amount</button><button class="hd-btn sec xp-wa" data-hd="xpwa" data-v="' + (x.lang || 'en') + '"') + dis + '><i class="fa-brands fa-whatsapp"></i> WhatsApp ' + String(x.lang || 'en').toUpperCase() + '</button>' +
-      '<button class="hd-btn sec" data-hd="xpcopy" data-v="en"' + dis + '>' + hl('Salin ENCopy EN') + '</button><button class="hd-btn sec" data-hd="xpcopy" data-v="id"' + dis + '>' + hl('Salin IDCopy ID') + '</button><button class="hd-btn sec" data-hd="xpext"' + dis + '>' + hl('+1 jam+1 hour') + '</button></div>' +
-      (x.doku ? '<div class="xp-r"><button class="hd-btn go" data-hd="xpdoku"' + dis + '><i class="fa-solid fa-link"></i> ' + (x.link && x.ref ? xB('Buat ulang link DOKU','Re-create DOKU link') : xB('Buat link DOKU','Create DOKU link')) + '</button>' + (x.ref ? '<button class="hd-btn sec" data-hd="xpcheck"' + dis + '><i class="fa-solid fa-rotate"></i> ' + xB('Cek status DOKU','Check DOKU status') + '</button>' : '') + '</div>' : '') +
+      '<button class="hd-btn sec" data-hd="xpcopy" data-v="en"' + dis + '>' + hl('Salin ENCopy EN') + '</button><button class="hd-btn sec" data-hd="xpcopy" data-v="id"' + dis + '>' + hl('Salin IDCopy ID') + '</button><button class="hd-btn sec" data-hd="xpext"' + dis + '>' + (x.ext >= 1440 ? hl('+24 jam+24 hours') : hl('+1 jam+1 hour')) + '</button></div>' +
+      (x.doku && (!x.dokuTest || isMgr()) ? '<div class="xp-r"><button class="hd-btn go" data-hd="xpdoku"' + dis + '><i class="fa-solid fa-link"></i> ' + (x.link && x.ref ? xB('Buat ulang link DOKU','Re-create DOKU link') : xB('Buat link DOKU','Create DOKU link')) + (x.dokuTest ? ' · TEST' : '') + '</button>' + (x.ref ? '<button class="hd-btn sec" data-hd="xpcheck"' + dis + '><i class="fa-solid fa-rotate"></i> ' + xB('Cek status DOKU','Check DOKU status') + (x.dokuTest ? ' · TEST' : '') + '</button>' : '') + (x.dokuTest ? '<span class="text-[10px] text-amber-300">' + xB('DOKU Sandbox: bukan uang nyata','DOKU Sandbox: not real money') + '</span>' : '') + '</div>' : '') +
       (x.lt24 ? '<div class="xp-hold" style="color:#fca5a5">⚠ ' + xB('Kurang dari 24 jam sebelum acara: pembayaran tidak dapat dikembalikan.','Less than 24 hours before the event: the payment is non-refundable.') + '</div>' : '');
   } else if (x.pay === 'PAID') {
     h += '<div class="xp-hold">' + hl('DiterimaReceived') + ' <b>' + xpIdr(x.paidAmt || x.total) + '</b>' + (x.paidAt ? ' · ' + esc(String(x.paidAt).slice(11, 16)) : '') + (x.by ? ' · ' + esc(x.by) : '') + ' <button class="hd-btn sec xp-undo" data-hd="xpundo"' + dis + '>' + hl('Batalkan PaidUndo paid') + '</button></div>' + (x.lt24 ? '<div class="xp-hold" style="color:#fca5a5">⚠ ' + xB('Kurang dari 24 jam sebelum acara: batal = tidak ada refund (kecuali kebijakan hotel).','Less than 24 hours before the event: cancellation is non-refundable (unless the hotel decides otherwise).') + '</div>' : '');
@@ -23132,6 +23138,7 @@ function xpsPayHtml() {
   h += '<p class="text-[11px] text-slate-400 mt-1">Klik Simpan Harga & Promo untuk menerapkan.Click Save Pricing & Promo to apply.</p>';
   return hl(h);
 }
+function xpsDokuSync() { try { if (XDK.st) { XPS.doku = !!XDK.st.ready; XPS.dokuEnv = XDK.st.env || ''; } if ($('xpsPay')) xpsPayRefresh(); } catch (e) { /* senyap */ } }   // lencana DOKU di Harga & Promo ikut berubah begitu kunci disimpan / dihapus
 function xpsPayRefresh() { const b = $('xpsPay'); if (b) b.innerHTML = xpsPayHtml(); }
 ACTIONS['xps-pm'] = el => { if (!XPS.canEdit || !XPS.pay) return; XPS.pay.def = el.dataset.v === 'auto' ? 'auto' : 'manual'; xpsPayRefresh(); };
 ACTIONS['xps-pk-pm'] = el => { if (!XPS.canEdit || !XPS.pay) return; const v = el.dataset.v; XPS.pay.packs[el.dataset.k] = v === 'auto' || v === 'manual' ? v : 'def'; xpsPayRefresh(); };
@@ -23139,7 +23146,7 @@ async function xpsLoad() {
   const card = $('xpsCard'); if (!card) return;
   if (!perm('settings.pricing')) { card.classList.add('hidden'); return; }
   card.classList.remove('hidden');
-  try { const r = await quietCall('apiXpGet'); XPS.cfg = r.cfg; XPS.meta = r.meta; XPS.canEdit = !!r.canEdit; XPS.doku = !!r.doku; XPS.dokuEnv = r.dokuEnv || ''; XPS.today = r.today || ''; XPS.moon = r.moon || []; xpsRender(); }
+  try { const r = await quietCall('apiXpGet'); XPS.cfg = r.cfg; XPS.meta = r.meta; XPS.canEdit = !!r.canEdit; XPS.doku = !!r.doku; XPS.dokuEnv = r.dokuEnv || ''; XPS.today = r.today || ''; XPS.moon = r.moon || []; xpsRender(); try { if ($('xdkBody') && XDK.st) xdkRender(); } catch (e2) { /* senyap */ } }   // kartu DOKU dimuat bersamaan: bila ia selesai lebih dulu, izin edit belum diketahui dan kartu tampil terkunci; gambar ulang sekarang
   catch (e) { const b = $('xpsBody'); if (b) b.innerHTML = '<span class="text-rose-300">' + esc(ihMsg(e)) + '</span>'; }
 }
 ACTIONS['xps-save'] = async () => {
@@ -23269,7 +23276,7 @@ async function xdkLoad() {
 function xdkMsg(t, ok) { const e = $('xdkMsg'); if (e) { e.className = 'text-xs mt-2 ' + (ok ? 'text-emerald-300' : 'text-rose-300'); e.textContent = t; } }
 ACTIONS['xdk-save'] = async () => {
   if (!XPS.canEdit) return; const v = id => { const e = $(id); return e ? String(e.value).trim() : ''; };
-  try { toast(xM('Menyimpan kunci DOKU…','Saving the DOKU keys…'), 'info'); XDK.st = await quietCall('apiXpDokuSave', { clientId: v('xdk_id'), secret: v('xdk_sec'), env: v('xdk_env') }); xdkRender(); toast(xM('Kunci DOKU tersimpan di server.','DOKU keys saved on the server.'), 'success'); }
+  try { toast(xM('Menyimpan kunci DOKU…','Saving the DOKU keys…'), 'info'); XDK.st = await quietCall('apiXpDokuSave', { clientId: v('xdk_id'), secret: v('xdk_sec'), env: v('xdk_env') }); xdkRender(); xpsDokuSync(); toast(xM('Kunci DOKU tersimpan di server.','DOKU keys saved on the server.'), 'success'); }
   catch (e) { toast(ihMsg(e), 'error'); xdkMsg(ihMsg(e), false); }
 };
 ACTIONS['xdk-test'] = async () => {
@@ -23278,7 +23285,7 @@ ACTIONS['xdk-test'] = async () => {
 };
 ACTIONS['xdk-clear'] = async () => {
   if (!await confirmBox(hm('Hapus Client ID & Secret Key dari server? Link harus dibuat manual lagi.Remove the Client ID & Secret Key from the server? Links will have to be made manually again.'), hl('Ya, hapusYes, remove'), hl('BatalCancel'))) return;
-  try { XDK.st = await quietCall('apiXpDokuSave', { clear: true }); xdkRender(); toast(xM('Kunci DOKU dihapus.','DOKU keys removed.'), 'success'); } catch (e) { toast(ihMsg(e), 'error'); }
+  try { XDK.st = await quietCall('apiXpDokuSave', { clear: true }); xdkRender(); xpsDokuSync(); toast(xM('Kunci DOKU dihapus.','DOKU keys removed.'), 'success'); } catch (e) { toast(ihMsg(e), 'error'); }
 };
 Object.assign(ACT_FEAT, { 'xdk-save': 'settings.pricing', 'xdk-test': 'settings.pricing', 'xdk-clear': 'settings.pricing' });
 /* ---------- Hostess Desk: buat link DOKU otomatis / cek status ---------- */
@@ -23317,7 +23324,7 @@ function hdClick(e) {
   else if (a === 'xpcheck') hdXpDoku(id, 'check');
   else if (a === 'xpwa') hdXpWa(id, b.dataset.v);
   else if (a === 'xpcopy') hdXpCopy(id, b.dataset.v);
-  else if (a === 'xpext') hdXpRun(id, 'extend', {}, x => { x.ob.xp.hold = xpAddH(x.ob.xp.hold, 1); }, () => htoast(hm('\uE000Slot ditahan +1 jam.\uE001Slot held for +1 hour.\uE002'), 'success'));
+  else if (a === 'xpext') { const it0 = hdItem(id), eh = it0 && it0.ob && it0.ob.xp && it0.ob.xp.ext >= 1440 ? 24 : 1; hdXpRun(id, 'extend', {}, x => { x.ob.xp.hold = xpAddH(x.ob.xp.hold, eh); }, () => htoast(eh === 24 ? hm('\uE000Slot ditahan +24 jam.\uE001Slot held for +24 hours.\uE002') : hm('\uE000Slot ditahan +1 jam.\uE001Slot held for +1 hour.\uE002'), 'success')); }
   else if (a === 'xpundo') confirmBox(hm('\uE000Batalkan status Paid? Booking kembali menunggu pembayaran.\uE001Undo the paid status? The booking goes back to awaiting payment.\uE002'), hl('\uE000Ya, batalkan Paid\uE001Yes, undo paid\uE002'), hl('\uE000Batal\uE001Cancel\uE002')).then(ok => { if (ok) hdXpRun(id, 'undo', {}, x => { x.ob.st = 'PENDING'; x.ob.xp.pay = 'WAIT'; x.evStatus = 'Tentative'; x.payStatus = 'Unpaid'; if (x.pay) { x.pay.paid = 0; x.pay.bal = x.pay.total; } }); });
   else if (a === 'wdel') hdWalkDel(id);
   else if (a === 'wedit') hdCardEdit(id);
