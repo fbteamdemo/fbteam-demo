@@ -302,6 +302,31 @@
   body.fit-on .fixed.inset-0>div{max-height:calc(100dvh - var(--ins-top) - var(--ins-bot) - 1.25rem)}
   body.fit-on #toastContainer{top:calc(.75rem + var(--ins-top))}
   @keyframes toastIn{from{opacity:0;transform:translateY(-12px) scale(.97)}to{opacity:1;transform:none}}
+  /* umpan balik tombol: lihat FBX di skrip */
+  @keyframes fbxspin{to{transform:rotate(360deg)}}
+  @keyframes fbxshake{20%,60%{transform:translateX(-3px)}40%,80%{transform:translateX(3px)}}
+  .fbx-spin,.fbx-ok{color:transparent!important;text-shadow:none!important;cursor:progress}
+  .fbx-spin *,.fbx-ok *{color:transparent!important}
+  .fbx-spin::after,.fbx-ok::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;box-sizing:border-box;pointer-events:none}
+  .fbx-spin::after{border:2.5px solid var(--fbxc,#fff);border-right-color:transparent;border-radius:50%;animation:fbxspin .65s linear infinite}
+  .fbx-ok::after{content:"\2713";width:auto;height:auto;margin:0;transform:translate(-50%,-50%);color:var(--fbxc,#fff);font-weight:900;font-size:16px;line-height:1}
+  .fbx-bad{animation:fbxshake .35s}
+  /* Hostess Desk: dua kartu Total booking hari ini / besok */
+  .hdtot{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;margin:10px 0 12px}
+  .hdt{display:flex;flex-direction:column;gap:6px;text-align:left;background:#1e293b;border:2px solid var(--c);border-radius:16px;padding:12px 16px;color:#e2e8f0;cursor:pointer;min-height:0;transition:transform .08s}
+  .hdt:active{transform:scale(.985)}
+  .hdt.t0{--c:#f59e0b;--cl:#fde68a}.hdt.t1{--c:#38bdf8;--cl:#bae6fd}
+  .hdt.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 35%,transparent)}
+  .hdt-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .hdt-t{color:var(--cl);font-size:14px;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+  .hdt-d{color:#94a3b8;font-size:13px;font-weight:700;white-space:nowrap}
+  .hdt-m{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+  .hdt-pax{display:flex;align-items:baseline;gap:8px}.hdt-pax b{font-size:64px;line-height:1;font-weight:900;color:#fff;font-variant-numeric:tabular-nums}.hdt-pax small{font-size:20px;font-weight:800;color:var(--cl)}
+  .hdt-bk{display:flex;align-items:baseline;gap:6px}.hdt-bk b{font-size:30px;line-height:1;font-weight:900;color:#fff;font-variant-numeric:tabular-nums}.hdt-bk small{font-size:15px;font-weight:700;color:var(--cl)}
+  .hdt-ps{display:flex;flex-wrap:wrap;gap:6px}
+  .hdt-p{background:#334155;color:#e2e8f0;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}.hdt-p b{color:#fff}.hdt-p.w{background:#422006;color:#fde68a}
+  @media (max-width:480px){.hdtot{grid-template-columns:1fr}.hdt-pax b{font-size:54px}}
+  @media (prefers-reduced-motion:reduce){.fbx-spin::after{animation-duration:1.8s}.fbx-bad{animation:none}}
   body.fit-pad{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .inp{max-width:100%}
@@ -2591,7 +2616,7 @@ function batchFlush() {
     items.forEach(x => { if (!x.quiet) busy(-1); apiTime(x.name, x.t0, x.quiet, true); x.rej(e); });
   });
 }
-function api(name, ...args) {
+function api0(name, ...args) {
   args = args.map(a => langPlain(a));
   if (typeof swrReset === 'function' && !SWR_OK.test(name) && (WRITE_API.test(name) || /^api(Cost(Sync|Auto|Save|Import|HhRemap)|Pres|Gm(Save|Issue)|RepMapSave|RefreshGoogleReviews|AutoRunNow|Upload|Onb)/.test(name))) swrReset();
   if (BATCH_OFF || !BATCH_RE.test(name) || typeof google === 'undefined' || !google.script || !google.script.run) return apiRaw(name, args, API_QUIET);
@@ -2600,6 +2625,50 @@ function api(name, ...args) {
     BQ.push({ name, args, res, rej, quiet, t0: performance.now() });
     if (!BT) BT = setTimeout(batchFlush, 12);
   });
+}
+/* ---------- umpan balik tombol (build 30Dec-0830) ----------
+ * Tombol / aksi yang baru diklik lalu memicu panggilan server (bukan latar belakang) berputar setelah 120 ms sampai server menjawab, lalu centang singkat
+ * (gagal: bergetar sebentar; pesan galat tetap lewat toast seperti biasa). Murni tampilan: tidak menahan klik, tidak mengubah isi tombol (memakai ::after),
+ * tanpa pendengar sentuhan dan tanpa pengaturan touch-action. Elemen besar (kartu / baris) dan viewer presentasi dilewati. Penulisan optimistik (Seated dll.) tetap instan: spinner hanya muncul bila server belum menjawab dalam 120 ms. */
+const FBX = { el: null, t: 0 };
+const FBX_SEL = 'button,.btn,[role="button"],[data-act]';
+const FBX_SKIP = '.fbx-skip,[data-nofx],#prPres,.langsw,#azBox,[data-act^="az-"],input,select,textarea,.dz';
+document.addEventListener('click', ev => {
+  try {
+    const t = ev.target; if (!t || !t.closest) return;
+    const el = t.closest(FBX_SEL);
+    if (!el || el.closest(FBX_SKIP) || el.disabled) { FBX.el = null; return; }
+    FBX.el = el; FBX.t = Date.now();
+  } catch (e) { FBX.el = null; }
+}, true);
+function fbxStart(el) {
+  const s = el._fbx || (el._fbx = { n: 0, tm: 0, ok: 0, bad: 0, on: false, pos: '' });
+  s.n++; clearTimeout(s.ok); el.classList.remove('fbx-ok');
+  if (!s.on && !s.tm) s.tm = setTimeout(() => { s.tm = 0; if (s.n > 0 && el.isConnected) fbxOn(el, s); }, 120);
+}
+function fbxOn(el, s) {
+  try {
+    const r = el.getBoundingClientRect(); if (r.width > 420 || r.height > 90 || r.width < 18 || r.height < 14) return;
+    const cs = getComputedStyle(el);
+    if (!s.pos && cs.position === 'static') { s.pos = '1'; el.style.position = 'relative'; }
+    el.style.setProperty('--fbxc', cs.color || '#fff');
+    el.classList.add('fbx-spin'); s.on = true;
+  } catch (e) { /* senyap */ }
+}
+function fbxRel(el, s) { try { if (s.pos) el.style.position = ''; s.pos = ''; el.style.removeProperty('--fbxc'); } catch (e) { /* senyap */ } }
+function fbxEnd(el, ok) {
+  const s = el._fbx; if (!s) return; s.n = Math.max(0, s.n - 1); if (s.n) return;
+  clearTimeout(s.tm); s.tm = 0;
+  if (!s.on) return;
+  s.on = false; el.classList.remove('fbx-spin');
+  if (ok && el.isConnected) { el.classList.add('fbx-ok'); clearTimeout(s.ok); s.ok = setTimeout(() => { el.classList.remove('fbx-ok'); if (!s.on) fbxRel(el, s); }, 450); }
+  else { fbxRel(el, s); if (!ok && el.isConnected) { el.classList.add('fbx-bad'); clearTimeout(s.bad); s.bad = setTimeout(() => el.classList.remove('fbx-bad'), 420); } }
+}
+function api(name, ...args) {
+  const el = (!API_QUIET && FBX.el && Date.now() - FBX.t < 700 && FBX.el.isConnected) ? FBX.el : null;
+  const p = api0(name, ...args);
+  if (el) { fbxStart(el); p.then(() => fbxEnd(el, true), () => fbxEnd(el, false)); }
+  return p;
 }
 let CALL_N = 0, WROTE_N = 0, WROTE_DEL = false;   // CALL_N = panggilan server dimulai; WROTE_N = penulisan data yang berhasil
 const WRITE_API = /^api(Ob(Save|Decide)|Xp(Save|Pay|Doku(Save|Test|Link|Check))|EvBlock(Save|Delete)|EvSlot(Save|Delete)|EvPl(Save|Delete)|HostLayout(Save|Delete)|HostSwap|HostWalkin|HostBook|Onb(SavePlan|Mark|Verify|Close|Review|Item|QuizSave|QuizDelete|QuizSubmit|SopSync)|Mq(QuizSave|Close|Delete|Start|Submit|Leave|Remind|Bank(Save|Status|Delete))|Save|ClearMySig|EventDecide|InvoiceRemind|Delete|Add|Submit|Decide|Cancel|Receive|LogBreakage|Roll|ResetOperational|ImportEmployees|SopSign|SopUnsign|SopDelete|SopImportSeed|HrdSign|HrdUnsign|HrdDelete|CostSold(Import|UploadDel)|Tfa(Enable|Disable|Enforce|Reset)|ChangePassword|Banquet(Save|Delete|SaveTemplate|ResetTemplate)|PlSave|BudgetSave|ForecastSave)/;
@@ -2939,6 +3008,13 @@ async function afterLogin() {
   if (S.user.mustChange) openChangePassword(true);   // Pop-up Briefing dimatikan: fokus ke Executive Dashboard
 }
 
+/* Login: begitu kolom User ID / password disentuh, satu ping senyap membangunkan server Apps Script (maks. 1x per 45 dtk) supaya tombol Log In tidak menunggu "bangun dingin". */
+(function () {
+  let last = Date.now();      // buka halaman sudah memanaskan server (ping di awal); fokus otomatis saat halaman terbuka tidak mengirim ping kedua
+  const wake = () => { if (S.token || Date.now() - last < 45000) return; last = Date.now(); try { apiRaw('apiPing', [], true).catch(() => { }); } catch (e) { /* senyap */ } };
+  ['loginId', 'loginPwd'].forEach(id => { const e = document.getElementById(id); if (e) e.addEventListener('focus', wake, { passive: true }); });
+})();
+
 async function logout() { try { if (S.token) await api('apiLogout', S.token); } catch (e) { /* abaikan */ } try { if (window.__offWipe) window.__offWipe(); } catch (e) { /* abaikan */ }
   try { swrpWipe(); } catch (e) { /* abaikan */ }
   S.token = null; S.user = null; setTok(null); S.data = {}; warmReset(); try { swrpDrop(); } catch (e) { /* abaikan */ }
@@ -2947,7 +3023,7 @@ async function logout() { try { if (S.token) await api('apiLogout', S.token); } 
 }
 
 /** Interval auto-refresh (5/10/15 menit) dari server; tampil di footer sidebar dan dipakai penyegaran modul terbuka. */
-const APP_BUILD = '29Dec-1615', APP_BUILD_NO = 202612291615;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
+const APP_BUILD = '30Dec-0930', APP_BUILD_NO = 202612300930;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
 (function () { const v = document.getElementById('loginVer'); if (v) v.textContent = APP_BUILD; const c = document.getElementById('loginCopy'); if (c) { const y = new Date().getFullYear(); c.textContent = '2026' + (y > 2026 ? '\u2013' + y : '') + ' I Putu Ananta Putra Negara'; } })();   // layar login: versi + hak cipta
 /* Deteksi versi baru: lihat checkNewBuild() */   // penanda versi: dipakai untuk memastikan file terbaru sudah aktif (tampil di header, di samping nama resort)
 (function () {   // Login: ukur bagian layar yang BENAR-BENAR terlihat. Di Google Sites iframe aplikasi bisa lebih tinggi dari layar HP sehingga bagian bawah kartu (kotak akun Training) tersembunyi; IntersectionObserver (lintas-origin) memberi area yang terlihat, lalu kartu dipadatkan agar muat di sana. Di APK / jendela penuh hasilnya 0 sehingga tampilan tidak berubah. Murni pengukuran, tanpa touch handler.
@@ -21803,6 +21879,7 @@ const hdPayState = it => { const p = it.pay; if (p.unknown) return 'unk'; if (p.
 function hdMsg(e) { return hm(String((e && e.message) || e || '').replace(/^(Error|Exception):\s*/, '')); }
 
 function hdApply(r) {
+  if (r && r.tot) { BM.tot = r.tot; try { hdTotRender(); } catch (e) { /* senyap */ } }      // total booking hari ini + besok (semua channel) ikut denyut sinkron
   HD.today = r.today || HD.today; HD.canEdit = !!r.canEdit; HD.canCard = !!r.canCard; HD.canOb = !!r.canOb; const nm = hdMin(String(r.now || '').slice(11, 16)); if (nm != null) { HD.base = nm; HD.baseAt = Date.now(); }
   const fv0 = HD.fv; HD.stamp = r.stamp || ''; HD.fv = r.fv || ''; if (HD.fv && HD.fv !== fv0) setTimeout(() => { try { obpPoll(); } catch (e) { /* senyap */ } }, 300); HD.canLayout = !!r.canLayout; if (r.items) hdObWatch(r.items); if (r.items) { HD.items = Object.keys(HD.pend).length ? r.items.map(x => HD.pend[x.id] ? (HD.items.find(y => y.id === x.id) || null) : x).filter(Boolean) : r.items; /* item yang sedang diproses & sudah dihapus lokal (mis. booking online ditolak) tidak boleh muncul lagi dari polling */ HD.layout = r.layout || null; const ar = HD.layout && HD.layout.areas || []; if (!ar.some(a => a.id === HD.area)) HD.area = ar[0] ? ar[0].id : ''; if (HD.sel && !HD.items.some(i => i.id === HD.sel)) HD.sel = ''; }
 }
@@ -21899,6 +21976,27 @@ const BM = { up: null, at: 0, busy: 0, deny: 0 };
 function bmAdd(sd, n) { const d = new Date(sd + 'T00:00:00'); d.setDate(d.getDate() + n); const p2 = x => (x < 10 ? '0' : '') + x; return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }
 function bmShort(d) { try { return new Date(d + 'T00:00:00').toLocaleDateString(LANG === 'en' ? 'en-GB' : 'id-ID', { day: 'numeric', month: 'short' }); } catch (e) { return String(d).slice(5); } }
 function bmDayLbl(d) { const t = (BM.up && BM.up.today) || HD.today || todayStr(); return d === t ? hl('\uE000Hari ini\uE001Today\uE002') : d === bmAdd(t, 1) ? hl('\uE000Besok\uE001Tomorrow\uE002') : esc(bmShort(d)); }
+/* ---------- dua kartu besar: Total booking HARI INI dan BESOK (semua channel) ----------
+ * Angka dihitung server (hostTot_) dan ikut setiap denyut sinkron Hostess Desk; kartu hanya menampilkan. Pax paling besar di kiri, jumlah booking di kanan. */
+function hdTotRender() {
+  const box = $('hdTot'); if (!box) return; const T = BM.tot;
+  if (!T || !T.d0) { box.style.display = 'none'; return; }
+  const chN = { reg: 'Inhouse', event: 'Event', beach: 'Beach', 'private': 'Private', online: 'Online' };
+  const card = (x, i) => {
+    if (!x) return '';
+    const pills = Object.keys(chN).filter(k => x.by && x.by[k] > 0).map(k => '<span class="hdt-p">' + chN[k] + ' <b>' + x.by[k] + '</b></span>').join('') || '<span class="hdt-p">\u2014</span>';
+    const notes = (x.pend ? '<span class="hdt-p w"><i class="fa-solid fa-hourglass-half"></i> ' + x.pend + ' ' + hl('\uE000menunggu persetujuan\uE001awaiting approval\uE002') + '</span>' : '') + (x.wait ? '<span class="hdt-p w"><i class="fa-solid fa-credit-card"></i> ' + x.wait + ' ' + hl('\uE000menunggu bayar\uE001awaiting payment\uE002') + '</span>' : '');
+    const ttl = i === 0 ? hl('\uE000Total booking hari ini\uE001Total bookings today\uE002') : hl('\uE000Total booking besok\uE001Total bookings tomorrow\uE002');
+    const bk = x.n === 1 ? hl('\uE000booking\uE001booking\uE002') : hl('\uE000booking\uE001bookings\uE002');
+    return '<button type="button" class="hdt t' + i + (x.d === HD.date ? ' on' : '') + '" data-hd="totday" data-v="' + esc(x.d) + '">' +
+      '<span class="hdt-h"><span class="hdt-t">' + ttl + '</span><span class="hdt-d">' + esc(bmShort(x.d)) + '</span></span>' +
+      '<span class="hdt-m"><span class="hdt-pax"><b>' + x.pax + '</b><small>pax</small></span><span class="hdt-bk"><b>' + x.n + '</b><small>' + bk + '</small></span></span>' +
+      '<span class="hdt-ps">' + pills + notes + '</span></button>';
+  };
+  const h = card(T.d0, 0) + card(T.d1, 1), key = h + '|' + LANG;
+  if (box.dataset.k !== key) { box.dataset.k = key; box.innerHTML = h; }
+  box.style.display = '';
+}
 function bmUpRender() {
  const box = $('hdUp'); if (!box) return; const u = BM.up; let h = '';
  if (u && u.days) {
@@ -22047,7 +22145,7 @@ function hdShell() {
     '<div class="hd-bar">' +
     hdBarHtml() +
     '</div>' +
-    '<div class="hd-bar hdupbar" id="hdUp"></div><div class="hd-bar hdl-tabs" id="hdLaneTabs" style="display:none"></div><div class="hdocc" id="hdOcc"></div><div id="hdRo"></div><div class="hd-tiles" id="hdTiles"></div><div class="hd-bar" id="hdChips"></div><div id="hdList"></div><div class="hdb hidden" id="hdBoard"></div><div class="hd-foot" id="hdFoot"></div></div>';
+    '<div class="hd-bar hdupbar" id="hdUp"></div><div class="hdtot" id="hdTot" style="display:none"></div><div class="hd-bar hdl-tabs" id="hdLaneTabs" style="display:none"></div><div class="hdocc" id="hdOcc"></div><div id="hdRo"></div><div class="hd-tiles" id="hdTiles"></div><div class="hd-bar" id="hdChips"></div><div id="hdList"></div><div class="hdb hidden" id="hdBoard"></div><div class="hd-foot" id="hdFoot"></div></div>';
   hdBoardInit();
   root.addEventListener('click', hdClick);
   root.addEventListener('pointerdown', hdEdDown);
@@ -22327,6 +22425,7 @@ function hdRender(force) {
   HD.dirty = false;
   const c = hdCounts(); if (!HD.lane) HD.lane = 'reg'; const cs = HD.view === 'list' ? hdCounts(HD.items.filter(it => hdLane(it) === HD.lane)) : c;   // tile & filter mengikuti kolom yang dipilih
   hdLaneUi();
+  try { hdTotRender(); } catch (e) { /* senyap */ }
   obpBadge(c.obp);
   $('hdRo').innerHTML = hdWtrDl() + (HD.canEdit ? '' : hl('<div class="hd-ro"><i class="fa-solid fa-eye"></i> \uE000Mode lihat saja — akun ini tidak punya izin Edit Hostess Desk.\uE001View only — this account has no Hostess Desk edit permission.\uE002</div>'));
   $('hdTiles').innerHTML = [[hl('\uE000Reservasi\uE001Bookings\uE002'), cs.all], ['Pax booking', cs.pax], [hl('\uE000Pax hadir\uE001In\uE002'), cs.paxIn], [hl('\uE000Belum datang\uE001Waiting\uE002'), cs.wait + ' · ' + cs.paxWait + ' pax'], [hl('\uE000Terlambat\uE001Late\uE002'), cs.late], [hl('\uE000Sisa tagihan\uE001Balance due\uE002'), cs.bal ? idr(cs.bal) : hl('\uE000Lunas\uE001Paid\uE002')]].concat(cs.paxIH + cs.paxOS > 0 ? [[hl('\uE000Pax Inhouse · Outsider\uE001Inhouse · Outsider pax\uE002'), cs.paxIH + ' · ' + cs.paxOS]] : []).concat(cs.wkIH + cs.wkOS > 0 ? [[hl('\uE000Walk-in (IH · OS)\uE001Walk-in (IH · OS)\uE002'), (cs.wkIH + cs.wkOS) + ' (' + cs.wkIH + ' · ' + cs.wkOS + ')']] : []).concat(cs.kids > 0 ? [[hl('\uE000Anak · kursi bayi · menu anak\uE001Children · baby chair · kids menu\uE002'), cs.kids + ' · ' + cs.baby + ' · ' + cs.kmenu]] : []).map(t => '<div class="hd-tile"><b>' + esc(t[1]) + '</b><span>' + esc(t[0]) + '</span></div>').join('');
@@ -22857,6 +22956,7 @@ function xpsRead() {
   c.on = b('xps_on'); c.tax = n('xps_tax'); c.holdMin = n('xps_holdMin'); c.slots = n('xps_slots'); c.maxGuests = n('xps_maxGuests'); c.leadH = n('xps_leadH'); c.advDays = n('xps_advDays'); c.wine = n('xps_wine'); if ($('xps_nyeCap')) c.nyeCap = n('xps_nyeCap'); if ($('xps_kidPct')) { c.kidPct = n('xps_kidPct'); c.kidFree = n('xps_kidFree'); }
   if ($('xps_refPct')) { c.refPct = n('xps_refPct'); c.ptAdult = n('xps_ptAdult'); c.ptKid = n('xps_ptKid'); c.remDays = n('xps_remDays'); c.moonAdd = t('xps_moonAdd'); c.moonDel = t('xps_moonDel'); }
   Object.keys(c.packs).forEach(k => { const p = c.packs[k], f = s => 'xps_' + k + '_' + s; p.act = b(f('act')); p.normal = n(f('normal')); p.on = b(f('on')); p.pct = n(f('pct')); p.until = t(f('until')); p.times = t(f('times')); if ($(f('cap'))) p.cap = n(f('cap')); if ($(f('hold'))) p.hold = n(f('hold')); if ($(f('maxG'))) p.maxG = n(f('maxG')); if ($(f('off'))) p.off = t(f('off')); if ($(f('date'))) p.date = t(f('date')); });
+  if (XPS.pay) { c.payMode = XPS.pay.def === 'auto' ? 'auto' : 'manual'; Object.keys(c.packs).forEach(k => { const v = XPS.pay.packs[k]; c.packs[k].pay = v === 'auto' || v === 'manual' ? v : 'def'; }); }
   return c;
 }
 function xpsPreview() {
@@ -22880,6 +22980,8 @@ function xpsRender() {
     num('xps_wine', c.wine, hl('Wine pairing ++ per tamu (IDR)Wine pairing ++ per guest (IDR)'), { max: 50000000, step: 1000 }) +
     num('xps_nyeCap', c.nyeCap == null ? 6 : c.nyeCap, hl('Kuota gabungan Romantic NYE + Candle Light NYE (pasang; 0 = ikut slot malam itu)Shared quota for Romantic NYE + Candle Light NYE (couples; 0 = follow the night slots)'), { max: 50 }) +
     num('xps_kidPct', c.kidPct == null ? 50 : c.kidPct, hl('\uE000Harga anak (% dari harga 1 dewasa; dewasa tambahan = 1 dewasa)\uE001Child price (% of one adult; additional adult = one adult)\uE002'), { max: 100, step: 5 }) + num('xps_kidFree', c.kidFree == null ? 3 : c.kidFree, hl('\uE000Anak gratis sampai umur (th; di atasnya bayar sampai 11)\uE001Children free up to age (yrs; older pay up to 11)\uE002'), { max: 11 }) + '</div>';
+  XPS.pay = { def: c.payMode === 'auto' ? 'auto' : 'manual', packs: {} }; Object.keys(c.packs).forEach(k => { XPS.pay.packs[k] = c.packs[k].pay === 'auto' || c.packs[k].pay === 'manual' ? c.packs[k].pay : 'def'; });
+  h += '<div class="xp-pk" id="xpsPay">' + xpsPayHtml() + '</div>';
   Object.keys(c.packs).forEach(k => {
     const p = c.packs[k], M = XPS.meta[k], f = s => 'xps_' + k + '_' + s;
     h += '<div class="xp-pk"><div class="flex flex-wrap items-center justify-between gap-2 mb-2"><b class="text-amber-300">' + esc(XPS_NAMES[k] || k) + '</b>' + chk(f('act'), p.act, hl('DijualOn sale')) + '</div>' +
@@ -22900,11 +23002,37 @@ function xpsRender() {
   const sb = document.querySelector('#xpsCard [data-act=xps-save]'); if (sb) sb.classList.toggle('hidden', !ed);
   xpsPreview();
 }
+/* ---------- Cara pembayaran paket: Otomatis (tamu bayar sendiri di halaman booking) atau Manual (hostes kirim link DOKU); bawaan + per paket ---------- */
+function xpsPayEff(k) { const v = XPS.pay.packs[k]; return v === 'auto' || v === 'manual' ? v : XPS.pay.def; }
+function xpsPayHtml() {
+  const ed = XPS.canEdit, dis = ed ? '' : ' disabled', P = XPS.pay, keys = Object.keys(P.packs);
+  const opt = (v, ti, en, l1, l2, l3, l4) => '<button type="button" data-act="xps-pm" data-v="' + v + '" aria-pressed="' + (P.def === v) + '" class="text-left rounded-lg p-3 text-xs border-2 ' + (P.def === v ? 'border-amber-400 bg-amber-500/10 text-amber-100' : 'border-slate-600 bg-slate-800 text-slate-200') + '"' + dis + '><b class="block text-sm text-white mb-1">' + ti + '</b>' + [l1, l2, l3, l4].map(x => '<span class="block mt-0.5">' + x + '</span>').join('') + '</button>';
+  let a = 0, m = 0; keys.forEach(k => { xpsPayEff(k) === 'auto' ? a++ : m++; });
+  let h = '<div class="flex flex-wrap items-center justify-between gap-2 mb-1"><b class="text-amber-300">Cara pembayaran paketPackage payment method</b>' + (XPS.doku ? '<span class="ob-pill on">DOKU ' + esc(XPS.dokuEnv || '') + '</span>' : '<span class="ob-pill off">DOKU belum terhubungDOKU not connected</span>') + '</div>' +
+    '<p class="text-[11px] text-slate-400 mb-2">Cara bawaan untuk semua paket. Setiap paket boleh memakai cara sendiri. Berlaku seketika untuk booking baru; booking yang sudah Pending tetap bisa dikirimi link oleh hostes.Default for all packages. Each package can use its own method. Applies right away to new bookings; bookings already Pending can still get a link from the hostess.</p>' +
+    '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3" role="group">' +
+    opt('auto', 'OtomatisAutomatic', '', '<i class="text-slate-400 not-italic">Tamu melihat:Guest sees:</i> tombol Bayar sekarang, lalu halaman bayar DOKUa Pay now button, then the DOKU payment page', '<i class="text-slate-400 not-italic">Hostes:Hostess:</i> tidak perlu bertindakno action needed', '<i class="text-slate-400 not-italic">Hasil:Result:</i> otomatis Confirmed setelah lunasautomatically Confirmed once paid', '<i class="text-slate-400 not-italic">Cocok untuk:Good for:</i> periode ramai, tamu tidak menunggubusy periods, guests do not wait') +
+    opt('manual', 'ManualManual', '', '<i class="text-slate-400 not-italic">Tamu melihat:Guest sees:</i> kami kirim tautan pembayaran lewat WhatsAppwe send the payment link on WhatsApp', '<i class="text-slate-400 not-italic">Hostes:Hostess:</i> kirim link DOKU lewat WhatsAppsends the DOKU link on WhatsApp', '<i class="text-slate-400 not-italic">Hasil:Result:</i> Confirmed setelah tamu bayarConfirmed once the guest pays', '<i class="text-slate-400 not-italic">Cocok untuk:Good for:</i> penawaran khusus, grup, upsellspecial offers, groups, upsell') + '</div>' +
+    '<div class="font-semibold text-white text-xs mb-1">Atur per paketSet per package</div>';
+  keys.forEach(k => {
+    const ev = xpsPayEff(k), v = P.packs[k], seg = (val, ti) => '<button type="button" data-act="xps-pk-pm" data-k="' + k + '" data-v="' + val + '" aria-pressed="' + (v === val) + '" class="px-2.5 py-1.5 text-[11px] ' + (v === val ? 'bg-amber-500 text-slate-900 font-bold' : 'bg-slate-800 text-slate-200') + '"' + dis + '>' + ti + '</button>';
+    h += '<div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-700 py-2"><div class="min-w-0"><div class="text-xs text-slate-100">' + esc(XPS_NAMES[k] || k) + '</div><div class="text-[11px] ' + (ev === 'auto' ? 'text-emerald-300' : 'text-amber-300') + '">' + (ev === 'auto' ? 'Tamu bayar langsung di halaman bookingGuest pays right on the booking page' : 'Hostes kirim link DOKU lewat WhatsAppHostess sends the DOKU link on WhatsApp') + '</div></div>' +
+      '<div class="inline-flex rounded-lg overflow-hidden border border-slate-600">' + seg('def', 'Ikuti bawaanFollow default') + seg('auto', 'OtomatisAutomatic') + seg('manual', 'ManualManual') + '</div></div>';
+  });
+  h += '<p class="text-[11px] text-slate-300 mt-2">Otomatis: Automatic: ' + a + ' paketpackages · Manual: Manual: ' + m + ' paketpackages</p>';
+  if (!XPS.doku && a > 0) h += '<p class="text-[11px] text-amber-300 mt-1">DOKU belum terhubung: paket Otomatis sementara berjalan seperti Manual sampai Client ID dan Secret Key diisi.DOKU is not connected: Automatic packages behave like Manual until the Client ID and Secret Key are saved.</p>';
+  else if (XPS.doku && XPS.dokuEnv !== 'production' && a > 0) h += '<p class="text-[11px] text-amber-300 mt-1">DOKU masih Sandbox: pembayaran tamu hanya uji coba. Ganti ke Production sebelum dipakai sungguhan.DOKU is still on Sandbox: guest payments are test only. Switch to Production before real use.</p>';
+  h += '<p class="text-[11px] text-slate-400 mt-1">Klik Simpan Harga & Promo untuk menerapkan.Click Save Pricing & Promo to apply.</p>';
+  return hl(h);
+}
+function xpsPayRefresh() { const b = $('xpsPay'); if (b) b.innerHTML = xpsPayHtml(); }
+ACTIONS['xps-pm'] = el => { if (!XPS.canEdit || !XPS.pay) return; XPS.pay.def = el.dataset.v === 'auto' ? 'auto' : 'manual'; xpsPayRefresh(); };
+ACTIONS['xps-pk-pm'] = el => { if (!XPS.canEdit || !XPS.pay) return; const v = el.dataset.v; XPS.pay.packs[el.dataset.k] = v === 'auto' || v === 'manual' ? v : 'def'; xpsPayRefresh(); };
 async function xpsLoad() {
   const card = $('xpsCard'); if (!card) return;
   if (!perm('settings.pricing')) { card.classList.add('hidden'); return; }
   card.classList.remove('hidden');
-  try { const r = await quietCall('apiXpGet'); XPS.cfg = r.cfg; XPS.meta = r.meta; XPS.canEdit = !!r.canEdit; XPS.today = r.today || ''; XPS.moon = r.moon || []; xpsRender(); }
+  try { const r = await quietCall('apiXpGet'); XPS.cfg = r.cfg; XPS.meta = r.meta; XPS.canEdit = !!r.canEdit; XPS.doku = !!r.doku; XPS.dokuEnv = r.dokuEnv || ''; XPS.today = r.today || ''; XPS.moon = r.moon || []; xpsRender(); }
   catch (e) { const b = $('xpsBody'); if (b) b.innerHTML = '<span class="text-rose-300">' + esc(ihMsg(e)) + '</span>'; }
 }
 ACTIONS['xps-save'] = async () => {
@@ -23069,7 +23197,7 @@ function hdClick(e) {
   else if (a === 'dprev') hdSetDate(hdShift(-1)); else if (a === 'dnext') hdSetDate(hdShift(1)); else if (a === 'dtoday') hdSetDate(HD.today || todayStr());
   else if (a === 'refresh') hdRefresh(b);
   else if (a === 'print') hdPrint();
-  else if (a === 'ob') obOpen(); else if (a === 'bm') bmOpen(); else if (a === 'upday') bmGoDay(b.dataset.v);
+  else if (a === 'ob') obOpen(); else if (a === 'bm') bmOpen(); else if (a === 'upday') bmGoDay(b.dataset.v); else if (a === 'totday') hdSetDate(b.dataset.v);
   else if (a === 'rm') rmOpen();
   else if (a === 'lane') { HD.lane = b.dataset.v; HD.f = 'all'; hdRender(true); }
   else if (a === 'lanepop') { const k = b.dataset.v; HD.pop = HD.pop || {}; HD.pop[k] = !HD.pop[k]; hdBoardMeta(); }

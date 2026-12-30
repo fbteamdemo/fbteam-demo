@@ -135,7 +135,7 @@ h2{font:600 28px/1.1 var(--serif);margin:0 0 4px}
 @keyframes pu{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(1.6)}}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 .acts a,.acts button{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;min-height:50px;font:700 14px var(--sans);cursor:pointer;padding:6px 8px}
-.acts .full{grid-column:1/-1}.acts .dng{color:var(--bad)}
+.acts .full{grid-column:1/-1}.acts .dng{color:var(--bad)}.acts .pay{background:#f59e0b;border-color:#f59e0b;color:#1c1203;min-height:56px;font-size:16px}
 .hide{display:none!important}
 .foot{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 30px;color:rgba(255,255,255,.8);font-size:12.5px;text-align:center}
 .foot a{color:#fff}
@@ -820,6 +820,7 @@ var XT = {
   xrExp: 'Experience', xrWine: 'Wine pairing', xrYes: 'Yes, for all guests',
   xTitleP: 'Request received', xLeadP: 'Your date is held until {h}. Watch your WhatsApp: we will send your secure payment link shortly.', xTitleC: 'You are all set!', xLeadC: 'Payment received. We cannot wait to welcome you.', xTitleE: 'Your hold has ended', xLeadE: 'We did not receive payment in time, so the date was released. You are welcome to book again.',
   xTitleX: 'Booking cancelled', xLeadX: 'This booking was cancelled.', xTitleD: 'We could not confirm this booking', xLeadD: 'Sorry, we are unable to accommodate this booking.',
+  xPayA: 'Pay in full to confirm. After you tap the button you can pay securely online straight away. Free cancellation up to 24 hours before; within 24 hours the payment is non-refundable.', xL2A: 'So we can send your booking confirmation.', xReqA: 'Reserve and continue to payment', xTitlePA: 'Complete your payment', xLeadPA: 'Your date is held until {h}. Pay now to confirm instantly.', xs2A: 'Pay securely online', xs3A: 'Confirmed instantly', xPayBtn: 'Pay now · {a}', xPayOpen: 'Opening secure payment…', xPayErr: 'We could not open the payment page. Please try again, or message us on WhatsApp.',
   xs1: 'Request received', xs2: 'We send your payment link on WhatsApp', xs3: 'Pay in full to confirm', xbW: 'Awaiting payment', xbC: 'Confirmed & paid', xbE: 'Hold ended', xHold: 'Held until', xTotal: 'Total', xPack: 'Experience', xGuestsK: 'Guests',
   xcText: 'Your held date will be released for other guests.', xPaidNote: 'To change or cancel a paid booking, please message us on WhatsApp.', xWa: 'Hello, I booked {p} (code {c}). Could you please send my payment link?', xPaidTxt: 'Paid', xConfirmedNow: 'Payment received — you are confirmed!', xRefund: 'A refund will be sent to your original payment method.' },
  id: { xkick: 'Tanjung Benoa · Bali', xh1: 'Malam di tepi laut, <em>dibuat untuk Anda</em>', xsub: 'Makan malam bercahaya lilin di atas pasir, hitung mundur tengah malam, meja di jam senja. Pilih pengalaman Anda dan kami tahan tanggalnya.',
@@ -841,6 +842,7 @@ var XT = {
   xrExp: 'Pengalaman', xrWine: 'Wine pairing', xrYes: 'Ya, untuk semua tamu',
   xTitleP: 'Permintaan diterima', xLeadP: 'Tanggal Anda ditahan sampai {h}. Pantau WhatsApp Anda: kami segera mengirim tautan pembayaran yang aman.', xTitleC: 'Semua beres!', xLeadC: 'Pembayaran diterima. Kami tak sabar menyambut Anda.', xTitleE: 'Masa tahan berakhir', xLeadE: 'Kami belum menerima pembayaran tepat waktu, sehingga tanggal dilepas. Silakan pesan lagi.',
   xTitleX: 'Booking dibatalkan', xLeadX: 'Booking ini dibatalkan.', xTitleD: 'Booking belum dapat kami konfirmasi', xLeadD: 'Mohon maaf, kami belum dapat menerima booking ini.',
+  xPayA: 'Bayar penuh untuk konfirmasi. Setelah menekan tombol, Anda bisa langsung membayar dengan aman secara online. Batal gratis sampai 24 jam sebelumnya; kurang dari 24 jam pembayaran tidak dapat dikembalikan.', xL2A: 'Supaya kami dapat mengirim konfirmasi booking.', xReqA: 'Pesan dan lanjut ke pembayaran', xTitlePA: 'Selesaikan pembayaran', xLeadPA: 'Tanggal Anda ditahan sampai {h}. Bayar sekarang untuk konfirmasi seketika.', xs2A: 'Bayar online dengan aman', xs3A: 'Langsung terkonfirmasi', xPayBtn: 'Bayar sekarang · {a}', xPayOpen: 'Membuka halaman pembayaran…', xPayErr: 'Halaman pembayaran belum bisa dibuka. Coba lagi, atau hubungi kami lewat WhatsApp.',
   xs1: 'Permintaan diterima', xs2: 'Kami kirim tautan pembayaran lewat WhatsApp', xs3: 'Bayar penuh untuk konfirmasi', xbW: 'Menunggu pembayaran', xbC: 'Terkonfirmasi & lunas', xbE: 'Masa tahan berakhir', xHold: 'Ditahan sampai', xTotal: 'Total', xPack: 'Pengalaman', xGuestsK: 'Tamu',
   xcText: 'Tanggal yang kami tahan akan dibuka untuk tamu lain.', xPaidNote: 'Untuk mengubah atau membatalkan booking yang sudah dibayar, hubungi kami lewat WhatsApp.', xWa: 'Halo, saya sudah memesan {p} (kode {c}). Mohon kirimkan tautan pembayarannya.', xPaidTxt: 'Lunas', xConfirmedNow: 'Pembayaran diterima — booking Anda terkonfirmasi!', xRefund: 'Pengembalian dana akan dikirim ke metode pembayaran asal.' }
 };
@@ -954,6 +956,7 @@ function xpMode() { return !!xp() && (S.mode === 'home' || S.mode === 'xp' || (S
 function homeMode() { return xp() ? 'home' : 'book'; }
 function idr(n) { return 'IDR ' + String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 function gross(n) { return Math.round(n * (1 + (xp() ? xp().tax : 21) / 100)); }
+function xAutoK(k) { var q = packOf(k); return !!(q && q.pm === 'auto'); }
 function packOf(k) { var a = (xp() && xp().packs) || []; for (var i = 0; i < a.length; i++) if (a[i].k === k) return a[i]; return null; }
 function imgUrl(n) { if (!n) return ''; var b = (xp() && xp().imgBase) || ''; if (!b && /^https?:$/.test(location.protocol) && !/googleusercontent|script\.google/.test(location.hostname)) b = '/img/'; return b ? b + n : ''; }
 function photo(n, cls, pos) { var u = imgUrl(n); if (!u) return null; return el('img', { class: cls || '', src: u, alt: '', loading: 'lazy', style: pos ? 'object-position:' + pos : null, onerror: function () { this.style.display = 'none'; } }); }
@@ -1278,7 +1281,7 @@ function renderXTotals() {
 }
 function renderX2(p) {
   var f = S.f, g = store('sbhGuest'); if (g && !f.name) { try { var j = JSON.parse(g); f.name = j.name || ''; f.phone = j.phone || ''; f.email = j.email || ''; f.nat = j.nat || f.nat || ''; } catch (e) { /* no-op */ } }
-  p.appendChild(el('h2', { text: t('xT2') })); p.appendChild(el('p', { class: 'lead', text: t('xL2') }));
+  p.appendChild(el('h2', { text: t('xT2') })); p.appendChild(el('p', { class: 'lead', text: t(xAutoK(S.x.pk) ? 'xL2A' : 'xL2') }));
   if (xRain(packOf(S.x.pk))) p.appendChild(menuField());
   p.appendChild(field('fName', t('fname'), 'text', f.name, { key: 'name', ac: 'name', max: 60, req: true }));
   p.appendChild(el('div', { class: 'row2' }, [field('fPhone', t('fphone'), 'tel', f.phone, { key: 'phone', ac: 'tel', im: 'tel', ph: '+62', hint: t('phoneH'), max: 24, req: true }), field('fEmail', t('femail'), 'email', f.email, { key: 'email', ac: 'email', im: 'email', hint: t('emailH'), max: 80, req: true })]));
@@ -1312,11 +1315,11 @@ function renderX3(p) {
   p.appendChild(s);
   p.appendChild(el('div', { id: 'xTot' })); renderXTotals();
   if (xRain(pk)) p.appendChild(hhReminder('dinner'));
-  p.appendChild(el('div', { class: 'note info', text: '💬 ' + t('xPay') }));
+  p.appendChild(el('div', { class: 'note info', text: (xAutoK(x.pk) ? '🔒 ' : '💬 ') + t(xAutoK(x.pk) ? 'xPayA' : 'xPay') }));
   var cb = el('input', { type: 'checkbox', id: 'xAgree' }); cb.checked = !!x.agree; cb.addEventListener('change', function () { x.agree = cb.checked; var e = $('subErr'); if (e) e.classList.add('hide'); });
   p.appendChild(el('label', { class: 'xagree' }, [cb, el('span', { text: t('xAgree') })]));
   p.appendChild(el('div', { class: 'note err hide', id: 'subErr' }));
-  p.appendChild(el('div', { class: 'btns' }, [el('button', { type: 'button', class: 'btn ghost', text: t('edit'), onclick: function () { S.x.step = 2; render(); scrollTop(); } }), el('button', { type: 'button', class: 'btn pri', id: 'subBtn', text: t('xReq'), onclick: submitX })]));
+  p.appendChild(el('div', { class: 'btns' }, [el('button', { type: 'button', class: 'btn ghost', text: t('edit'), onclick: function () { S.x.step = 2; render(); scrollTop(); } }), el('button', { type: 'button', class: 'btn pri', id: 'subBtn', text: t(xAutoK(x.pk) ? 'xReqA' : 'xReq'), onclick: submitX })]));
   p.appendChild(el('p', { class: 'fine', text: t('consent') }));
 }
 function submitX() {
@@ -1329,7 +1332,7 @@ function submitX() {
     store('sbhGuest', JSON.stringify({ name: body.name, phone: body.phone, email: body.email, nat: body.nat })); store('sbhLast', JSON.stringify({ c: r.code, t: r.token }));
     vib([30, 60, 30]); applyStatic(); render(); scrollTop(); startPoll();
   }).catch(function (e) {
-    S.busy = false; b.disabled = false; b.textContent = isNet(e) ? t('retry') : t('xReq'); er.textContent = errText(e); er.classList.remove('hide'); vib([20, 40, 20]);
+    S.busy = false; b.disabled = false; b.textContent = isNet(e) ? t('retry') : t(xAutoK(x.pk) ? 'xReqA' : 'xReq'); er.textContent = errText(e); er.classList.remove('hide'); vib([20, 40, 20]);
     if (isTaken(e)) { x.daysKey = ''; x.time = ''; x.step = 1; render(); loadXDays(); var n = $('xArea'); if (n) n.insertBefore(el('div', { class: 'note warn', text: errText(e) }), n.firstChild); }
   });
 }
@@ -1338,11 +1341,12 @@ function renderXpTicket(p) {
   var b = S.bk, x = b.xp, st = b.status, pay = x.pay, paid = pay === 'PAID' || st === 'CONFIRMED';
   var kind = paid ? 'C' : st === 'PENDING' ? 'P' : pay === 'EXPIRED' ? 'E' : st === 'DECLINED' ? 'D' : 'X';
   var hold = String(x.hold || '').slice(11, 16), holdD = String(x.hold || '').slice(0, 10); if (hold && holdD && CFG.today && holdD !== CFG.today) hold = fmtDay(holdD, { day: 'numeric', month: 'short' }) + ' ' + hold;
-  p.appendChild(el('h2', { text: t('xTitle' + kind) })); p.appendChild(el('p', { class: 'lead', text: t('xLead' + kind, { h: hold || '—' }) }));
+  var auto = kind === 'P' && x.pm === 'auto', ky = kind + (auto ? 'A' : '');
+  p.appendChild(el('h2', { text: t('xTitle' + ky) })); p.appendChild(el('p', { class: 'lead', text: t('xLead' + ky, { h: hold || '—' }) }));
   if (kind === 'D' && b.reason) p.appendChild(el('div', { class: 'note warn' }, [el('b', { text: t('declReason') + ': ' }), b.reason]));
   if (pay === 'REFUND' || pay === 'REFUNDED') p.appendChild(el('div', { class: 'note info', text: t('xRefund') }));
   if (kind === 'P') {
-    var ol = el('ol', { class: 'xsteps' }); [['xs1', 'done'], ['xs2', 'now'], ['xs3', '']].forEach(function (s, i) { ol.appendChild(el('li', { class: s[1] }, [el('b', { text: s[1] === 'done' ? '✓' : String(i + 1) }), el('span', { text: t(s[0]) })])); }); p.appendChild(ol);
+    var ol = el('ol', { class: 'xsteps' }); [['xs1', 'done'], [auto ? 'xs2A' : 'xs2', 'now'], [auto ? 'xs3A' : 'xs3', '']].forEach(function (s, i) { ol.appendChild(el('li', { class: s[1] }, [el('b', { text: s[1] === 'done' ? '✓' : String(i + 1) }), el('span', { text: t(s[0]) })])); }); p.appendChild(ol);
   }
   var cls = paid ? 'confirmed' : st === 'PENDING' ? 'pending' : 'cancelled', bt = paid ? t('xbC') : st === 'PENDING' ? t('xbW') : pay === 'EXPIRED' ? t('xbE') : t('bX');
   var cell = function (k, v) { return el('div', null, [el('small', { text: k }), el('b', { text: v })]); };
@@ -1356,11 +1360,24 @@ function renderXpTicket(p) {
   var acts = el('div', { class: 'acts' }), wa = CFG.wa ? 'https://wa.me/' + CFG.wa + '?text=' + encodeURIComponent(t('xWa', { p: x.name, c: b.code })) : '';
   if (paid) { acts.appendChild(el('button', { type: 'button', text: '📅 ' + t('cal'), onclick: function () { downloadIcs(b); } })); acts.appendChild(el('a', { href: gcal(b), target: '_blank', rel: 'noopener', text: '🗓 ' + t('gcal') })); }
   acts.appendChild(el('a', { href: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((CFG.outlet || 'Santai Beach House') + ' ' + (CFG.address || 'Tanjung Benoa Bali')), target: '_blank', rel: 'noopener', text: '📍 ' + t('dir') }));
-  if (wa) acts.appendChild(el('a', { class: kind === 'P' ? 'full wa' : '', href: wa, target: '_blank', rel: 'noopener', text: '💬 ' + t('wa') }));
+  if (auto) acts.insertBefore(el('button', { type: 'button', class: 'full pay', id: 'xPayBtn', text: t('xPayBtn', { a: idr(x.total) }), onclick: xPayGo }), acts.firstChild);
+  if (wa) acts.appendChild(el('a', { class: kind === 'P' && !auto ? 'full wa' : '', href: wa, target: '_blank', rel: 'noopener', text: '💬 ' + t('wa') }));
   if (kind === 'E' || kind === 'X' || kind === 'D') acts.appendChild(el('button', { type: 'button', class: 'full', text: '↻ ' + t('again'), onclick: resetBook }));
   if (kind === 'P') acts.appendChild(el('button', { type: 'button', class: 'full dng', text: t('cancel'), onclick: askCancel }));
   p.appendChild(acts);
+  if (auto) p.appendChild(el('div', { class: 'note err hide', id: 'xPayErr' }));
   if (paid) p.appendChild(el('div', { class: 'fine', text: t('xPaidNote') }));
+}
+/* Mode Otomatis: server membuat halaman bayar DOKU lalu tamu dialihkan ke sana; setelah bayar tamu kembali ke tiket ini dan status berubah sendiri. */
+function xPayGo() {
+  var b = $('xPayBtn'), er = $('xPayErr'); if (!b || b.disabled || !S.bk) return; var lbl = b.textContent; b.disabled = true; b.textContent = t('xPayOpen'); if (er) er.classList.add('hide');
+  call('apiPubXpPay', [S.bk.code, S.bk.token]).then(function (r) {
+    if (r && r.paid) { call('apiPubBookGet', [S.bk.code, S.bk.token]).then(function (g) { g.token = S.bk.token; S.bk = g; render(); }).catch(function () { /* no-op */ }); return; }
+    if (r && /^https:\/\//.test(String(r.url || ''))) { location.href = r.url; return; }
+    throw new Error('x');
+  }).catch(function (e) {
+    b.disabled = false; b.textContent = lbl; if (er) { er.textContent = (e && e.message === 'x') ? t('xPayErr') : (errText(e) || t('xPayErr')); er.classList.remove('hide'); }
+  });
 }
 /* ---------- boot ---------- */
 function stars() { var s = $('stars'), h = ''; for (var i = 0; i < 46; i++) h += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;top:' + (Math.random() * 100).toFixed(1) + '%;animation-delay:' + (Math.random() * 4).toFixed(1) + 's;opacity:' + (Math.random() * .6 + .2).toFixed(2) + '"></i>'; s.innerHTML = h; }
