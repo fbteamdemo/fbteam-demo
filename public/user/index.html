@@ -3028,7 +3028,7 @@ async function logout() { try { if (S.token) await api('apiLogout', S.token); } 
 }
 
 /** Interval auto-refresh (5/10/15 menit) dari server; tampil di footer sidebar dan dipakai penyegaran modul terbuka. */
-const APP_BUILD = '30Dec-1610', APP_BUILD_NO = 202612301610;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
+const APP_BUILD = '30Dec-1830', APP_BUILD_NO = 202612301830;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
 (function () { const v = document.getElementById('loginVer'); if (v) v.textContent = APP_BUILD; const c = document.getElementById('loginCopy'); if (c) { const y = new Date().getFullYear(); c.textContent = '2026' + (y > 2026 ? '\u2013' + y : '') + ' I Putu Ananta Putra Negara'; } })();   // layar login: versi + hak cipta
 /* Deteksi versi baru: lihat checkNewBuild() */   // penanda versi: dipakai untuk memastikan file terbaru sudah aktif (tampil di header, di samping nama resort)
 (function () {   // Login: ukur bagian layar yang BENAR-BENAR terlihat. Di Google Sites iframe aplikasi bisa lebih tinggi dari layar HP sehingga bagian bawah kartu (kotak akun Training) tersembunyi; IntersectionObserver (lintas-origin) memberi area yang terlihat, lalu kartu dipadatkan agar muat di sana. Di APK / jendela penuh hasilnya 0 sehingga tampilan tidak berubah. Murni pengukuran, tanpa touch handler.
@@ -6284,11 +6284,16 @@ function renderDashAch(a, hideMoney) {
   $('dAchMonth').textContent = '— ' + monthLabel(a.ym);
   const money = v => hideMoney || v == null ? '' : nf(v), M = [['🥇', 'text-amber-300', 'border-amber-400/60'], ['🥈', 'text-slate-200', 'border-slate-300/60'], ['🥉', 'text-orange-400', 'border-orange-500/60']];
   if (!a.name) { $('dAchBody').innerHTML = '<p class="text-xs text-slate-500">' + LC(['Belum ada data Best Achievement bulan ini.'], ['No Best Achievement data for this month yet.'], []) + '</p>'; return; }
-  const pnames = [a.name].concat((a.rank || []).map(r => r.name)).filter(Boolean), av = phAvFn(pnames);
+  const pnames = [a.name].concat((a.rank || []).filter(r => r.rev > 0).map(r => r.name)).filter(Boolean), av = phAvFn(pnames);
+  const parts = r => { const p = []; if (r.ev > 0) p.push(['Event', nf(r.ev) + (r.evN ? ' (' + r.evN + ')' : '')]); if (r.w > 0) p.push(['Wine', nf(r.w)]); if (r.s > 0) p.push(['Spirit', nf(r.s)]); if (r.h > 0) p.push(['Shisha', nf(r.h)]); if (r.ob > 0) p.push([ddL('Kode', 'Code'), nf(r.ob)]); return p; };   // komponen bernilai 0 tidak ditampilkan
+  const all = (a.rank || []).filter(r => r.rev > 0), top = all.find(r => r.name === a.name) || null;
   let h = '<div class="flex items-center gap-3 bg-amber-400/10 border border-amber-400/40 rounded-xl px-4 py-3"><i class="fa-solid fa-trophy text-amber-300 text-3xl"></i>' + av(a.name, 56, 3) + '<div class="min-w-0"><div class="text-[10px] uppercase font-bold text-amber-400">Winner ' + esc(monthLabel(a.ym)) + ' ' + wnSrcTag(a.src) + '</div>' +
     '<div class="text-xl font-extrabold text-white break-words">' + esc(a.name) + '</div>' + (money(a.rev) || a.cnt ? '<div class="text-xs text-slate-300">' + (money(a.rev) ? '<b class="text-emerald-300">' + money(a.rev) + '</b>' : '') + (a.cnt ? (money(a.rev) ? ' · ' : '') + a.cnt + ddL(' event', a.cnt > 1 ? ' events' : ' event') : '') + '</div>' : '') + '</div></div>';
-  if ((a.rank || []).length) h += '<div class="mt-3 space-y-2">' + a.rank.map((r, i) => { const m = M[i] || M[2]; return '<div class="border-l-4 ' + m[2] + ' pl-2.5 py-0.5"><div class="flex items-center gap-1.5 flex-wrap"><span class="text-lg leading-none">' + m[0] + '</span>' + av(r.name, 26, 2) + '<span class="font-bold text-white text-[12px] min-w-0 break-words">' + esc(r.name) + '</span><span class="ml-auto font-mono text-[12px] ' + m[1] + '">' + money(r.rev) + '</span></div>' +
-    (hideMoney ? '' : '<div class="text-[10px] text-slate-400 ml-7">Event ' + nf(r.ev) + (r.evN ? ' (' + r.evN + ')' : '') + ' · Wine ' + nf(r.w) + ' · Spirit ' + nf(r.s) + ' · Shisha ' + nf(r.h) + (r.ob > 0 ? ' · ' + ddL('Kode ', 'Code ') + nf(r.ob) : '') + '</div>') + '</div>'; }).join('') + '</div>';
+  if (!hideMoney && top && parts(top).length) h += '<div class="flex flex-wrap gap-2 mt-2" id="dAchSum">' + parts(top).map(x => '<span class="bg-slate-900 rounded-lg px-2.5 py-1.5 text-[12px]"><span class="text-slate-400">' + x[0] + '</span> <b class="text-white">' + x[1] + '</b></span>').join('') + '</div>';
+  if (all.length) h += '<div class="text-[11px] font-bold text-slate-400 mt-3 mb-1.5" id="dAchHead">' + ddL('Sudah menjual bulan ini', 'Sold this month') + ' · ' + all.length + ddL(' staf', ' staff') + '</div><div class="space-y-2" id="dAchList">' + all.map((r, i) => {
+    const m = i < 3 ? M[i] : ['', 'text-slate-300', 'border-slate-600'], pp = hideMoney ? [] : parts(r);
+    return '<div class="border-l-4 ' + m[2] + ' pl-2.5 py-0.5"><div class="flex items-center gap-1.5 flex-wrap">' + (i < 3 ? '<span class="text-lg leading-none">' + m[0] + '</span>' : '<span class="text-[11px] font-bold text-slate-400 w-[18px] text-center">' + (i + 1) + '</span>') + av(r.name, 26, 2) + '<span class="font-bold text-white text-[12px] min-w-0 break-words">' + esc(r.name) + '</span><span class="ml-auto font-mono text-[12px] ' + m[1] + '">' + money(r.rev) + '</span></div>' +
+      (pp.length ? '<div class="text-[10px] text-slate-400 ml-7">' + pp.map(x => x[0] + ' ' + x[1]).join(' · ') + '</div>' : '') + '</div>'; }).join('') + '</div>';
   $('dAchBody').innerHTML = h;
   phNeed(pnames, () => renderDashAch(a, hideMoney));
 }
