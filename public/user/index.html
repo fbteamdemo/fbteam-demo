@@ -325,6 +325,10 @@
   .hdt-bk{display:flex;align-items:baseline;gap:6px}.hdt-bk b{font-size:30px;line-height:1;font-weight:900;color:#fff;font-variant-numeric:tabular-nums}.hdt-bk small{font-size:15px;font-weight:700;color:var(--cl)}
   .hdt-ps{display:flex;flex-wrap:wrap;gap:6px}
   .hdt-p{background:#334155;color:#e2e8f0;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}.hdt-p b{color:#fff}.hdt-p.w{background:#422006;color:#fde68a}
+  .hd-btn.mv{background:#0369a1;color:#fff;border:1px solid #38bdf8}.hd-btn.mv .hd-mvt{margin-left:2px}
+  .mvdays{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}.mvd{flex:1 0 64px;min-width:64px;border:1px solid #334155;border-radius:10px;padding:7px 4px;text-align:center;background:#1e293b;color:#e2e8f0;font-size:12px;cursor:pointer}.mvd b{display:block;font-size:18px;font-weight:700}.mvd.sel{border:2px solid #f59e0b;background:#422006}
+  .mvtag{display:inline-block;border-radius:6px;padding:2px 7px;font-size:11px;font-weight:700;background:#334155;color:#e2e8f0}.mvtag.ok{background:#14532d;color:#bbf7d0}.mvtag.wr{background:#78350f;color:#fde68a}.mvtag.bk{background:#7f1d1d;color:#fecaca}
+  .mvban{margin-top:6px;padding:6px 10px;border-radius:8px;background:#0f172a;border:1px solid #334155;font-size:12px;color:#cbd5e1}.mvban.wr{background:#422006;border-color:#b45309;color:#fde68a}.mvul{margin:8px 0 0;padding-left:18px;font-size:12px;color:#cbd5e1;line-height:1.6;list-style:disc}
   @media (max-width:480px){.hdtot{grid-template-columns:1fr}.hdt-pax b{font-size:54px}}
   @media (prefers-reduced-motion:reduce){.fbx-spin::after{animation-duration:1.8s}.fbx-bad{animation:none}}
   body.fit-pad{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
@@ -2921,7 +2925,7 @@ async function bootAfterAuth(pre) {
 }
 /* Layar loading (bahasa Inggris) HANYA untuk login & buka ulang aplikasi. Refresh / simpan / sinkron memakai indikator tipis seperti semula (tidak menahan layar). */
 const LOAD_STEPS = [[0, 'Verifying account…'], [1800, 'Preparing your data…'], [4500, 'Loading dashboard…'], [9000, 'Almost there — slow connection…']];
-const LOAD_STEPS_DEMO = [[0, 'Verifying account…'], [1800, 'Waking up the demo server…'], [4500, 'Loading demo data…'], [9000, 'Still working. The first load can take up to 15 seconds…']];
+const LOAD_STEPS_DEMO = [[0, 'Verifying account…'], [1800, 'Preparing your data…'], [4500, 'Loading demo data…'], [9000, 'Still working…']];
 let LOAD_T = [], LOAD_LOGIN = false, LOAD_ON = false, LOAD_AT = 0, LOAD_DELAY = null, LOAD_HIDE = null;
 function ovOpen(msg, sub) {
   const o = $('loadOverlay'); if (!o) return;
@@ -3023,7 +3027,7 @@ async function logout() { try { if (S.token) await api('apiLogout', S.token); } 
 }
 
 /** Interval auto-refresh (5/10/15 menit) dari server; tampil di footer sidebar dan dipakai penyegaran modul terbuka. */
-const APP_BUILD = '30Dec-0930', APP_BUILD_NO = 202612300930;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
+const APP_BUILD = '30Dec-1100', APP_BUILD_NO = 202612301100;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
 (function () { const v = document.getElementById('loginVer'); if (v) v.textContent = APP_BUILD; const c = document.getElementById('loginCopy'); if (c) { const y = new Date().getFullYear(); c.textContent = '2026' + (y > 2026 ? '\u2013' + y : '') + ' I Putu Ananta Putra Negara'; } })();   // layar login: versi + hak cipta
 /* Deteksi versi baru: lihat checkNewBuild() */   // penanda versi: dipakai untuk memastikan file terbaru sudah aktif (tampil di header, di samping nama resort)
 (function () {   // Login: ukur bagian layar yang BENAR-BENAR terlihat. Di Google Sites iframe aplikasi bisa lebih tinggi dari layar HP sehingga bagian bawah kartu (kotak akun Training) tersembunyi; IntersectionObserver (lintas-origin) memberi area yang terlihat, lalu kartu dipadatkan agar muat di sana. Di APK / jendela penuh hasilnya 0 sehingga tampilan tidak berubah. Murni pengukuran, tanpa touch handler.
@@ -10520,7 +10524,7 @@ const CHANGES = {
   'cost-auto-every': el => costAutoEvery(el),
   'ev-pay': () => evAutoStatus(),
   'evpay-f': el => { const r = EVPAY[Number(el.dataset.i)]; if (r) { r[el.dataset.k] = el.value; evPayTot(); } },
-  'ev-bar': () => evBarToggle(), 'ev-source': () => evSrcToggle(), 'ev-gtype': () => evGuestToggle(), 'ih-wk-kind': () => ihWkToggle(), 'wk-kind': () => wkToggle(), 'ce-kind': () => ceToggle(), 'pay-meth': () => payMethChange(), 'wk-pay': () => wkToggle(), 'wk-paym': () => wkPayMeth(), 'wk-room': () => wkRoomLookup(), 'wk-parent': () => wkParentType(), 'wk-src': () => { wkToggle(); }, 'bm-kind': () => bmToggle(), 'bm-room': () => bmRoomLookup(), 'bm-date': () => bmDateChange(),
+  'ev-bar': () => evBarToggle(), 'ev-source': () => evSrcToggle(), 'ev-gtype': () => evGuestToggle(), 'ih-wk-kind': () => ihWkToggle(), 'wk-kind': () => wkToggle(), 'ce-kind': () => ceToggle(), 'pay-meth': () => payMethChange(), 'wk-pay': () => wkToggle(), 'wk-paym': () => wkPayMeth(), 'wk-room': () => wkRoomLookup(), 'wk-parent': () => wkParentType(), 'wk-src': () => { wkToggle(); }, 'bm-kind': () => bmToggle(), 'bm-room': () => bmRoomLookup(), 'bm-date': () => bmDateChange(), 'mv-date': () => hdMvCheck(),
   'rck-import': el => rckImport(el), 'sop-render': () => renderSop(), 'agent-render': () => renderAgents(), 'agent-reload': () => agLoadList(), 'st-per': () => agLoadStats(), 'st-load': () => agLoadStats(), 'ctr-tpl': () => ctrTplToggle(), 'ctr-stamp-pick': el => ctrStampPick(el), 'ctr-render': () => renderCtr(), 'hrd-render': el => hrdFlt(el), 'hrd-emp': () => hrdFillEmp(), 'hrd-prq-dup': () => hrdPrqDup(), 'hrd-score': () => hrdScoreSum(),
   'ev-status': () => evAutoStatus(),
   'gc-time': () => LOADERS.reviews(),
@@ -22400,6 +22404,8 @@ function hdCard(it) {
   else if (st === 'Done') btns = '<button class="hd-btn sec" data-hd="st" data-v="Seated" data-undo="1"' + dis + hl('>\uE000Buka kembali\uE001Reopen\uE002</button>');
   else btns = '<button class="hd-btn sec" data-hd="st" data-v="" data-undo="1"' + dis + hl('>\uE000Batalkan No-show\uE001Undo\uE002</button>');
   const payBtn = ed && st !== 'NoShow' && (p.bal > 0 || p.unknown) && !(it.ob && it.ob.xp && it.ob.xp.pay !== 'PAID') ? '<button class="hd-btn pay" data-hd="pay"' + (bz ? ' disabled' : '') + hl('><i class="fa-solid fa-money-bill-wave"></i> \uE000Terima pembayaran\uE001Receive\uE002</button>') : '';
+  const mvOk = HD.canCard && !step && !(it.pending && !it.ob) && !(it.ob && ['PENDING', 'CONFIRMED'].indexOf(it.ob.st) < 0) && !(it.ob && it.ob.xp && ['REFUND', 'VOID', 'EXPIRED'].indexOf(String(it.ob.xp.pay || '')) >= 0);
+  const mvBtn = mvOk ? '<button class="hd-btn mv hd-mv" data-hd="move"' + (bz ? ' disabled' : '') + ' title="' + hm('\uE000Pindah tanggal\uE001Move date\uE002') + '" aria-label="' + hm('\uE000Pindah tanggal\uE001Move date\uE002') + '"><i class="fa-solid fa-calendar-days"></i><span class="hd-mvt"> ' + hm('\uE000Pindah tanggal\uE001Move date\uE002') + '</span></button>' : '';
   const delBtn = ed && it.walkin && !it.ob ? '<button class="hd-btn sec hd-del" data-hd="wdel"' + (bz ? ' disabled' : '') + ' title="' + hm('\uE000Hapus walk-in\uE001Delete walk-in\uE002') + '" aria-label="' + hm('\uE000Hapus walk-in\uE001Delete walk-in\uE002') + '"><i class="fa-solid fa-trash"></i></button>' : '';
   const edBtn = HD.canCard && !it.ob && !it.pending ? '<button class="hd-btn sec hd-ed" data-hd="wedit"' + (bz ? ' disabled' : '') + ' title="' + hm('Ubah kartu tamuEdit guest card') + '" aria-label="' + hm('Ubah kartu tamuEdit guest card') + '"><i class="fa-solid fa-pen"></i></button>' : '';
   const times = [h.arrAt ? hl('\uE000Datang\uE001In\uE002 ') + h.arrAt : '', h.seatAt ? hl('\uE000Duduk\uE001Seated\uE002 ') + h.seatAt : '', h.doneAt ? hl('\uE000Selesai\uE001Done\uE002 ') + h.doneAt : '', h.arrBy && (h.arrAt || st === 'NoShow') ? hl('\uE000oleh\uE001by\uE002 ') + h.arrBy : ''].filter(Boolean).join(' · ');
@@ -22409,7 +22415,7 @@ function hdCard(it) {
     '<div class="hd-pax"><span data-hd-pax="1">' + (step ? hdArrPax(it) + '/' : '') + it.pax + '</span><small>PAX</small></div></div>' +
     '<div class="hd-flags"><span class="hd-flag">' + hst(st) + '</span>' + (it.ob ? '<span class="hd-flag ob">ONLINE</span>' + (it.ob.occ ? '<span class="hd-flag occ">' + esc(obOccLbl(it.ob.occ)) + '</span>' : '') + hdObChips(it) + (it.ob.st === 'PENDING' && !it.ob.xp ? hl('<span class="hd-flag late">Menunggu persetujuanAwaiting approval</span>') : '') : '') + (it.walkin && it.wl ? '<span class="hd-flag wl">WALK-IN' + (it.pe ? ' → ' + esc(hdParentName(it.pe)) : '') + '</span>' : '') + hdWalkChip(it) + (late ? hl('<span class="hd-flag late">\uE000Terlambat\uE001Late\uE002 ') + late + hmnt() + '</span>' : '') + (it.pending ? hl('<span class="hd-flag late">\uE000Menunggu approval\uE001Pending approval\uE002</span>') : '') + (hasDiet ? '<span class="hd-flag diet">⚠ ' + esc(diet.slice(0, 90)) + '</span>' : '') + '</div>' +
     (times ? '<div class="hd-sub">' + esc(times) + '</div>' : '') +
-    hdXpPanel(it) + '<div class="hd-payrow">' + hdPayBadge(it) + payBtn + edBtn + delBtn + '</div>' +
+    hdXpPanel(it) + '<div class="hd-payrow">' + hdPayBadge(it) + payBtn + mvBtn + edBtn + delBtn + '</div>' +
     hl('<div class="hd-row"><div><div class="hd-lbl">\uE000Meja\uE001Table\uE002</div><input class="hd-in hd-tbl" data-hd="tbl" maxlength="24" value="') + esc(h.tbl) + '" placeholder="—"' + dis + '></div>' +
     '<div><div class="hd-lbl">Waiter in charge</div><input class="hd-in hd-wtr" data-hd="waiter" list="hdWtrDl" maxlength="40" value="' + esc(h.waiter || '') + '" placeholder="—"' + dis + '></div>' +
     (step ? hl('<div><div class="hd-lbl">\uE000Pax hadir\uE001Arrived\uE002</div><span class="hd-step"><button data-hd="pm"') + dis + ' aria-label="-">−</button><b>' + hdArrPax(it) + '</b><button data-hd="pp"' + dis + ' aria-label="+">+</button></span></div>' : '') +
@@ -22678,6 +22684,106 @@ async function hdCardEdit(id) {
     } });
   FORM.wk = { date: HD.date, room: '', res: null, parents: parents };
   ceToggle(); evSrcToggle(); gbBind();
+}
+/* ---------- Pindah tanggal: tamu menelepon / minta pindah (Captain, Hostess, role di atasnya). Slot & approval ikut aturan Event Calendar; booking online ikut kapasitas halaman tamu. ---------- */
+const MV = { id: '', seq: 0, st: null, from: '' };
+const MV_WD = { id: ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'], en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] };
+function mvAdd(d, n) { const x = new Date(d + 'T00:00:00'); x.setDate(x.getDate() + n); const p = v => ('0' + v).slice(-2); return x.getFullYear() + '-' + p(x.getMonth() + 1) + '-' + p(x.getDate()); }
+function mvDow(d) { const w = new Date(d + 'T00:00:00').getDay(); return LANG === 'en' ? MV_WD.en[w] : MV_WD.id[w]; }
+function mvDfmt(d) { const dt = new Date(d + 'T00:00:00'); return mvDow(d) + ' ' + dt.getDate() + ' ' + MON3[dt.getMonth()]; }
+function mvTag(k, t) { return '<span class="mvtag ' + k + '">' + esc(t) + '</span>'; }
+function mvStTxt(st, ap) { return st === 'ok' ? hm('\uE000Tersedia\uE001Available\uE002') : st === 'ap' ? (ap ? hm('\uE000FBM langsung\uE001FBM direct\uE002') : hm('\uE000Perlu FBM\uE001Needs FBM\uE002')) : st === 'full' ? hm('\uE000Penuh\uE001Full\uE002') : st === 'blk' ? hm('\uE000Diblok\uE001Blocked\uE002') : ''; }
+function mvMark(d) { const box = $('mvDays'); if (box) box.querySelectorAll('[data-mvd]').forEach(b => b.classList.toggle('sel', b.dataset.mvd === d)); }
+function mvImpacts(it, s) {
+  const o = it.ob, p = it.pay || {}, h = it.h || {}, a = [];
+  if (p.paid > 0 || (o && o.xp && o.xp.pay === 'PAID')) a.push(LC(['Pembayaran ikut pindah (sudah dibayar ', 0, '), tidak perlu bayar lagi.'], ['The payment moves with the booking (', 0, ' already paid); nothing to pay again.'], [idr(p.paid > 0 ? p.paid : (o && o.xp && o.xp.paidAmt) || 0)]));
+  if (o) a.push(hm('\uE000Kode booking dan tautan tamu tetap sama; halaman tamu langsung menampilkan tanggal baru.\uE001The booking code and guest link stay the same; the guest page shows the new date right away.\uE002'));
+  else if (h.tbl || h.waiter) a.push(hm('\uE000Meja dan waiter dikosongkan (meja tanggal baru belum tentu kosong).\uE001Table and waiter are cleared (the table on the new date may not be free).\uE002'));
+  if (h.st === 'NoShow') a.push(hm('\uE000Status No-show dihapus; kartu aktif lagi di tanggal baru.\uE001The No-show status is removed; the card is active again on the new date.\uE002'));
+  if (!o && !it.walkin) a.push(hm('\uE000Event Calendar ikut berubah dan tercatat di riwayat.\uE001The Event Calendar follows and the change is logged.\uE002'));
+  else a.push(hm('\uE000Tercatat di riwayat (Audit Log).\uE001Logged in the Audit Log.\uE002'));
+  if (it.walkin && !o) a.push(hm('\uE000Walk-in tidak melewati aturan slot; Best Achievement ikut tanggal baru.\uE001A walk-in skips the slot rules; Best Achievement follows the new date.\uE002'));
+  return a;
+}
+function mvRender(d, s) {
+  const msg = $('mvMsg'), sub = $('formSubmit'), it = hdItem(MV.id); if (!msg || !sub || !it) return;
+  const bad = ['full', 'blk', 'past', 'err'].indexOf(s.st) >= 0, ap = s.st === 'ap';
+  let head = '';
+  if (s.st === 'ok') head = mvTag('ok', hm('\uE000Tersedia di \uE001Available on \uE002') + mvDfmt(d) + '. ' + (it.ob ? hm('\uE000Kapasitas cukup.\uE001There is enough capacity.\uE002') : hm('\uE000Langsung dipindah.\uE001Moved right away.\uE002')));
+  else if (ap) head = mvTag('wr', (s.canApprove ? hm('\uE000Melewati aturan slot; Anda bisa menyetujui langsung: \uE001Beyond the slot rules; you can approve it directly: \uE002') : hm('\uE000Melewati aturan slot, akan diajukan ke FBM: \uE001Beyond the slot rules, it will be sent to the FBM: \uE002')) + hm(String(s.msg || '')));
+  else if (s.st === 'past') head = mvTag('bk', hm('\uE000Tanggal sudah lewat.\uE001That date has passed.\uE002'));
+  else if (s.st === 'err') head = mvTag('bk', hm('\uE000Gagal memeriksa tanggal. Coba lagi.\uE001Could not check the date. Try again.\uE002'));
+  else head = mvTag('bk', hm(String(s.msg || '')));
+  msg.innerHTML = head + (bad ? '' : '<ul class="mvul">' + mvImpacts(it, s).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>');
+  sub.disabled = bad;
+  sub.className = 'btn ' + (bad ? 'btn-slate' : ap ? 'btn-amber' : 'btn-emerald');
+  sub.textContent = bad ? hm('\uE000Tidak bisa dipindah\uE001Cannot be moved\uE002') : ap && !s.canApprove ? hm('\uE000Ajukan ke FBM untuk \uE001Send to the FBM for \uE002') + mvDfmt(d) : hm('\uE000Pindahkan ke \uE001Move to \uE002') + mvDfmt(d);
+}
+async function hdMvCheck() {
+  const root = $('formFields'), q = n => root && root.querySelector('[data-f="' + n + '"]'), de = q('date'); if (!de || !MV.id) return;
+  const d = de.value, tm = q('time') ? q('time').value : '', msg = $('mvMsg'); const seq = ++MV.seq;
+  mvMark(d);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) { MV.st = null; if (msg) msg.innerHTML = ''; return; }
+  if (msg) msg.innerHTML = mvTag('', hm('\uE000Memeriksa…\uE001Checking…\uE002'));
+  let s; try { s = await quietCall('apiHostMoveCheck', MV.id, d, tm); } catch (e) { s = { st: 'err' }; }
+  if (seq !== MV.seq) return; MV.st = s; mvRender(d, s);
+}
+async function hdMvDays(from) {
+  const box = $('mvDays'); if (!box) return;
+  let r; try { r = await quietCall('apiHostMoveDays', MV.id, from, 7); } catch (e) { box.innerHTML = ''; return; }
+  if (!$('mvDays') || !r || !r.days) return;
+  box.innerHTML = r.days.filter(x => x.st !== 'past').map(x => '<button type="button" class="mvd" data-mvd="' + esc(x.d) + '"><span>' + esc(mvDow(x.d)) + '</span><b>' + mvDnum(x.d) + '</b>' + mvTag(x.st === 'ok' ? 'ok' : x.st === 'ap' ? 'wr' : 'bk', mvStTxt(x.st, r.canApprove)) + '</button>').join('');
+  box.onclick = e => { const b = e.target.closest('[data-mvd]'); if (!b) return; const de = $('formFields').querySelector('[data-f="date"]'); if (de) { de.value = b.dataset.mvd; hdMvCheck(); } };
+  const de = $('formFields').querySelector('[data-f="date"]'); if (de) mvMark(de.value);
+}
+function mvDnum(d) { return Number(d.slice(8, 10)); }
+function mvUndoBar(r, nm) {
+  const c = $('toastContainer'); if (!c) return; const old = c.querySelector('[data-mvbar]'); if (old) old.remove();
+  const t = document.createElement('div'); t.setAttribute('data-mvbar', '1');
+  t.className = 'px-4 py-3 rounded-xl border-2 shadow-2xl text-[13px] font-semibold flex items-center gap-3 flex-wrap pointer-events-auto ' + (r.pending ? 'bg-slate-800 border-amber-500 text-amber-200' : 'bg-emerald-800 border-emerald-400 text-emerald-50');
+  let em = ''; if (r.online && r.mail) em = r.mail === 'OK' ? hm('\uE000 Email terkirim ke tamu.\uE001 Email sent to the guest.\uE002') : /noemail/.test(r.mail) ? hm('\uE000 Tamu tidak punya email.\uE001 The guest has no email.\uE002') : /training/.test(r.mail) ? hm('\uE000 Email tidak dikirim di versi Training.\uE001 No email is sent in the Training version.\uE002') : hm('\uE000 Email gagal terkirim.\uE001 The email could not be sent.\uE002');
+  t.innerHTML = '<i class="fa-solid fa-calendar-check text-xl shrink-0"></i><span class="min-w-0 break-words" data-mvt></span><button type="button" class="btn btn-slate text-xs py-1.5 px-3 shrink-0" data-mvo="go"></button><button type="button" class="btn btn-amber text-xs py-1.5 px-3 shrink-0" data-mvo="undo"></button>';
+  t.querySelector('[data-mvt]').textContent = (r.pending ? LC([0, ' → ', 1, ': diajukan ke FBM.'], [0, ' → ', 1, ': sent to the FBM.'], [nm, mvDfmt(r.to)]) : LC([0, ' dipindah ke ', 1, '.'], [0, ' moved to ', 1, '.'], [nm, mvDfmt(r.to)])) + em;
+  t.querySelector('[data-mvo="go"]').textContent = hm('\uE000Lihat\uE001View\uE002'); t.querySelector('[data-mvo="undo"]').textContent = 'Undo';
+  const done = () => { try { t.remove(); } catch (x) { /* senyap */ } };
+  t.querySelector('[data-mvo="go"]').onclick = () => { done(); hdSetDate(r.to); };
+  t.querySelector('[data-mvo="undo"]').onclick = async ev => {
+    const b = ev.currentTarget; b.disabled = true; b.textContent = '…';
+    try { await quietCall('apiHostMoveUndo', r.tok); done(); HD.stamp = ''; HD.fv = ''; if (HD.date !== r.from) await hdSetDate(r.from); else { await hdFetch(true); hdRender(true); } htoast(LC(['Dikembalikan ke ', 0, '.'], ['Restored to ', 0, '.'], [mvDfmt(r.from)]), 'success'); }
+    catch (e) { b.disabled = false; b.textContent = 'Undo'; htoast(hdMsg(e), 'error'); }
+  };
+  c.appendChild(t); setTimeout(done, 15000);
+}
+async function hdMove(id) {
+  const it = hdItem(id); if (!it || HD.pend[id]) return;
+  if (!HD.canCard) { htoast(hm('\uE000Hanya Captain, Hostess dan role di atas Captain yang boleh memindahkan tamu.\uE001Only Captain, Hostess and roles above Captain may move a guest.\uE002'), 'error'); return; }
+  const o = it.ob, on = !!o, nm = String(it.guest || it.name || ''), td = HD.today || todayStr(), mailOk = on && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(o.email || ''));
+  const base = it.date > td ? it.date : td, def = mvAdd(it.date, 1) >= td ? mvAdd(it.date, 1) : td; MV.id = id; MV.st = null; MV.from = mvAdd(base, it.date >= td ? 1 : 0);
+  let note = '';
+  if (it.h.st === 'NoShow') note = '<div class="mvban wr">' + esc(hm('\uE000Kartu ini No-show. Dipindah = diaktifkan kembali sebagai Belum datang di tanggal baru.\uE001This card is a No-show. Moving it reactivates it as Not arrived on the new date.\uE002')) + '</div>';
+  else if (on) note = '<div class="mvban">' + esc(hm('\uE000Booking online\uE001Online booking\uE002')) + ' · ' + esc(o.code || (o.xp && o.xp.code) || '') + (o.xp && o.xp.pay === 'PAID' ? ' · Paid' : '') + '</div>';
+  else if (it.walkin) note = '<div class="mvban wr">' + esc(hm('\uE000Walk-in dicatat saat tamu sudah di tempat. Pindah tanggal dipakai untuk koreksi salah tanggal.\uE001A walk-in is recorded when the guest is already here. Moving the date is meant to fix a wrong date.\uE002')) + '</div>';
+  openForm({ noEnter: 1, cancelLabel: hl('\uE000Batal\uE001Cancel\uE002'), title: hl('\uE000Pindah tanggal\uE001Move date\uE002'), submitLabel: hl('\uE000Pindahkan\uE001Move\uE002'), btn: 'btn-emerald', wide: true,
+    values: { date: def, time: it.time || '', reason: 'tel', note: '', mail: 'Y' },
+    fields: [
+      { type: 'html', name: 'mvInfo', html: '<div class="hd-ro" style="background:#1e293b;border-color:#334155;color:#e2e8f0"><b>' + esc(nm) + '</b> · ' + esc(it.pax) + ' pax · ' + esc(it.time || '') + ' · ' + esc(mvDfmt(it.date)) + (it.evType ? ' · ' + esc(evTypeName(it.evType) || it.evType) : '') + '</div>' + note },
+      { type: 'html', name: 'mvDaysH', html: '<div class="mvdays" id="mvDays" role="group" aria-label="' + esc(hm('\uE000Pilih tanggal\uE001Pick a date\uE002')) + '"></div>' },
+      { name: 'date', label: hl('\uE000Tanggal baru\uE001New date\uE002'), type: 'date', req: true, change: 'mv-date' },
+      ...(on ? [] : [{ name: 'time', label: hl('\uE000Jam\uE001Time\uE002'), type: 'time', change: 'mv-date' }]),
+      { name: 'reason', label: hl('\uE000Alasan\uE001Reason\uE002'), type: 'select', options: [{ v: 'tel', l: hl('\uE000Tamu telepon\uE001Guest called\uE002') }, { v: 'direct', l: hl('\uE000Tamu minta (langsung)\uE001Guest asked (in person)\uE002') }, { v: 'ops', l: hl('\uE000Operasional\uE001Operations\uE002') }, { v: 'wx', l: hl('\uE000Cuaca\uE001Weather\uE002') }, { v: 'other', l: hl('\uE000Lainnya\uE001Other\uE002') }] },
+      { name: 'note', label: hl('\uE000Catatan (opsional)\uE001Note (optional)\uE002'), max: 120 },
+      ...(mailOk ? [{ name: 'mail', label: hl('\uE000Kirim email tanggal baru ke tamu\uE001Email the new date to the guest\uE002'), type: 'select', options: [{ v: 'Y', l: hl('\uE000Ya, kirim\uE001Yes, send\uE002') }, { v: 'N', l: hl('\uE000Tidak (sudah dikabari)\uE001No (already told)\uE002') }] }] : []),
+      { type: 'html', name: 'mvMsgH', html: '<div id="mvMsg" aria-live="polite" aria-atomic="true"></div>' }],
+    onSubmit: async f => {
+      const d = String(f.date || ''); if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) throw new Error(hl('\uE000Pilih tanggal baru.\uE001Pick the new date.\uE002'));
+      if (MV.st && ['full', 'blk', 'past', 'err'].indexOf(MV.st.st) >= 0) throw new Error(hm(String(MV.st.msg || '\uE000Tanggal ini tidak bisa dipakai.\uE001This date cannot be used.\uE002')));
+      const RL = { tel: 'Tamu telepon', direct: 'Tamu minta (langsung)', ops: 'Operasional', wx: 'Cuaca', other: 'Lainnya' };
+      const r = await call('apiHostMoveDate', { id: id, date: d, time: on ? '' : (f.time || ''), reason: RL[f.reason] || 'Tamu telepon', note: f.note || '', mail: f.mail || 'Y' }); if (!r || !r.ok) return;
+      if (r.to !== HD.date) { HD.items = HD.items.filter(x => x.id !== id); if (HD.sel === id) HD.sel = ''; }
+      HD.stamp = ''; HD.fv = ''; HD.saveDone = Date.now(); hdRender(true); hdFetch(true).then(() => hdRender(true)).catch(() => { });
+      mvUndoBar(r, nm);
+    } });
+  hdMvDays(MV.from); hdMvCheck();
 }
 /** Tombol "No-show / Cancel": No-show = tamu tidak datang (status kartu); Cancel = reservasi dibatalkan (keluar dari Hostess Desk & Event Calendar, alasan wajib). Akun tanpa hak Cancel hanya melihat konfirmasi No-show. */
 function hdNsCancel(id) {
@@ -23214,6 +23320,7 @@ function hdClick(e) {
   else if (a === 'xpundo') confirmBox(hm('\uE000Batalkan status Paid? Booking kembali menunggu pembayaran.\uE001Undo the paid status? The booking goes back to awaiting payment.\uE002'), hl('\uE000Ya, batalkan Paid\uE001Yes, undo paid\uE002'), hl('\uE000Batal\uE001Cancel\uE002')).then(ok => { if (ok) hdXpRun(id, 'undo', {}, x => { x.ob.st = 'PENDING'; x.ob.xp.pay = 'WAIT'; x.evStatus = 'Tentative'; x.payStatus = 'Unpaid'; if (x.pay) { x.pay.paid = 0; x.pay.bal = x.pay.total; } }); });
   else if (a === 'wdel') hdWalkDel(id);
   else if (a === 'wedit') hdCardEdit(id);
+  else if (a === 'move') hdMove(id);
   else if (a === 'pay') hdPayForm(id);
   else if (a === 'st') {
     const it = hdItem(id), v = b.dataset.v; if (!it) return;
@@ -26878,7 +26985,6 @@ function trainingUi(t) {
     '<p class="mb-1.5 font-bold" style="color:#fff">Pilih peran untuk mencoba. Bebas mengisi dan mengubah data contoh.Pick a role to try it. Feel free to enter and change the sample data.</p>' +
     '<div class="grid grid-cols-2 gap-2">' + (TRAINING.peek ? '<button type="button" id="peekBtn" class="rounded-lg py-2.5 px-2 text-xs font-extrabold text-center" style="background:#16a34a;color:#fff;border:1px solid #4ade80"><i class="fa-solid fa-eye"></i> Tamu (lihat-saja)Guest (view only)</button>' : '') +
     (TRAINING.accounts || []).filter(a => a.id !== 'demo.tamu').map(a => '<button type="button" class="btn btn-slate text-xs py-2.5 px-2 font-bold justify-center text-center" data-tracc="' + esc(a.id) + '" data-trpwd="' + esc(a.pwd) + '">' + esc(a.role) + '</button>').join('') + '</div>' +
-    '<p class="mt-2 text-slate-400">Setelah memilih, tunggu sekitar 5-10 detik: server demo sedang menyiapkan data.After you pick, please wait about 5-10 seconds while the demo server prepares the data.</p>' +
     (TRAINING.cta ? '<a id="peekCtaLogin" class="block w-full mt-2 rounded-lg py-2 px-3 text-center text-xs font-bold" style="background:rgba(250,204,21,.15);color:#fde68a;border:1px solid rgba(250,204,21,.5)" target="_blank" rel="noopener" href="' + esc(TRAINING.cta) + '">Tertarik memakai di hotel Anda? Pesan / tanya di siniInterested in using it at your hotel? Order / ask here →</a>' : '') +
     '<p class="mt-2 text-slate-400">Password semua akun:Password for every account: <b class="text-white">' + esc((TRAINING.accounts && TRAINING.accounts[0] && TRAINING.accounts[0].pwd) || '') + '</b></p>';
   const pk = $('peekBtn'); if (pk) pk.onclick = () => demoPeek();
@@ -26897,7 +27003,7 @@ async function demoPeek() {
     S.token = r.token; setTok(r.token);
     const ok = await bootAfterAuth(r && r.boot);
     if (!ok) return;
-    toast(LC(['Mode lihat-saja: silakan jelajahi semua menu. Ingin mengisi data sendiri? Keluar, lalu pilih akun Manager.'], ['View-only mode: feel free to explore every menu. Want to enter data yourself? Log out, then pick the Manager account.'], []), 'success');
+    toast(LC(['Mode lihat-saja: ini enam menu pilihan. Ingin semua menu dan mengisi data sendiri? Keluar, lalu pilih akun Manager.'], ['View-only mode: these are six featured menus. Want every menu and to enter data yourself? Log out, then pick the Manager account.'], []), 'success');
     await afterLogin();
   } catch (err) { loadHide(); loginErrSet(err.message); }
   finally { if (b) b.disabled = false; }
