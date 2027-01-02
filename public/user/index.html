@@ -923,7 +923,7 @@ table :is(td,th).text-right + :is(td,th):not(.text-right):not([class*="px-"]):no
 .hd-card.late{box-shadow:0 0 0 2px #f59e0b inset}
 .hd-top{display:flex;align-items:flex-start;gap:10px}.hd-time{font-family:ui-monospace,monospace;font-weight:900;font-size:15px;color:#fcd34d;background:#0f172a;border-radius:8px;padding:2px 8px}
 .hd-guest{font-size:19px;font-weight:800;color:#fff;line-height:1.15;word-break:break-word}.hd-sub{font-size:12px;color:#94a3b8;line-height:1.3;word-break:break-word}
-.hd-pax{margin-left:auto;text-align:right;font-weight:900;color:#fcd34d;font-size:26px;line-height:1}.hd-pax small{display:block;font-size:10px;color:#94a3b8;font-weight:700}
+.hd-pax{margin-left:auto;text-align:right;font-weight:900;color:#fcd34d;font-size:26px;line-height:1}.hd-pax small{display:block;font-size:10px;color:#94a3b8;font-weight:700}.hd-pd{display:block;font-style:normal;font-size:13px;font-weight:900;line-height:1.2;margin-top:3px}.hd-pd:empty{display:none}.hd-pd.up{color:#fbbf24}.hd-pd.dn{color:#7dd3fc}
 .hd-flags{display:flex;flex-wrap:wrap;gap:6px}.hd-flag{font-size:12px;font-weight:800;border-radius:8px;padding:3px 8px;background:#0f172a;border:1px solid #475569;color:#e2e8f0}
 .hd-flag.diet{background:#4c0519;border-color:#be123c;color:#fecdd3}.hd-flag.late{background:#78350f;border-color:#f59e0b;color:#fde68a}
 .xp-box{background:#0b1220;border:1px solid #475569;border-radius:12px;padding:8px 10px;margin:6px 0;display:grid;gap:6px}.xp-h{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;color:#f1f5f9}.xp-st{font-size:10px;font-weight:900;border-radius:999px;padding:2px 9px;border:1px solid}.xp-st.wait{background:#78350f;border-color:#f59e0b;color:#fde68a}.xp-st.ok{background:#064e3b;border-color:#10b981;color:#a7f3d0}.xp-st.bad{background:#4c0519;border-color:#be123c;color:#fecdd3}
@@ -3029,7 +3029,7 @@ async function logout() { try { if (S.token) await api('apiLogout', S.token); } 
 }
 
 /** Interval auto-refresh (5/10/15 menit) dari server; tampil di footer sidebar dan dipakai penyegaran modul terbuka. */
-const APP_BUILD = '01Jan-1610', APP_BUILD_NO = 202701011610;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
+const APP_BUILD = '02Jan-2050', APP_BUILD_NO = 202701022050;   // APP_BUILD_NO harus sama dengan BUILD_NO_ di Code.gs; naikkan keduanya di setiap rilis
 (function () { const v = document.getElementById('loginVer'); if (v) v.textContent = APP_BUILD; const c = document.getElementById('loginCopy'); if (c) { const y = new Date().getFullYear(); c.textContent = '2026' + (y > 2026 ? '\u2013' + y : '') + ' I Putu Ananta Putra Negara'; } })();   // layar login: versi + hak cipta
 /* Deteksi versi baru: lihat checkNewBuild() */   // penanda versi: dipakai untuk memastikan file terbaru sudah aktif (tampil di header, di samping nama resort)
 (function () {   // Login: ukur bagian layar yang BENAR-BENAR terlihat. Di Google Sites iframe aplikasi bisa lebih tinggi dari layar HP sehingga bagian bawah kartu (kotak akun Training) tersembunyi; IntersectionObserver (lintas-origin) memberi area yang terlihat, lalu kartu dipadatkan agar muat di sana. Di APK / jendela penuh hasilnya 0 sehingga tampilan tidak berubah. Murni pengukuran, tanpa touch handler.
@@ -22019,7 +22019,11 @@ function hdWaitMin(it) { if (it.h.st !== 'Arrived' || HD.date !== HD.today) retu
 const hdIsQueue = it => hdActive(it) && it.h.st === 'Arrived' && !hdTblList(it.h.tbl).length;
 const hdQueue = () => HD.items.filter(hdIsQueue).sort((a, b) => String(a.h.arrAt || '').localeCompare(String(b.h.arrAt || '')) || String(a.time || '').localeCompare(String(b.time || '')));
 function hdLateMin(it) { if (it.h.st || !HD.date || HD.date !== HD.today) return 0; const m = hdMin(it.time); if (m == null) return 0; const d = hdNowMin() - m; return d >= HD_LATE_MIN ? d : 0; }
-const hdArrPax = it => it.h.arrPax == null ? it.pax : it.h.arrPax;
+/** Pax hadir: 0 / kosong = belum diubah hostes, pakai pax booking (database menyimpan kosong sebagai 0, jadi 0 tidak boleh dianggap "0 tamu hadir"). */
+const hdArrPax = it => Number(it.h.arrPax) > 0 ? Number(it.h.arrPax) : it.pax;
+/** Tanda selisih pax hadir vs booking (+1 / −1); kosong bila sama. */
+function hdPdSet(el, it) { const d = hdArrPax(it) - it.pax; el.textContent = d ? (d > 0 ? '+' : '\u2212') + Math.abs(d) : ''; el.className = 'hd-pd' + (d > 0 ? ' up' : d < 0 ? ' dn' : ''); el.title = d ? hm('\uE000Pax hadir berbeda dari booking\uE001Arrived pax differs from the booking\uE002') : ''; }
+const hdPdHtml = it => { const d = hdArrPax(it) - it.pax; return '<em class="' + 'hd-pd' + (d > 0 ? ' up' : d < 0 ? ' dn' : '') + '" data-hd-pd="1" title="' + (d ? esc(hm('\uE000Pax hadir berbeda dari booking\uE001Arrived pax differs from the booking\uE002')) : '') + '">' + (d ? (d > 0 ? '+' : '\u2212') + Math.abs(d) : '') + '</em>'; };
 const hdPayState = it => { const p = it.pay; if (p.unknown) return 'unk'; if (p.bal > 0) return p.paid > 0 ? 'part' : 'no'; return (p.src === 'invoice' || it.payStatus === 'Paid') && p.total > 0 ? 'ok' : (p.total > 0 ? 'ok' : 'unk0'); };
 function hdMsg(e) { return hm(String((e && e.message) || e || '').replace(/^(Error|Exception):\s*/, '')); }
 
@@ -22553,7 +22557,7 @@ function hdCard(it) {
   return '<div class="hd-card st-' + (st || 'None') + (late ? ' late' : '') + '" data-id="' + esc(it.id) + '">' +
     '<div class="hd-top"><span class="hd-time">' + esc(it.time || '--:--') + '</span><div style="min-width:0"><div class="hd-guest">' + esc(it.guest || it.name) + '</div>' +
     '<div class="hd-sub">' + esc(it.name) + (it.evType && !(it.walkin && it.evType === 'EVN') ? ' · ' + esc(evTypeName(it.evType) || it.evType) : '') + (it.agent ? ' · ' + esc(it.agent) : '') + (it.gType ? ' · <span class="hd-gt ' + (it.gType === 'IH' ? 'ih' : 'os') + '">' + (it.gType === 'IH' ? 'INHOUSE ' + esc(it.room) : 'OUTSIDER') + '</span>' : '') + '</div>' + hdGuestLine(it) + '</div>' +
-    '<div class="hd-pax"><span data-hd-pax="1">' + (step ? hdArrPax(it) + '/' : '') + it.pax + '</span><small>PAX</small></div></div>' +
+    '<div class="hd-pax"><span data-hd-pax="1">' + (step ? hdArrPax(it) + '/' : '') + it.pax + '</span><small>PAX</small>' + (step ? hdPdHtml(it) : '') + '</div></div>' +
     '<div class="hd-flags"><span class="hd-flag">' + hst(st) + '</span>' + (it.ob ? '<span class="hd-flag ob">ONLINE</span>' + (it.ob.occ ? '<span class="hd-flag occ">' + esc(obOccLbl(it.ob.occ)) + '</span>' : '') + hdObChips(it) + (it.ob.st === 'PENDING' && !it.ob.xp ? hl('<span class="hd-flag late">Menunggu persetujuanAwaiting approval</span>') : '') : '') + (it.walkin && it.wl ? '<span class="hd-flag wl">WALK-IN' + (it.pe ? ' → ' + esc(hdParentName(it.pe)) : '') + '</span>' : '') + hdWalkChip(it) + (late ? hl('<span class="hd-flag late">\uE000Terlambat\uE001Late\uE002 ') + late + hmnt() + '</span>' : '') + (it.pending ? hl('<span class="hd-flag late">\uE000Menunggu approval\uE001Pending approval\uE002</span>') : '') + (hasDiet ? '<span class="hd-flag diet">⚠ ' + esc(diet.slice(0, 90)) + '</span>' : '') + '</div>' +
     (times ? '<div class="hd-sub">' + esc(times) + '</div>' : '') +
     hdXpPanel(it) + '<div class="hd-payrow">' + hdPayBadge(it) + payBtn + mvBtn + edBtn + delBtn + '</div>' +
@@ -22614,9 +22618,9 @@ function hdOptApply(it, patch) {
     const st = patch.st || '';
     if (st !== (h.st || '')) {
       const t = hdNowHM(), u = S.user.name;
-      if (st === 'Arrived') { h.arrAt = t; h.arrBy = u; h.seatAt = ''; h.doneAt = ''; if (h.arrPax == null) h.arrPax = it.pax; }
-      else if (st === 'Seated') { if (!h.arrAt) { h.arrAt = t; h.arrBy = u; } if (h.arrPax == null) h.arrPax = it.pax; h.seatAt = t; h.doneAt = ''; }
-      else if (st === 'Done') { if (!h.arrAt) { h.arrAt = t; h.arrBy = u; } h.doneAt = t; }
+      if (st === 'Arrived') { h.arrAt = t; h.arrBy = u; h.seatAt = ''; h.doneAt = ''; if (!(Number(h.arrPax) > 0)) h.arrPax = it.pax; }
+      else if (st === 'Seated') { if (!h.arrAt) { h.arrAt = t; h.arrBy = u; } if (!(Number(h.arrPax) > 0)) h.arrPax = it.pax; h.seatAt = t; h.doneAt = ''; }
+      else if (st === 'Done') { if (!h.arrAt) { h.arrAt = t; h.arrBy = u; } if (!(Number(h.arrPax) > 0)) h.arrPax = it.pax; h.doneAt = t; }
       else if (st === 'NoShow') { h.arrAt = ''; h.seatAt = ''; h.doneAt = ''; h.arrBy = u; }
       else { h.arrAt = ''; h.seatAt = ''; h.doneAt = ''; h.arrBy = ''; }
       h.st = st; if (st === 'Arrived' || st === 'Seated' || st === 'Done') it.evStatus = 'Definite';
@@ -23481,8 +23485,8 @@ function hdClick(e) {
     if (v === 'NoShow') { confirmBox(HD_EN ? 'Mark ' + (it.guest || it.name) + ' as no-show?' : LC(['Tandai ', 0, ' sebagai No-show?'], ['Mark ', 0, ' as no-show?'], [(it.guest || it.name)]), 'No-show', hl('\uE000Batal\uE001Cancel\uE002')).then(ok => { if (ok) { hdSave(id, { st: v }); hdFreedSheet(had); } }); return; }
     hdSave(id, { st: v }); if (v === 'Done') hdFreedSheet(had);
   } else if (a === 'pm' || a === 'pp') {
-    const it = hdItem(id); if (!it) return; const n = Math.max(0, Math.min(9999, hdArrPax(it) + (a === 'pp' ? 1 : -1))); it.h.arrPax = n;
-    const bEl = card.querySelector('.hd-step b'); if (bEl) bEl.textContent = n; const pe = card.querySelector('[data-hd-pax]'); if (pe) pe.textContent = n + '/' + it.pax;
+    const it = hdItem(id); if (!it) return; const n = Math.max(1, Math.min(9999, hdArrPax(it) + (a === 'pp' ? 1 : -1))); it.h.arrPax = n;
+    const bEl = card.querySelector('.hd-step b'); if (bEl) bEl.textContent = n; const pe = card.querySelector('[data-hd-pax]'); if (pe) pe.textContent = n + '/' + it.pax; const pd = card.querySelector('[data-hd-pd]'); if (pd) hdPdSet(pd, it);
     clearTimeout(HD.paxT[id]); HD.paxT[id] = setTimeout(() => { delete HD.paxT[id]; hdSave(id, { arrPax: it.h.arrPax }); }, 700);
   }
 }
