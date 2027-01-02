@@ -623,6 +623,9 @@
   .pk-badge{position:absolute;top:-12px;left:24px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;font-weight:700;color:#17130B;background:linear-gradient(180deg,var(--gold-2),var(--gold));border-radius:999px;padding:5px 12px}
   .pk h3{font-family:var(--serif);font-size:28px;font-weight:500;margin:0;letter-spacing:-.01em}
   .pk .tg{margin:0;font-size:14px;color:var(--muted);line-height:1.6}
+  .pk-promo{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--muted)}
+  .pk-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;font-weight:700;text-transform:uppercase;color:#17130B;background:linear-gradient(180deg,var(--gold-2),var(--gold));border-radius:999px;padding:5px 11px}
+  .pk-was{color:var(--dim);text-decoration:line-through;font-size:15px}
   .pk-price{font-family:var(--serif);font-size:38px;font-weight:500;letter-spacing:-.02em;color:var(--gold-2);line-height:1.05}
   .pk .stg,.pk .mo{margin:0;font-size:13px;color:var(--dim);line-height:1.55}
   .pk .mo{color:var(--muted)}
@@ -1831,6 +1834,17 @@
       var q = function (x) { return card.querySelector(x); };
       q("h3").textContent = p.name;
       q(".tg").textContent = p.tagline;
+      var oldp = card.querySelector(".pk-promo"); if (oldp) oldp.remove();
+      if (p.promo) {
+        var pr = document.createElement("div"); pr.className = "pk-promo";
+        var tg = document.createElement("span"); tg.className = "pk-tag"; tg.textContent = p.promo.label; pr.appendChild(tg);
+        var ws = document.createElement("s"); ws.className = "pk-was"; ws.textContent = rp(p.normalTotal); pr.appendChild(ws);
+        if (p.promo.until) {
+          var ud = p.promo.until.split("-"), dt2 = new Date(Number(ud[0]), Number(ud[1]) - 1, Number(ud[2]));
+          var us = document.createElement("span"); us.textContent = "Valid until " + dt2.toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric" }); pr.appendChild(us);
+        }
+        q(".pk-price").parentNode.insertBefore(pr, q(".pk-price"));
+      }
       q(".pk-price").textContent = rp(p.total);
       q(".stg").textContent = "Paid in 3 stages: " + p.stages.map(rp).join(" + ");
       q(".mo").textContent = p.monthly > 0 ? "Monthly fee " + rp(p.monthly) + ", starting from month " + p.monthlyFrom + "." : "No monthly fee.";
