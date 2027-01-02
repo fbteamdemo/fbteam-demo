@@ -6,6 +6,8 @@
 <title>ML Suite for F&amp;B — Dashboard Operasional Food &amp; Beverage untuk Hotel</title>
 <meta name="description" content="Dashboard operasional F&B untuk hotel: revenue per outlet, audit kualitas, BEO, roster, par stock, dan biaya laundry. Coba demo interaktifnya langsung di halaman ini — tim IT kami bantu pasang di hotel Anda.">
 <meta name="theme-color" content="#070708">
+<link rel="alternate" hreflang="id" href="https://fbteam-demo.pages.dev/jual/">
+<link rel="alternate" hreflang="en" href="https://fbteam-demo.pages.dev/jual/en/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -86,6 +88,11 @@
   .nav-links a{transition:color .2s}
   .nav-links a:hover{color:var(--text)}
   .nav-cta{display:flex;align-items:center;gap:14px}
+  .lang{display:inline-flex;border:1px solid var(--line-2);border-radius:999px;overflow:hidden;flex:none}
+  .lang a{display:inline-block;padding:9px 12px;min-width:40px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted);text-decoration:none}
+  .lang a[aria-current=true]{background:var(--gold);color:#17130B}
+  @media (max-width:420px){.nav-cta .btn-gold{display:none}.nav{gap:10px}}
+  @media (max-width:360px){.lang a{padding:8px 7px;min-width:30px}.nav-cta{gap:8px}.brand-text b{white-space:nowrap}.nav-toggle{width:38px;height:38px}}
   .nav-toggle{
     display:none;width:42px;height:42px;border:1px solid var(--line-2);border-radius:10px;
     background:transparent;cursor:pointer;place-items:center;
@@ -733,6 +740,7 @@
       <a href="#faq">FAQ</a>
     </nav>
     <div class="nav-cta">
+      <div class="lang" role="group" aria-label="Bahasa / Language"><a href="/jual/" hreflang="id" lang="id" aria-current="true">ID</a><a href="/jual/en/" hreflang="en" lang="en">EN</a></div>
       <a href="#paket" class="btn btn-ghost btn-sm">Pilih Paket</a>
       <a href="#demo" class="btn btn-gold btn-sm">Coba Demo</a>
       <button class="nav-toggle" type="button" id="navToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>

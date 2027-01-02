@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5, user-scalable=yes">
+<title>About the creator | ML Suite for F&amp;B</title>
+<meta name="description" content="Who is behind ML Suite for F&B: a hotel F&B Manager in Bali. The core formulas are written openly with worked examples, along with proof of copyright.">
+<meta name="theme-color" content="#070708">
+<link rel="alternate" hreflang="id" href="https://fbteam-demo.pages.dev/tentang/">
+<link rel="alternate" hreflang="en" href="https://fbteam-demo.pages.dev/tentang/en/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070708;--card:#0F0F12;--card2:#14141A;--line:rgba(255,255,255,.075);--line2:rgba(255,255,255,.16);--text:#F5F3EE;--muted:#A6A39B;--dim:#7C7A73;--gold:#F2A33C;--gold2:#FFC46B;--green:#3FD68B;
+--serif:"Fraunces","Iowan Old Style",Palatino,Georgia,serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--max:1040px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+::selection{background:var(--gold);color:#17130B}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:999px;border:1px solid transparent;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#17130B;box-shadow:0 14px 34px -14px rgba(242,163,60,.65)}
+.btn-gold:hover{transform:translateY(-2px)}
+.btn-ghost{border-color:var(--line2);background:rgba(255,255,255,.02)}
+.btn-ghost:hover{background:rgba(255,255,255,.06)}
+.btn-sm{padding:10px 18px;font-size:14px}
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(7,7,8,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.brand{font-weight:800;letter-spacing:.14em;font-size:13px;text-decoration:none;color:var(--gold)}
+.brand small{display:block;font-weight:600;letter-spacing:.2em;font-size:10px;color:var(--muted)}
+.links{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+.links a{text-decoration:none}.links a:hover{color:var(--text)}
+.cta{display:flex;gap:10px;align-items:center}
+.lang{display:inline-flex;border:1px solid var(--line2);border-radius:999px;overflow:hidden}
+.lang a{display:inline-block;padding:9px 13px;min-width:42px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted);text-decoration:none}
+.lang a[aria-current=true]{background:var(--gold);color:#17130B}
+@media (max-width:760px){.links{display:none}.cta .btn-ghost{display:none}}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-height:1.12;margin:0}
+h1{font-size:clamp(34px,6vw,60px)}h1 em{font-style:italic;color:var(--gold2)}
+h2{font-size:clamp(28px,4vw,40px)}
+h3{font-size:22px}
+.hero{padding:132px 0 56px}
+.hero-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:48px;align-items:center}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr;gap:32px}.hero{padding-top:112px}}
+.lede{color:var(--muted);font-size:18px;max-width:640px;margin:18px 0 26px}
+.who{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.mono-badge{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:24px;font-weight:600;color:#17130B;background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.who b{display:block;font-size:17px}.who span{color:var(--muted);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+@media (max-width:640px){.stats{grid-template-columns:1fr}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.stat b{display:block;font-family:var(--serif);font-size:30px;font-weight:500;color:var(--gold2);line-height:1.1}
+.stat span{color:var(--muted);font-size:14px}
+section{padding:64px 0}
+.sec-head{max-width:700px;margin-bottom:32px}
+.sec-head p{color:var(--muted);margin:14px 0 0}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:860px){.why{grid-template-columns:1fr}}
+.why div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.why h3{font-size:19px;margin-bottom:8px}.why p{margin:0;color:var(--muted);font-size:15px}
+.fm{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.f{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.f .no{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--gold)}
+.f h3{margin:6px 0 10px}
+.f p{margin:0 0 12px;color:var(--muted)}
+.eq{font-family:var(--mono);font-size:14px;background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:12px 16px;margin:0 0 12px;color:var(--text);overflow-wrap:anywhere}
+.ex{font-size:15px;color:var(--text);margin:0 0 6px}
+.ex b{color:var(--gold2)}
+.arti{font-size:14px;color:var(--dim);margin:0}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,th:last-child,td:last-child{text-align:left}
+th{color:var(--muted);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.Star{background:rgba(63,214,139,.14);color:var(--green)}.Plowhorse{background:rgba(242,163,60,.14);color:var(--gold2)}.Puzzle{background:rgba(120,170,255,.14);color:#9CC2FF}.Dog{background:rgba(255,100,112,.14);color:#FF8E97}
+.proof{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.proof{grid-template-columns:1fr}}
+.proof div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.proof h3{font-size:19px;margin-bottom:8px}.proof p{margin:0 0 8px;color:var(--muted);font-size:15px}
+.num{font-family:var(--mono);color:var(--gold2);font-size:15px}
+.final{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:40px 32px;text-align:center}
+.final p{color:var(--muted);max-width:560px;margin:14px auto 24px}
+.final .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--dim);font-size:14px}
+footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+footer a{text-decoration:underline;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="/jual/en/">ML SUITE<small>FOR F&amp;B</small></a>
+  <nav class="links" aria-label="Page navigation"><a href="#latar">Background</a><a href="#rumus">Formulas</a><a href="#bukti">Proof</a><a href="#kontak">Contact</a></nav>
+  <div class="cta"><div class="lang" role="group" aria-label="Bahasa / Language"><a href="/tentang/" hreflang="id" lang="id">ID</a><a href="/tentang/en/" hreflang="en" aria-current="true">EN</a></div><a class="btn btn-ghost btn-sm" href="/jual/en/">Back</a><a class="btn btn-gold btn-sm" href="/jual/en/#paket">View Packages</a></div>
+</div></header>
+
+<main>
+<section class="hero" id="atas"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow">About the creator</span>
+      <h1 style="margin-top:14px">Built by someone who runs hotel F&amp;B <em>every day</em>.</h1>
+      <p class="lede">I am I Putu Ananta Putra Negara, an F&amp;B Manager at a resort hotel in Bali. ML Suite for F&amp;B grew out of my own daily work: guest tables, daily reports, audits, and monthly budgets. Every number in this app comes from questions that are actually asked in the operations room, not from an outsider's assumptions.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn btn-gold" href="/user/">Try the live demo</a>
+        <a class="btn btn-ghost" href="#rumus">See the formulas</a>
+      </div>
+    </div>
+    <div class="who">
+      <div class="mono-badge" aria-hidden="true">PA</div>
+      <div><b>I Putu Ananta Putra Negara</b><span>F&amp;B Manager, resort hotel in Bali. Creator of ML Suite for F&amp;B.</span></div>
+    </div>
+  </div>
+  <div class="stats" style="margin-top:44px">
+    <div class="stat"><b>~50 people</b><span>led in the F&amp;B department: kitchen and service</span></div>
+    <div class="stat"><b>25 modules</b><span>covering operations, costs, budgets, and owner reports</span></div>
+    <div class="stat"><b>DJKI copyright</b><span>computer program, officially registered</span></div>
+  </div>
+</div></section>
+
+<section id="latar"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Background</span><h2 style="margin-top:12px">Why I built this app</h2></div>
+  <div class="why">
+    <div><h3>Scattered data</h3><p>Revenue in Excel, guests in a notebook, reviews on a phone, schedules in a WhatsApp group. This app brings them together in one place so decisions do not wait for a recap.</p></div>
+    <div><h3>Designed from the floor</h3><p>Hostess Desk, In-House Guest, DSR, audits, and budgets follow the way the team works. Role-based access means everyone sees only what they need to do their job.</p></div>
+    <div><h3>Used every day</h3><p>My own team uses this app in daily operations, so its shortcomings are found and fixed on the floor, not on paper.</p></div>
+  </div>
+</div></section>
+
+<section id="rumus"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Formulas used</span><h2 style="margin-top:12px">Five core calculations, written openly</h2>
+    <p>An app is only as good as its formulas. Here are the five calculations GMs and owners use most, with fictional example numbers so you can check the logic before you buy.</p></div>
+  <div class="fm">
+
+    <article class="f"><div class="no">01</div><h3>Capture Ratio: hotel guests and outside guests</h3>
+      <p>Measures how many in-house guests eat at your outlet, and how strongly the outlet attracts guests from outside the hotel. Breakfast for in-house guests is not counted because it is included in the room rate.</p>
+      <div class="eq">Capture Inhouse = (in-house lunch + dinner covers) ÷ number of in-house guests × 100%</div>
+      <div class="eq">Capture Outsider = total outside-guest covers ÷ (in-house lunch + dinner covers)</div>
+      <p class="ex">Example: 200 in-house guests and 90 in-house lunch + dinner covers give Capture Inhouse = 90 ÷ 200 = <b>45%</b>. With 135 outside-guest covers, Capture Outsider = 135 ÷ 90 = <b>150%</b>.</p>
+      <p class="arti">What it means: below 100% means fewer outside guests than in-house guests who dined. Above 100% means your outlet is busier with outside guests.</p></article>
+
+    <article class="f"><div class="no">02</div><h3>Menu Engineering</h3>
+      <p>Each menu item is grouped by two things: how well it sells (popularity) and how much profit it makes per portion (margin). The popularity threshold is 70% of an even share, and the margin threshold is the sales-weighted average margin.</p>
+      <div class="eq">Popularity threshold = 70% × (1 ÷ number of menu items)</div>
+      <div class="eq">Margin threshold = Σ (margin per portion × portions sold) ÷ Σ portions sold</div>
+      <p class="ex">Example with 5 menu items and 200 portions sold: popularity threshold = 70% × 1/5 = <b>14%</b> and margin threshold = Rp8,450,000 ÷ 200 = <b>Rp42,250</b> per portion.</p>
+      <div class="tw"><table>
+        <thead><tr><th>Item</th><th>Portions</th><th>Popularity</th><th>Margin / portion</th><th>Class</th></tr></thead>
+        <tbody>
+          <tr><td>Item A</td><td>70</td><td>35%</td><td>Rp30,000</td><td><span class="tag Plowhorse">Plowhorse</span></td></tr>
+          <tr><td>Item B</td><td>50</td><td>25%</td><td>Rp55,000</td><td><span class="tag Star">Star</span></td></tr>
+          <tr><td>Item C</td><td>40</td><td>20%</td><td>Rp45,000</td><td><span class="tag Star">Star</span></td></tr>
+          <tr><td>Item D</td><td>25</td><td>12.5%</td><td>Rp60,000</td><td><span class="tag Puzzle">Puzzle</span></td></tr>
+          <tr><td>Item E</td><td>15</td><td>7.5%</td><td>Rp20,000</td><td><span class="tag Dog">Dog</span></td></tr>
+        </tbody></table></div>
+      <p class="arti">Star: keep and promote. Plowhorse: raise the price or lower the cost and portion. Puzzle: improve its position and visibility on the menu. Dog: review, re-engineer, or remove.</p></article>
+
+    <article class="f"><div class="no">03</div><h3>Food Cost and Beverage Cost</h3>
+      <p>The share of net sales spent on ingredients. Food and beverage are calculated separately because their targets differ.</p>
+      <div class="eq">Cost % = value of ingredients used ÷ net sales × 100%</div>
+      <p class="ex">Example: Rp42,000,000 of ingredients used against Rp140,000,000 of food sales gives Food Cost = <b>30%</b>.</p>
+      <p class="arti">What it means: of every Rp100 in sales, Rp30 goes back to ingredients. If this number rises for no clear reason, the cause is usually portioning, waste, or purchase prices.</p></article>
+
+    <article class="f"><div class="no">04</div><h3>Average spend per guest</h3>
+      <p>How many rupiah one guest (cover) spends on average. This shows whether higher revenue comes from more guests or from bigger spending.</p>
+      <div class="eq">Average check = revenue ÷ number of covers</div>
+      <p class="ex">Example: revenue of Rp210,000,000 from 1,500 covers gives Average check = <b>Rp140,000</b> per guest.</p>
+      <p class="arti">What it means: read it together with the cover count. Revenue up but average check down means more guests, but each person spends less.</p></article>
+
+    <article class="f"><div class="no">05</div><h3>Actual against the full-month budget</h3>
+      <p>Actual to date is compared with the <b>full-month</b> budget, not a budget cut down per day. The team plans its strategy to reach the monthly target, so what matters is how much is left to chase.</p>
+      <div class="eq">Achievement = actual MTD ÷ full-month budget × 100%</div>
+      <div class="eq">Remaining daily target = (monthly budget − actual MTD) ÷ remaining days</div>
+      <p class="ex">Example: a budget of Rp800,000,000 and actual of Rp400,000,000 through the 15th give Achievement = <b>50%</b>. With 16 days left, the remaining daily target = Rp400,000,000 ÷ 16 = <b>Rp25,000,000</b> per day.</p>
+      <p class="arti">What it means: the team immediately knows what must be achieved each day to close the month at the budget figure.</p></article>
+
+  </div>
+  <p class="arti" style="margin-top:16px">All numbers in the examples above are fictional and only explain how to calculate.</p>
+</div></section>
+
+<section id="bukti"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Proof</span><h2 style="margin-top:12px">Officially registered, free to try yourself</h2></div>
+  <div class="proof">
+    <div><h3>Computer program copyright</h3>
+      <p>&ldquo;F&amp;B Operation Team Suite: Aplikasi Web Manajemen Operasional Food &amp; Beverage Hotel&rdquo; (a web application for hotel food &amp; beverage operations management) is registered with the Directorate General of Intellectual Property (DJKI) and was approved on 28 December 2026.</p>
+      <p>Registration number: <span class="num">EC002026296746</span></p></div>
+    <div><h3>Registered business</h3>
+      <p>ML Business Suite is a sole-proprietorship business officially registered through OSS with a business registration number (NIB). Payments are processed by Midtrans, and the payment and refund rules are written out clearly before you order.</p>
+      <p><a href="https://mlsuite-order.pages.dev/syarat-ketentuan/?lang=en" style="color:var(--gold2)">Terms &amp; Conditions</a> · <a href="https://mlsuite-order.pages.dev/pengembalian-dana/?lang=en" style="color:var(--gold2)">Refund Policy</a></p></div>
+  </div>
+  <p style="margin:20px 0 0;color:var(--muted)">Want to see for yourself? <a href="/user/" style="color:var(--gold2)">Open the demo</a> and try every module with fictional data.</p>
+</div></section>
+
+<section id="kontak"><div class="wrap">
+  <div class="final">
+    <span class="eyebrow">Start with a conversation</span>
+    <h2 style="margin-top:12px">Not sure which package to pick?</h2>
+    <p>Tell me the size of your outlet and what your team needs. I will help you choose the right package, with no pressure.</p>
+    <div class="row">
+      <a class="btn btn-gold" href="https://wa.me/6283114017507?text=Hello%2C%20I%20have%20a%20question%20about%20ML%20Suite%20for%20F%26B" target="_blank" rel="noopener">Ask on WhatsApp</a>
+      <a class="btn btn-ghost" href="/jual/en/#paket">See packages and prices</a>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap row">
+  <span>© 2027 ML Business Suite · ML Suite for F&amp;B</span>
+  <nav aria-label="Legal links"><a href="https://mlsuite-order.pages.dev/syarat-ketentuan/?lang=en">Terms &amp; Conditions</a><a href="https://mlsuite-order.pages.dev/pengembalian-dana/?lang=en">Refund Policy</a><a href="/jual/en/">Back to the main page</a></nav>
+</div></footer>
+</body>
+</html>

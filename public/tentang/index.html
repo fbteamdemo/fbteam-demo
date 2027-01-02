@@ -6,6 +6,8 @@
 <title>Tentang pembuat | ML Suite for F&amp;B</title>
 <meta name="description" content="Siapa di balik ML Suite for F&B: seorang F&B Manager hotel di Bali. Rumus-rumus intinya ditulis terbuka dengan contoh angka, lengkap dengan bukti hak cipta.">
 <meta name="theme-color" content="#070708">
+<link rel="alternate" hreflang="id" href="https://fbteam-demo.pages.dev/tentang/">
+<link rel="alternate" hreflang="en" href="https://fbteam-demo.pages.dev/tentang/en/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -30,7 +32,10 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(7,7,8,.82);bac
 .brand small{display:block;font-weight:600;letter-spacing:.2em;font-size:10px;color:var(--muted)}
 .links{display:flex;gap:26px;font-size:14px;color:var(--muted)}
 .links a{text-decoration:none}.links a:hover{color:var(--text)}
-.cta{display:flex;gap:10px}
+.cta{display:flex;gap:10px;align-items:center}
+.lang{display:inline-flex;border:1px solid var(--line2);border-radius:999px;overflow:hidden}
+.lang a{display:inline-block;padding:9px 13px;min-width:42px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted);text-decoration:none}
+.lang a[aria-current=true]{background:var(--gold);color:#17130B}
 @media (max-width:760px){.links{display:none}.cta .btn-ghost{display:none}}
 .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
 h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-height:1.12;margin:0}
@@ -90,7 +95,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 <header><div class="wrap nav">
   <a class="brand" href="/jual/">ML SUITE<small>FOR F&amp;B</small></a>
   <nav class="links" aria-label="Navigasi halaman"><a href="#latar">Latar belakang</a><a href="#rumus">Rumus</a><a href="#bukti">Bukti</a><a href="#kontak">Kontak</a></nav>
-  <div class="cta"><a class="btn btn-ghost btn-sm" href="/jual/">Kembali</a><a class="btn btn-gold btn-sm" href="/jual/#paket">Lihat Paket</a></div>
+  <div class="cta"><div class="lang" role="group" aria-label="Bahasa / Language"><a href="/tentang/" hreflang="id" aria-current="true">ID</a><a href="/tentang/en/" hreflang="en" lang="en">EN</a></div><a class="btn btn-ghost btn-sm" href="/jual/">Kembali</a><a class="btn btn-gold btn-sm" href="/jual/#paket">Lihat Paket</a></div>
 </div></header>
 
 <main>
