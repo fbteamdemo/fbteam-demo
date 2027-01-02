@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5, user-scalable=yes">
+<title>Tentang pembuat | ML Suite for F&amp;B</title>
+<meta name="description" content="Siapa di balik ML Suite for F&B: seorang F&B Manager hotel di Bali. Rumus-rumus intinya ditulis terbuka dengan contoh angka, lengkap dengan bukti hak cipta.">
+<meta name="theme-color" content="#070708">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070708;--card:#0F0F12;--card2:#14141A;--line:rgba(255,255,255,.075);--line2:rgba(255,255,255,.16);--text:#F5F3EE;--muted:#A6A39B;--dim:#7C7A73;--gold:#F2A33C;--gold2:#FFC46B;--green:#3FD68B;
+--serif:"Fraunces","Iowan Old Style",Palatino,Georgia,serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--max:1040px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+::selection{background:var(--gold);color:#17130B}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:999px;border:1px solid transparent;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#17130B;box-shadow:0 14px 34px -14px rgba(242,163,60,.65)}
+.btn-gold:hover{transform:translateY(-2px)}
+.btn-ghost{border-color:var(--line2);background:rgba(255,255,255,.02)}
+.btn-ghost:hover{background:rgba(255,255,255,.06)}
+.btn-sm{padding:10px 18px;font-size:14px}
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(7,7,8,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.brand{font-weight:800;letter-spacing:.14em;font-size:13px;text-decoration:none;color:var(--gold)}
+.brand small{display:block;font-weight:600;letter-spacing:.2em;font-size:10px;color:var(--muted)}
+.links{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+.links a{text-decoration:none}.links a:hover{color:var(--text)}
+.cta{display:flex;gap:10px}
+@media (max-width:760px){.links{display:none}.cta .btn-ghost{display:none}}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-height:1.12;margin:0}
+h1{font-size:clamp(34px,6vw,60px)}h1 em{font-style:italic;color:var(--gold2)}
+h2{font-size:clamp(28px,4vw,40px)}
+h3{font-size:22px}
+.hero{padding:132px 0 56px}
+.hero-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:48px;align-items:center}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr;gap:32px}.hero{padding-top:112px}}
+.lede{color:var(--muted);font-size:18px;max-width:640px;margin:18px 0 26px}
+.who{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.mono-badge{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:24px;font-weight:600;color:#17130B;background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.who b{display:block;font-size:17px}.who span{color:var(--muted);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+@media (max-width:640px){.stats{grid-template-columns:1fr}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.stat b{display:block;font-family:var(--serif);font-size:30px;font-weight:500;color:var(--gold2);line-height:1.1}
+.stat span{color:var(--muted);font-size:14px}
+section{padding:64px 0}
+.sec-head{max-width:700px;margin-bottom:32px}
+.sec-head p{color:var(--muted);margin:14px 0 0}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:860px){.why{grid-template-columns:1fr}}
+.why div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.why h3{font-size:19px;margin-bottom:8px}.why p{margin:0;color:var(--muted);font-size:15px}
+.fm{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.f{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.f .no{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--gold)}
+.f h3{margin:6px 0 10px}
+.f p{margin:0 0 12px;color:var(--muted)}
+.eq{font-family:var(--mono);font-size:14px;background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:12px 16px;margin:0 0 12px;color:var(--text);overflow-wrap:anywhere}
+.ex{font-size:15px;color:var(--text);margin:0 0 6px}
+.ex b{color:var(--gold2)}
+.arti{font-size:14px;color:var(--dim);margin:0}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,th:last-child,td:last-child{text-align:left}
+th{color:var(--muted);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.Star{background:rgba(63,214,139,.14);color:var(--green)}.Plowhorse{background:rgba(242,163,60,.14);color:var(--gold2)}.Puzzle{background:rgba(120,170,255,.14);color:#9CC2FF}.Dog{background:rgba(255,100,112,.14);color:#FF8E97}
+.proof{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.proof{grid-template-columns:1fr}}
+.proof div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.proof h3{font-size:19px;margin-bottom:8px}.proof p{margin:0 0 8px;color:var(--muted);font-size:15px}
+.num{font-family:var(--mono);color:var(--gold2);font-size:15px}
+.final{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:40px 32px;text-align:center}
+.final p{color:var(--muted);max-width:560px;margin:14px auto 24px}
+.final .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--dim);font-size:14px}
+footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+footer a{text-decoration:underline;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="/jual/">ML SUITE<small>FOR F&amp;B</small></a>
+  <nav class="links" aria-label="Navigasi halaman"><a href="#latar">Latar belakang</a><a href="#rumus">Rumus</a><a href="#bukti">Bukti</a><a href="#kontak">Kontak</a></nav>
+  <div class="cta"><a class="btn btn-ghost btn-sm" href="/jual/">Kembali</a><a class="btn btn-gold btn-sm" href="/jual/#paket">Lihat Paket</a></div>
+</div></header>
+
+<main>
+<section class="hero" id="atas"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow">Tentang pembuat</span>
+      <h1 style="margin-top:14px">Dibuat oleh orang yang menjalankan F&amp;B hotel <em>setiap hari</em>.</h1>
+      <p class="lede">Saya I Putu Ananta Putra Negara, F&amp;B Manager di sebuah hotel resort di Bali. ML Suite for F&amp;B lahir dari pekerjaan harian saya sendiri: meja tamu, laporan harian, audit, sampai anggaran bulanan. Setiap angka di aplikasi ini berasal dari pertanyaan yang memang ditanyakan di ruang operasional, bukan dari asumsi orang luar.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn btn-gold" href="/user/">Coba demo langsung</a>
+        <a class="btn btn-ghost" href="#rumus">Lihat rumusnya</a>
+      </div>
+    </div>
+    <div class="who">
+      <div class="mono-badge" aria-hidden="true">PA</div>
+      <div><b>I Putu Ananta Putra Negara</b><span>F&amp;B Manager, hotel resort di Bali. Pembuat ML Suite for F&amp;B.</span></div>
+    </div>
+  </div>
+  <div class="stats" style="margin-top:44px">
+    <div class="stat"><b>±50 orang</b><span>dipimpin di departemen F&amp;B: dapur dan layanan</span></div>
+    <div class="stat"><b>25 modul</b><span>mencakup operasional, biaya, anggaran, dan laporan owner</span></div>
+    <div class="stat"><b>Hak cipta DJKI</b><span>program komputer, sudah tercatat resmi</span></div>
+  </div>
+</div></section>
+
+<section id="latar"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Latar belakang</span><h2 style="margin-top:12px">Kenapa saya membuat aplikasi ini</h2></div>
+  <div class="why">
+    <div><h3>Data tersebar</h3><p>Omzet di Excel, tamu di buku, ulasan di ponsel, jadwal di grup WhatsApp. Aplikasi ini mengumpulkannya di satu tempat supaya keputusan tidak menunggu rekap.</p></div>
+    <div><h3>Dirancang dari lapangan</h3><p>Hostess Desk, In-House Guest, DSR, audit, dan anggaran dibuat mengikuti cara tim bekerja. Hak akses per peran membuat setiap orang hanya melihat yang perlu ia kerjakan.</p></div>
+    <div><h3>Dipakai setiap hari</h3><p>Aplikasi ini dipakai tim saya sendiri dalam operasional harian, jadi kekurangannya ketahuan dan diperbaiki di lapangan, bukan di atas kertas.</p></div>
+  </div>
+</div></section>
+
+<section id="rumus"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Rumus yang dipakai</span><h2 style="margin-top:12px">Lima perhitungan inti, ditulis terbuka</h2>
+    <p>Aplikasi hanya sebaik rumusnya. Berikut lima perhitungan yang paling sering dipakai GM dan owner, lengkap dengan contoh angka fiktif supaya Anda bisa memeriksa cara berpikirnya sebelum membeli.</p></div>
+  <div class="fm">
+
+    <article class="f"><div class="no">01</div><h3>Capture Ratio: tamu hotel dan tamu luar</h3>
+      <p>Mengukur seberapa banyak tamu menginap yang makan di outlet Anda, dan seberapa kuat outlet menarik tamu dari luar hotel. Sarapan tamu menginap tidak dihitung karena sudah termasuk kamar.</p>
+      <div class="eq">Capture Inhouse = (cover lunch + dinner tamu inhouse) ÷ jumlah tamu menginap × 100%</div>
+      <div class="eq">Capture Outsider = total cover tamu luar ÷ (cover lunch + dinner tamu inhouse)</div>
+      <p class="ex">Contoh: 200 tamu menginap dan 90 cover inhouse lunch + dinner, maka Capture Inhouse = 90 ÷ 200 = <b>45%</b>. Dengan 135 cover tamu luar, Capture Outsider = 135 ÷ 90 = <b>150%</b>.</p>
+      <p class="arti">Artinya: angka di bawah 100% berarti tamu luar lebih sedikit dari tamu hotel yang makan. Di atas 100% berarti outlet Anda lebih ramai oleh tamu luar.</p></article>
+
+    <article class="f"><div class="no">02</div><h3>Menu Engineering</h3>
+      <p>Setiap menu dikelompokkan dari dua hal: seberapa laku (popularitas) dan seberapa besar untung per porsi (margin). Batas popularitas adalah 70% dari pembagian rata, dan batas margin adalah rata-rata margin tertimbang jumlah terjual.</p>
+      <div class="eq">Batas popularitas = 70% × (1 ÷ jumlah menu)</div>
+      <div class="eq">Batas margin = Σ (margin per porsi × porsi terjual) ÷ Σ porsi terjual</div>
+      <p class="ex">Contoh 5 menu, 200 porsi terjual: batas popularitas = 70% × 1/5 = <b>14%</b> dan batas margin = Rp8.450.000 ÷ 200 = <b>Rp42.250</b> per porsi.</p>
+      <div class="tw"><table>
+        <thead><tr><th>Menu</th><th>Porsi</th><th>Popularitas</th><th>Margin / porsi</th><th>Kelas</th></tr></thead>
+        <tbody>
+          <tr><td>Menu A</td><td>70</td><td>35%</td><td>Rp30.000</td><td><span class="tag Plowhorse">Plowhorse</span></td></tr>
+          <tr><td>Menu B</td><td>50</td><td>25%</td><td>Rp55.000</td><td><span class="tag Star">Star</span></td></tr>
+          <tr><td>Menu C</td><td>40</td><td>20%</td><td>Rp45.000</td><td><span class="tag Star">Star</span></td></tr>
+          <tr><td>Menu D</td><td>25</td><td>12,5%</td><td>Rp60.000</td><td><span class="tag Puzzle">Puzzle</span></td></tr>
+          <tr><td>Menu E</td><td>15</td><td>7,5%</td><td>Rp20.000</td><td><span class="tag Dog">Dog</span></td></tr>
+        </tbody></table></div>
+      <p class="arti">Star: pertahankan dan promosikan. Plowhorse: naikkan harga atau turunkan biaya dan porsi. Puzzle: perbaiki posisi dan visibilitas di menu. Dog: tinjau, rancang ulang, atau hapus.</p></article>
+
+    <article class="f"><div class="no">03</div><h3>Food Cost dan Beverage Cost</h3>
+      <p>Berapa persen dari penjualan bersih yang habis untuk bahan. Makanan dan minuman dihitung terpisah, karena targetnya berbeda.</p>
+      <div class="eq">Cost % = nilai bahan yang terpakai ÷ penjualan bersih × 100%</div>
+      <p class="ex">Contoh: bahan terpakai Rp42.000.000 dari penjualan makanan Rp140.000.000, maka Food Cost = <b>30%</b>.</p>
+      <p class="arti">Artinya: dari setiap Rp100 penjualan, Rp30 kembali ke bahan. Kalau angka ini naik tanpa sebab, biasanya ada di porsi, pemborosan, atau harga beli.</p></article>
+
+    <article class="f"><div class="no">04</div><h3>Rata-rata belanja per tamu</h3>
+      <p>Berapa rupiah yang dibelanjakan satu tamu (cover) rata-rata. Angka ini menunjukkan apakah kenaikan omzet datang dari tamu yang lebih banyak atau dari belanja yang lebih besar.</p>
+      <div class="eq">Average check = omzet ÷ jumlah cover</div>
+      <p class="ex">Contoh: omzet Rp210.000.000 dari 1.500 cover, maka Average check = <b>Rp140.000</b> per tamu.</p>
+      <p class="arti">Artinya: bandingkan bersama jumlah cover. Omzet naik tetapi average check turun berarti tamu bertambah, tetapi belanja per orang mengecil.</p></article>
+
+    <article class="f"><div class="no">05</div><h3>Aktual terhadap anggaran satu bulan penuh</h3>
+      <p>Aktual sampai hari ini dibandingkan dengan anggaran <b>sebulan penuh</b>, bukan anggaran yang dipotong per hari. Tim menyusun strategi untuk mengejar target bulanan, jadi yang penting adalah sisa yang harus dikejar.</p>
+      <div class="eq">Pencapaian = aktual MTD ÷ anggaran sebulan penuh × 100%</div>
+      <div class="eq">Target harian sisa = (anggaran sebulan − aktual MTD) ÷ sisa hari</div>
+      <p class="ex">Contoh: anggaran Rp800.000.000, aktual sampai tanggal 15 Rp400.000.000, maka Pencapaian = <b>50%</b>. Sisa 16 hari, maka target harian sisa = Rp400.000.000 ÷ 16 = <b>Rp25.000.000</b> per hari.</p>
+      <p class="arti">Artinya: tim langsung tahu berapa yang harus dicapai setiap hari untuk menutup bulan di angka anggaran.</p></article>
+
+  </div>
+  <p class="arti" style="margin-top:16px">Semua angka pada contoh di atas adalah fiktif, hanya untuk menjelaskan cara menghitung.</p>
+</div></section>
+
+<section id="bukti"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">Bukti</span><h2 style="margin-top:12px">Resmi tercatat, bisa dicoba sendiri</h2></div>
+  <div class="proof">
+    <div><h3>Hak cipta program komputer</h3>
+      <p>&ldquo;F&amp;B Operation Team Suite: Aplikasi Web Manajemen Operasional Food &amp; Beverage Hotel&rdquo; tercatat di Direktorat Jenderal Kekayaan Intelektual (DJKI) dan disetujui pada 28 Desember 2026.</p>
+      <p>Nomor pencatatan: <span class="num">EC002026296746</span></p></div>
+    <div><h3>Usaha terdaftar</h3>
+      <p>ML Business Suite adalah usaha perorangan yang terdaftar resmi lewat OSS dengan NIB. Pembayaran diproses lewat Midtrans, dan aturan pembayaran serta pengembalian dana tertulis jelas sebelum Anda memesan.</p>
+      <p><a href="https://mlsuite-order.pages.dev/syarat-ketentuan/" style="color:var(--gold2)">Syarat &amp; Ketentuan</a> · <a href="https://mlsuite-order.pages.dev/pengembalian-dana/" style="color:var(--gold2)">Kebijakan Pengembalian Dana</a></p></div>
+  </div>
+  <p style="margin:20px 0 0;color:var(--muted)">Ingin memastikan sendiri? <a href="/user/" style="color:var(--gold2)">Buka demo</a> dan coba semua modulnya dengan data fiktif.</p>
+</div></section>
+
+<section id="kontak"><div class="wrap">
+  <div class="final">
+    <span class="eyebrow">Mulai dari percakapan</span>
+    <h2 style="margin-top:12px">Bingung memilih paket?</h2>
+    <p>Ceritakan ukuran outlet dan kebutuhan tim Anda. Saya bantu memilih paket yang pas, tanpa paksaan.</p>
+    <div class="row">
+      <a class="btn btn-gold" href="https://wa.me/6283114017507?text=Halo%2C%20saya%20ingin%20bertanya%20tentang%20ML%20Suite%20for%20F%26B" target="_blank" rel="noopener">Tanya lewat WhatsApp</a>
+      <a class="btn btn-ghost" href="/jual/#paket">Lihat paket dan harga</a>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap row">
+  <span>© 2027 ML Business Suite · ML Suite for F&amp;B</span>
+  <nav aria-label="Tautan hukum"><a href="https://mlsuite-order.pages.dev/syarat-ketentuan/">Syarat &amp; Ketentuan</a><a href="https://mlsuite-order.pages.dev/pengembalian-dana/">Kebijakan Pengembalian Dana</a><a href="/jual/">Kembali ke halaman utama</a></nav>
+</div></footer>
+</body>
+</html>

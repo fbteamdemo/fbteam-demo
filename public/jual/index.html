@@ -629,6 +629,9 @@
   .pk-note a{color:var(--gold-2);text-decoration:underline}
   @media (max-width:900px){.pk-grid{grid-template-columns:1fr}}
   .foot .links{flex-wrap:wrap;gap:8px 22px}
+  .about-band{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:40px;padding:28px 30px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--card)}
+  .about-band h3{font-family:var(--serif);font-weight:500;font-size:24px;margin:8px 0 6px}
+  .about-band p{margin:0;color:var(--muted);max-width:620px}
 
   /* ---------- reveal ---------- */
   .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
@@ -726,6 +729,7 @@
       <a href="#paket">Paket</a>
       <a href="#bukti">Panduan</a>
       <a href="#bayar">Cara Bayar</a>
+      <a href="/tentang/">Pembuat</a>
       <a href="#faq">FAQ</a>
     </nav>
     <div class="nav-cta">
@@ -1346,6 +1350,14 @@
           <p>Setelah tim Anda dilatih, tautan pembayaran Tahap 3 dikirim. Biaya bulanan berjalan sesuai paket, dan dapat dihentikan untuk bulan berikutnya kapan saja.</p>
         </div>
       </div>
+      <div class="about-band reveal">
+        <div>
+          <span class="eyebrow">Siapa di balik ML Suite</span>
+          <h3>Dibuat oleh F&amp;B Manager hotel, bukan oleh pihak luar.</h3>
+          <p>Kenali pembuatnya, lihat lima rumus intinya dengan contoh angka, dan periksa bukti hak cipta sebelum Anda memesan.</p>
+        </div>
+        <a class="btn btn-ghost" href="/tentang/">Kenali pembuatnya</a>
+      </div>
     </div>
   </section>
 
@@ -1480,6 +1492,7 @@
       <a href="#demo">Demo</a>
       <a href="#paket">Paket</a>
       <a href="#faq">FAQ</a>
+      <a href="/tentang/">Pembuat</a>
       <a href="https://mlsuite-order.pages.dev/syarat-ketentuan/" target="_blank" rel="noopener">Syarat &amp; Ketentuan</a>
       <a href="https://mlsuite-order.pages.dev/pengembalian-dana/" target="_blank" rel="noopener">Pengembalian Dana</a>
     </div>
